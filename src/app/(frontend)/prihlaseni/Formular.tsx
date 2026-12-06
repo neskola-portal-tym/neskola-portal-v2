@@ -12,14 +12,21 @@ export function Formular({ demoUcty }: { demoUcty: Array<{ email: string; popis:
     e.preventDefault()
     setChyba('')
     setOdesila(true)
-    const r = await fetch('/api/uzivatele/login', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password: heslo }),
-    })
+    let r: Response
+    try {
+      r = await fetch('/api/uzivatele/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: heslo }),
+      })
+    } catch {
+      setOdesila(false)
+      return setChyba('Nepodařilo se spojit se serverem. Obnov stránku (F5) a zkus to znovu.')
+    }
     setOdesila(false)
-    if (!r.ok) return setChyba('E-mail nebo heslo nesedí.')
+    if (r.status === 401) return setChyba('E-mail nebo heslo nesedí.')
+    if (!r.ok) return setChyba(`Přihlášení se nepovedlo (chyba serveru ${r.status}). Zkus to za chvíli znovu.`)
     const { user } = await r.json()
     window.location.href = user?.role === 'tym' ? '/tym' : '/ucitel'
   }

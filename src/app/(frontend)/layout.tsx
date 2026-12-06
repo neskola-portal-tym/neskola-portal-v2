@@ -23,7 +23,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap"
         />
       </head>
-      <body>
+      {/* suppressHydrationWarning: rozšíření prohlížeče (např. ColorZilla) přidávají do <body> atributy */}
+      <body suppressHydrationWarning>
         {DEMO_MODE && (
           <div className="sim" role="note">
             <div className="wrap">

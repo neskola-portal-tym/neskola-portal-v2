@@ -9,6 +9,12 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 | Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), tipy k interpretaci |
 | Tým IT NeŠkoly | `/tym`, `/admin` | e-mail + heslo, role `tym` | vše + náhled „Zobrazit jako“ se štítkem SIMULACE |
 
+## Živá ukázka
+
+**Odkaz:** _doplní se po nasazení na Vercel_ (běží s `DEMO_MODE=true`, všechna data jsou vymyšlená)
+
+Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo předáme v odevzdání.
+
 ## Spuštění od nuly (5 příkazů)
 
 Potřebuješ Node 22 nebo 24, pnpm a databázi Postgres (např. zdarma na neon.tech).

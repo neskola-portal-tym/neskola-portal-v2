@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { globaly, kolekce } from './collections'
-import { souhrnTridyEndpoint } from './endpoints/souhrny'
+import { souhrnSkolyEndpoint, souhrnTridyEndpoint } from './endpoints/souhrny'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -29,7 +29,7 @@ export default buildConfig({
   },
   collections: kolekce,
   globals: globaly,
-  endpoints: [souhrnTridyEndpoint],
+  endpoints: [souhrnTridyEndpoint, souhrnSkolyEndpoint],
   // GraphQL nepoužíváme, proto je vypnuté (zadání: „Nepoužíváš-li GraphQL, vypni ho“).
   graphQL: { disable: true },
   editor: lexicalEditor(),

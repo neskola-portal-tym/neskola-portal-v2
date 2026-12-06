@@ -22,12 +22,12 @@ export default async function JakoUcitelPage({ params }: { params: Promise<{ id:
   if (!ucitel || ucitel.role !== 'ucitel') notFound()
 
   // Data načítáme s právy učitele, ne týmu → náhled ukáže přesně to, co uvidí on.
-  const tridy = await prehledUcitele(payload, ucitel as unknown as Uzivatel)
+  const { tridy, skola } = await prehledUcitele(payload, ucitel as unknown as Uzivatel)
 
   return (
     <>
       <Simulace kdo={`učitel ${ucitel.email}`} />
-      <PrehledTrid tridy={tridy} odkaz={(t) => `/tym/jako-ucitel/${id}/${t.kod}`} />
+      <PrehledTrid tridy={tridy} skola={skola} odkaz={(t) => `/tym/jako-ucitel/${id}/${t.kod}`} />
     </>
   )
 }

@@ -59,7 +59,9 @@ describe('učitel: souhrnTridy', () => {
     expect(r.stav).toBe('ok')
     if (r.stav === 'ok') {
       expect(r.pocetDohralo).toBeGreaterThanOrEqual(5)
-      expect(Object.keys(r).sort()).toEqual(['celkem', 'kompetence', 'pocetDohralo', 'pocetHracu', 'stav'])
+      expect(Object.keys(r).sort()).toEqual(['celkem', 'kompetence', 'odpadani', 'pocetDohralo', 'pocetHracu', 'stav'])
+      // „kde žáci odpadají“: jen počty po aktech, žádná jména ani ID
+      expect(r.odpadani.map((a) => Object.keys(a).sort().join())).toEqual(['akt,dokoncilo', 'akt,dokoncilo', 'akt,dokoncilo'])
     }
   })
 

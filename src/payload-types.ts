@@ -201,7 +201,7 @@ export interface Tridy {
 export interface Hraci {
   id: number;
   /**
-   * Vzniká automaticky. Tvoří odkaz /v/<token>. Nikdy to není ID hráče.
+   * Vzniká automaticky. Tvoří odkaz /v/<token>. Nikdy to není ID hráče. Nový odkaz vydáš na stránce /tym.
    */
   token?: string | null;
   /**

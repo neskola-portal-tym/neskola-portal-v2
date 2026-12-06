@@ -17,7 +17,8 @@ const prumer = (xs: Array<number | null | undefined>) => {
   return p.length ? Math.round(p.reduce((a, b) => a + b, 0) / p.length) : null
 }
 
-export default async function TymPage() {
+export default async function TymPage({ searchParams }: { searchParams: Promise<{ novy?: string; chyba?: string }> }) {
+  const { novy, chyba } = await searchParams
   const user = await aktualniUzivatel()
   if (!user) redirect('/prihlaseni')
   if (user.role !== 'tym') redirect('/ucitel')
@@ -42,6 +43,8 @@ export default async function TymPage() {
       : `${typeof h.skola === 'object' && h.skola ? h.skola.nazev : '?'} · ${typeof h.trida === 'object' && h.trida ? h.trida.nazev : '?'}`
     skupiny.set(nazev, [...(skupiny.get(nazev) ?? []), h])
   }
+  const novyHrac = novy ? hraci.find((h) => String(h.id) === novy) : undefined
+  const verejnaAdresa = process.env.PUBLIC_URL ?? ''
   const kompetenceVsech = Object.fromEntries(
     KOMPETENCE_KLICE.map((k) => [k, prumer(dohrane.map((h) => vysledekHrace.get(h.id)?.kompetence?.[k]?.skore))]),
   ) as Record<KompetenceKlic, number | null>
@@ -101,7 +104,38 @@ export default async function TymPage() {
       </section>
 
       <section className="card">
-        <h2>Zobrazit jako</h2>
+        <h2>Nový odkaz pro studenta</h2>
+        <p className="muted small">
+          Když student odkaz ztratí nebo ho poslal dál, vydej mu nový. Starý odkaz tím přestane fungovat.
+        </p>
+        {novyHrac?.token && (
+          <p className="note">
+            <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
+          </p>
+        )}
+        {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}
+        <form action="/tym/novy-odkaz" method="post">
+          <label htmlFor="novy-hrac">Hráč</label>
+          <select id="novy-hrac" name="hrac" required defaultValue="">
+            <option value="" disabled>
+              Vyber hráče
+            </option>
+            {hraci.map((h) => (
+              <option key={h.id} value={h.id}>
+                {h.prezdivka} · {h.verejnost ? 'veřejnost' : typeof h.trida === 'object' && h.trida ? h.trida.nazev : ''}
+              </option>
+            ))}
+          </select>
+          <button className="btn" type="submit">
+            Vydat nový odkaz
+          </button>
+        </form>
+      </section>
+
+      <section className="card">
+        <h2>
+          Zobrazit jako <span className="tag">SIMULACE</span>
+        </h2>
         {DEMO_MODE ? (
           <div className="grid g2">
             <form action="/tym/jako-student" method="get">

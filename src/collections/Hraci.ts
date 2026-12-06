@@ -30,7 +30,7 @@ export const Hraci: CollectionConfig = {
       unique: true,
       index: true,
       access: { read: jenTymPole, update: jenTymPole },
-      admin: { readOnly: true, description: 'Vzniká automaticky. Tvoří odkaz /v/<token>. Nikdy to není ID hráče.' },
+      admin: { readOnly: true, description: 'Vzniká automaticky. Tvoří odkaz /v/<token>. Nikdy to není ID hráče. Nový odkaz vydáš na stránce /tym.' },
     },
     {
       name: 'importKod',

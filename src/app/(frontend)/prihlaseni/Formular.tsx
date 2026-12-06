@@ -41,7 +41,7 @@ export function Formular({ demoUcty }: { demoUcty: Array<{ email: string; popis:
       {demoUcty.length > 0 && (
         <div style={{ marginTop: 20 }}>
           <p className="small muted" style={{ marginBottom: 4 }}>
-            Demo účty (heslo je v README):
+            <span className="tag">SIMULACE</span> Demo účty (heslo je v README):
           </p>
           <div className="demo">
             {demoUcty.map((u) => (

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Pasmo, SouhrnTridy } from '@/lib/data'
+import type { Odpadani, Pasmo, SouhrnSkoly, SouhrnTridy } from '@/lib/data'
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
 import type { Kompetence } from '@/payload-types'
 import { Pruhy } from './Pruhy'
@@ -118,6 +118,8 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
         </div>
       </section>
 
+      <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
+
       <section className="card">
         <h2>Jak výsledky číst</h2>
         <ul className="kroky">
@@ -131,13 +133,88 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
   )
 }
 
+/** Kde žáci odpadají: kolik hráčů třídy dokončilo který akt hry. */
+function OdpadaniTridy({ odpadani, pocetHracu }: { odpadani: Odpadani; pocetHracu: number }) {
+  const nejvetsiPropad = odpadani.reduce(
+    (nej, a, i) => {
+      const pred = i === 0 ? pocetHracu : odpadani[i - 1].dokoncilo
+      return pred - a.dokoncilo > nej.rozdil ? { akt: a.akt, rozdil: pred - a.dokoncilo } : nej
+    },
+    { akt: '', rozdil: 0 },
+  )
+  return (
+    <section className="card">
+      <h2>Kde žáci odpadají</h2>
+      <p className="muted small">Kolik hráčů ze třídy dokončilo jednotlivé akty hry. Počítají se všichni, kdo začali.</p>
+      <div className="stack" style={{ gap: 12 }}>
+        {odpadani.map((a) => (
+          <div key={a.akt}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+              <strong>{a.akt}</strong>
+              <span className="muted">
+                dokončilo {a.dokoncilo} z {pocetHracu}
+              </span>
+            </div>
+            <div style={{ height: 10, borderRadius: 6, background: 'var(--soft)', marginTop: 6 }}>
+              <div
+                style={{ height: 10, borderRadius: 6, background: 'var(--g)', width: `${pocetHracu ? Math.round((a.dokoncilo / pocetHracu) * 100) : 0}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      {nejvetsiPropad.rozdil > 0 && (
+        <p className="small" style={{ marginTop: 16, marginBottom: 0 }}>
+          Nejvíc žáků skončí v části <strong>{nejvetsiPropad.akt}</strong>. Tady může pomoct dát třídě na dohrání čas v hodině.
+        </p>
+      )}
+    </section>
+  )
+}
+
+/** Karta celé školy v přehledu učitele. Pod prahem nebo při riziku dopočítání bez čísel. */
+export function KartaSkoly({ nazev, souhrn }: { nazev: string; souhrn: SouhrnSkoly }) {
+  return (
+    <div className="card">
+      <p className="small muted" style={{ margin: 0 }}>Celá škola</p>
+      <h2>{nazev}</h2>
+      {souhrn.stav === 'ok' ? (
+        <div className="grid g3" style={{ gap: 10 }}>
+          <div className="kpi">
+            <div className="n">{souhrn.pocetDohralo}</div>
+            <div className="l">dohrálo z {souhrn.pocetHracu}</div>
+          </div>
+          <div className="kpi">
+            <div className="n">{souhrn.celkem ?? '–'} %</div>
+            <div className="l">průměrné skóre školy</div>
+          </div>
+          <div className="kpi">
+            <div className="n">{souhrn.prumerSkol?.celkem ?? '–'} %</div>
+            <div className="l">průměr všech škol</div>
+          </div>
+        </div>
+      ) : souhrn.stav === 'malo-dat' && souhrn.duvod === 'dopocitani' ? (
+        <p className="note" style={{ margin: 0 }}>
+          <strong>Souhrn školy neukazujeme.</strong> Mimo třídy se souhrnem je ve škole jen pár hráčů. Z rozdílu mezi školou a třídami by šlo spočítat jejich výsledky.
+        </p>
+      ) : (
+        <p className="note" style={{ margin: 0 }}>
+          <strong>Málo dat.</strong> Souhrn školy ukážeme, až hru dohraje aspoň {MIN_HRACU_SOUHRN} hráčů.
+        </p>
+      )}
+    </div>
+  )
+}
+
 /** Přehled tříd učitele (sdílí /ucitel a náhled týmu). */
 export function PrehledTrid({
   tridy,
+  skola,
   odkaz,
 }: {
-  tridy: Array<{ id: number; nazev: string; kod: string; skola: string | null; souhrn: SouhrnTridy }>
-  odkaz: (t: { kod: string }) => string
+  tridy: Array<{ id: number; nazev: string; kod: string; skola: string | null; skolaKod: string | null; souhrn: SouhrnTridy }>
+  skola?: { nazev: string; souhrn: SouhrnSkoly } | null
+  odkaz: (t: { kod: string; skolaKod: string | null }) => string
 }) {
   return (
     <div className="stack">
@@ -146,6 +223,7 @@ export function PrehledTrid({
         <h1>Moje třídy</h1>
         <p className="lead">Souhrny výsledků náborové hry za vaše třídy. Jednotlivé žáky ani pořadí neukazujeme.</p>
       </div>
+      {skola && <KartaSkoly nazev={skola.nazev} souhrn={skola.souhrn} />}
       {tridy.length === 0 ? (
         <p className="note">Zatím nemáte přiřazenou žádnou třídu. Ozvěte se týmu IT NeŠkoly.</p>
       ) : (

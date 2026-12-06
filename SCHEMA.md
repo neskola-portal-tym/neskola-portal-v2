@@ -85,7 +85,7 @@
 ## 7. Pravidla
 
 - **Souhrn třídy až od 5 hráčů** (`MIN_HRACU_SOUHRN`). Pod prahem server vrací jen `{ "stav": "malo-dat" }`, žádná čísla.
-- **Rozdíl dvou souhrnů nesmí prozradit jednotlivce.** Učitel dostává souhrny jen po třídách, žádný souhrn „za školu“, ze kterého by šlo odečíst třídu. Kdyby se přidal pohled vedení školy (bonus), souhrn školy se ukáže, jen když má **každá** třída aspoň 5 hráčů.
+- **Rozdíl dvou souhrnů nesmí prozradit jednotlivce.** Učitel vidí souhrny svých tříd a souhrn své školy. Souhrn školy se neukáže, když by „škola minus třídy se souhrnem“ dala 1 až `MIN_HRACU_SOUHRN − 1` hráčů (vrací `malo-dat` s důvodem `dopocitani`). Stejně se hlídá průměr všech škol: „všechny školy minus naše“ nesmí být malá skupina. Ověřuje to test `tests/int/skola.int.spec.ts`.
 - **Žádný žebříček jednotlivců**, nikde, ani pro tým.
 - **Neplatný token vrátí 404**, stejně jako neexistující stránka. Nesmí prozradit, jestli „skoro“ existuje.
 - **Local API:** kód na serveru, který jedná za uživatele, volá Payload vždy s `overrideAccess: false` a `user`. Jinak by pravidla přeskočil.
@@ -116,6 +116,6 @@ Třída **4.B má jen 4 hráče**, aby šlo ověřit, že se souhrn pod prahem n
 | `src/lib/data.ts` | načítání dat na serveru: `nactiHraceDleTokenu`, `souhrnTridy`, `nactiTridy`, `nactiSkoly`, `pasmoSkore` … | `data.js` (funkce) |
 | `src/import/` | převod vstupních dat do databáze | `nactiHrace()` v `data.js` |
 | `src/seed.ts` | `pnpm seed`: data, texty, pásma, demo účty | — |
-| `src/endpoints/souhrny.ts` | `GET /api/souhrny/trida/:id` | — |
-| `src/app/(frontend)/` | stránky `/v/<token>`, `/ucitel`, `/tym`, `/prihlaseni` | `app.js` |
+| `src/endpoints/souhrny.ts` | `GET /api/souhrny/trida/:id`, `GET /api/souhrny/skola/:id` | — |
+| `src/app/(frontend)/` | stránky `/v/<token>`, `/ucitel`, `/ucitel/<skola>/<trida>`, `/tym` (včetně nového odkazu pro studenta), `/prihlaseni` | `app.js` |
 | `tests/int/*.int.spec.ts` | testy oprávnění, tokenu, souhrnů a endpointu (`pnpm test`) | — |

@@ -159,9 +159,12 @@ export default async function StudentPage({
         <h2>{h.dokonceno ? 'Co dál?' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
         <p>{h.dokonceno ? kroky.textDohrano : kroky.textNedohrano}</p>
         {kroky.bootcampOdkaz && (
-          <a className="btn light" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
-            Podívat se na IT NeŠkolu
-          </a>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
+            <a className="btn light" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+              Podívat se na IT NeŠkolu
+            </a>
+            {DEMO_MODE && <span className="tag">SIMULACE</span>}
+          </p>
         )}
       </section>
     </div>

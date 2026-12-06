@@ -15,7 +15,8 @@
    - Žádný žebříček: žádná funkce nevrací seznam výsledků jednotlivců.
    ============================================================ */
 import type { Payload } from 'payload'
-import { uciTridu, type Uzivatel } from '../access/role'
+import { idZRelace, jeTym, skolaUcitele, uciTridu, type Uzivatel } from '../access/role'
+import { novyToken } from '../collections/Hraci'
 import { AKTY, KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from './hra'
 
 /* ---------- Pásma (v1: pasmo, pasmoSkore, pasmoUkolu) ---------- */
@@ -144,6 +145,7 @@ export async function nactiTridy(payload: Payload, user: Uzivatel) {
     nazev: t.nazev,
     kod: t.kod,
     skola: typeof t.skola === 'object' && t.skola ? t.skola.nazev : null,
+    skolaKod: typeof t.skola === 'object' && t.skola ? t.skola.kod : null,
   }))
 }
 
@@ -152,6 +154,9 @@ export async function nactiSkoly(payload: Payload, user: Uzivatel) {
   const r = await payload.find({ collection: 'skoly', depth: 0, limit: 100, user, overrideAccess: false })
   return r.docs.map((s) => ({ id: s.id, kod: s.kod, nazev: s.nazev, mesto: s.mesto ?? null }))
 }
+
+/** Kolik hráčů skupiny dokončilo který akt hry (odpověď na „kde žáci odpadají“). */
+export type Odpadani = Array<{ akt: string; dokoncilo: number }>
 
 export type SouhrnTridy =
   | { stav: 'nepovoleno' }
@@ -162,6 +167,7 @@ export type SouhrnTridy =
       pocetDohralo: number
       celkem: number | null
       kompetence: Record<KompetenceKlic, number | null>
+      odpadani: Odpadani
     }
 
 /**
@@ -170,8 +176,8 @@ export type SouhrnTridy =
  * - Méně než MIN_HRACU_SOUHRN hráčů, kteří hru dohráli → { stav: 'malo-dat' }, ŽÁDNÁ čísla.
  * - Jinak průměry za třídu. Nikdy ne jednotlivé výsledky ani pořadí.
  *
- * Proti „odečtení“ jednotlivce: učitel dostává souhrny jen po třídách,
- * žádný souhrn za celou školu. Počty i průměry jsou za tutéž skupinu hráčů.
+ * „Kde žáci odpadají“: počet hráčů, kteří dokončili jednotlivé akty, jen nad prahem.
+ * Souhrn celé školy počítá souhrnSkoly() s ochranou proti dopočítání.
  */
 export async function souhrnTridy(payload: Payload, user: Uzivatel, tridaId: number | string): Promise<SouhrnTridy> {
   const jeTym = user?.role === 'tym'
@@ -191,17 +197,128 @@ export async function souhrnTridy(payload: Payload, user: Uzivatel, tridaId: num
 
   const vysledky = await payload.find({
     collection: 'vysledky',
-    where: { hrac: { in: ids }, dokonceno: { equals: true } },
+    where: { hrac: { in: ids } },
     pagination: false,
     depth: 0,
     overrideAccess: true,
   })
-  if (vysledky.docs.length < MIN_HRACU_SOUHRN) return { stav: 'malo-dat' }
+  const dohrane = vysledky.docs.filter((v) => v.dokonceno)
+  if (dohrane.length < MIN_HRACU_SOUHRN) return { stav: 'malo-dat' }
 
-  return { stav: 'ok', pocetHracu: ids.length, pocetDohralo: vysledky.docs.length, ...prumery(vysledky.docs) }
+  return {
+    stav: 'ok',
+    pocetHracu: ids.length,
+    pocetDohralo: dohrane.length,
+    ...prumery(dohrane),
+    odpadani: odpadani(vysledky.docs),
+  }
+}
+
+/* ---------- Škola (souhrn za celou školu) ---------- */
+
+export type SouhrnSkoly =
+  | { stav: 'nepovoleno' }
+  | { stav: 'malo-dat'; duvod: 'malo-hracu' | 'dopocitani' }
+  | {
+      stav: 'ok'
+      pocetHracu: number
+      pocetDohralo: number
+      celkem: number | null
+      kompetence: Record<KompetenceKlic, number | null>
+      /** Průměr hráčů ze všech škol; null, když by z něj šlo dopočítat malou skupinu. */
+      prumerSkol: { celkem: number | null; kompetence: Record<KompetenceKlic, number | null> } | null
+    }
+
+/**
+ * Souhrn celé školy pro jejího učitele (nebo tým).
+ * - Cizí škola → { stav: 'nepovoleno' }.
+ * - Méně než MIN_HRACU_SOUHRN dohraných → „málo dat“.
+ * - OCHRANA PROTI DOPOČÍTÁNÍ: souhrny tříd nad prahem jsou vidět. Kdyby hráčů školy
+ *   mimo tyto třídy bylo 1 až MIN_HRACU_SOUHRN − 1, šlo by jejich výsledek spočítat
+ *   jako „škola minus třídy“. V tom případě souhrn školy neukážeme vůbec.
+ */
+export async function souhrnSkoly(payload: Payload, user: Uzivatel, skolaId: number | string): Promise<SouhrnSkoly> {
+  if (!jeTym(user) && skolaUcitele(user) !== String(skolaId)) return { stav: 'nepovoleno' }
+
+  // Hráči všech škol (bez veřejnosti). Čte server, učitel dostane jen průměry.
+  const hraci = await payload.find({
+    collection: 'hraci',
+    where: { skola: { exists: true } },
+    pagination: false,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const hracPodleId = new Map(hraci.docs.map((h) => [String(h.id), h]))
+  const zeSkoly = hraci.docs.filter((h) => idZRelace(h.skola) === String(skolaId))
+  if (zeSkoly.length === 0) return { stav: 'malo-dat', duvod: 'malo-hracu' }
+
+  const vysledky = await payload.find({
+    collection: 'vysledky',
+    where: { hrac: { in: hraci.docs.map((h) => h.id) }, dokonceno: { equals: true } },
+    pagination: false,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const dohrane = vysledky.docs
+    .map((v) => ({ v, h: hracPodleId.get(idZRelace(v.hrac) ?? '') }))
+    .filter((x): x is { v: (typeof vysledky.docs)[number]; h: (typeof hraci.docs)[number] } => !!x.h)
+  const nasi = dohrane.filter((x) => idZRelace(x.h.skola) === String(skolaId))
+  if (nasi.length < MIN_HRACU_SOUHRN) return { stav: 'malo-dat', duvod: 'malo-hracu' }
+
+  const poTridach = new Map<string, number>()
+  for (const x of nasi) {
+    const t = idZRelace(x.h.trida) ?? 'bez-tridy'
+    poTridach.set(t, (poTridach.get(t) ?? 0) + 1)
+  }
+  const veViditelnychTridach = [...poTridach.entries()]
+    .filter(([t, n]) => t !== 'bez-tridy' && n >= MIN_HRACU_SOUHRN)
+    .reduce((a, [, n]) => a + n, 0)
+  const zbytek = nasi.length - veViditelnychTridach
+  if (zbytek > 0 && zbytek < MIN_HRACU_SOUHRN) return { stav: 'malo-dat', duvod: 'dopocitani' }
+
+  // Stejné pravidlo pro průměr škol: „všechny školy minus naše“ nesmí být malá skupina.
+  const ostatni = dohrane.length - nasi.length
+  const prumerSkol = ostatni === 0 || ostatni >= MIN_HRACU_SOUHRN ? prumery(dohrane.map((x) => x.v)) : null
+
+  return { stav: 'ok', pocetHracu: zeSkoly.length, pocetDohralo: nasi.length, ...prumery(nasi.map((x) => x.v)), prumerSkol }
+}
+
+/* ---------- Tým: nový odkaz pro studenta ---------- */
+
+/**
+ * Vydá hráči nový token. Starý odkaz /v/<token> tím přestane platit.
+ * Smí jen tým (kontroluje to i Payload přes overrideAccess: false).
+ * Vrátí nový token, nebo null, když to uživatel nesmí nebo hráč neexistuje.
+ */
+export async function vydejNovyOdkaz(payload: Payload, user: Uzivatel, hracId: number | string): Promise<string | null> {
+  if (!jeTym(user) || !/^\d+$/.test(String(hracId))) return null
+  try {
+    const h = await payload.update({
+      collection: 'hraci',
+      id: hracId,
+      data: { token: novyToken() },
+      depth: 0,
+      user,
+      overrideAccess: false,
+    })
+    return h.token ?? null
+  } catch {
+    return null
+  }
 }
 
 /* ---------- Pomocné ---------- */
+
+/** Akt je dokončený, když mají výsledek všechny jeho úkoly. */
+function odpadani(docs: Array<{ ukoly?: unknown }>): Odpadani {
+  return AKTY.map((akt) => ({
+    akt: akt.nazev,
+    dokoncilo: docs.filter((d) => {
+      const u = (d.ukoly ?? {}) as Record<string, number | null | undefined>
+      return akt.ukoly.every(([k]) => typeof u[k] === 'number')
+    }).length,
+  }))
+}
 
 type VysledekProPrumer = {
   celkem?: { skore?: number | null } | null

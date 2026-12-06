@@ -64,13 +64,29 @@ Pohled studenta: přihlas se jako tým a v části **Zobrazit jako** vyber hrá�
 | `pnpm seed` | fiktivní data (42 hráčů, 2 školy, 4 třídy, veřejnost), texty, pásma, demo účty; jde spustit opakovaně |
 | `pnpm test` | testy oprávnění, tokenu, souhrnů a endpointu (Vitest, proti databázi) |
 
-## Endpoint souhrnů
+## Endpointy souhrnů
 
 `GET /api/souhrny/trida/:id` (přihlášený učitel nebo tým)
 
 - `401` nepřihlášený · `403` cizí třída
 - `200 { "stav": "malo-dat" }` pod prahem, bez jediného čísla
-- `200 { "stav": "ok", "pocetHracu", "pocetDohralo", "celkem", "kompetence" }`
+- `200 { "stav": "ok", "pocetHracu", "pocetDohralo", "celkem", "kompetence", "odpadani" }` (`odpadani` = kolik hráčů dokončilo který akt)
+
+`GET /api/souhrny/skola/:id` (přihlášený učitel své školy nebo tým)
+
+- `401` nepřihlášený · `403` cizí škola
+- `200 { "stav": "malo-dat", "duvod": "malo-hracu" | "dopocitani" }` bez čísel
+- `200 { "stav": "ok", "pocetHracu", "pocetDohralo", "celkem", "kompetence", "prumerSkol" }`
+
+## Adresy pohledů
+
+| Pohled | Adresa |
+| --- | --- |
+| Student | `/v/<token>` |
+| Učitel | `/ucitel` (přehled) a `/ucitel/<skola>/<trida>`, např. `/ucitel/javorova/3a` |
+| Tým | `/tym`, správa obsahu `/admin` |
+
+Nový odkaz pro studenta vydá tým na stránce `/tym` (sekce „Nový odkaz pro studenta“). Starý odkaz tím přestane platit.
 
 ## Nasazení (Vercel nebo Railway)
 

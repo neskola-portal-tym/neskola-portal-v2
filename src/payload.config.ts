@@ -30,6 +30,8 @@ export default buildConfig({
   collections: kolekce,
   globals: globaly,
   endpoints: [souhrnTridyEndpoint],
+  // GraphQL nepoužíváme, proto je vypnuté (zadání: „Nepoužíváš-li GraphQL, vypni ho“).
+  graphQL: { disable: true },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

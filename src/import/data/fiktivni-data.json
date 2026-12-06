@@ -1,0 +1,2158 @@
+{
+ "skoly": [
+  {
+   "skolaId": "javorova",
+   "nazev": "Střední škola Javorová",
+   "mesto": "Horní Ves"
+  },
+  {
+   "skolaId": "ulesa",
+   "nazev": "Gymnázium U Lesa",
+   "mesto": "Dolní Polná"
+  }
+ ],
+ "hraci": [
+  {
+   "hracId": "123401",
+   "prezdivka": "Kuba",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": "2026-11-06",
+   "dokonceno": true,
+   "casHraniMin": 358,
+   "kompetence": {
+    "logicke": {
+     "skore": 74,
+     "percentil": 63
+    },
+    "reseni": {
+     "skore": 53,
+     "percentil": 31
+    },
+    "zodpovednost": {
+     "skore": 57,
+     "percentil": 48
+    },
+    "uceni": {
+     "skore": 56,
+     "percentil": 23
+    },
+    "analyticke": {
+     "skore": 31,
+     "percentil": 20
+    }
+   },
+   "celkem": {
+    "skore": 54,
+    "percentil": 37
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 40,
+    "bludiste": 30,
+    "sochy": 40,
+    "okna": 30,
+    "svicky": 40,
+    "krypta": 40,
+    "pismena": 70,
+    "rytir": 60,
+    "parkour": 30,
+    "klenoty": 30
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123402",
+   "prezdivka": "Bára",
+   "datumRegistrace": "2026-11-03",
+   "datumDohrani": "2026-11-05",
+   "dokonceno": true,
+   "casHraniMin": 230,
+   "kompetence": {
+    "logicke": {
+     "skore": 53,
+     "percentil": 47
+    },
+    "reseni": {
+     "skore": 82,
+     "percentil": 73
+    },
+    "zodpovednost": {
+     "skore": 72,
+     "percentil": 62
+    },
+    "uceni": {
+     "skore": 48,
+     "percentil": 39
+    },
+    "analyticke": {
+     "skore": 84,
+     "percentil": 79
+    }
+   },
+   "celkem": {
+    "skore": 67,
+    "percentil": 60
+   },
+   "ukoly": {
+    "vitriny": 100,
+    "nahrobky": 30,
+    "bludiste": 70,
+    "sochy": 100,
+    "okna": 40,
+    "svicky": 70,
+    "krypta": 90,
+    "pismena": 70,
+    "rytir": 70,
+    "parkour": 60,
+    "klenoty": 60
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123403",
+   "prezdivka": "Ondra",
+   "datumRegistrace": "2026-11-13",
+   "datumDohrani": "2026-11-21",
+   "dokonceno": true,
+   "casHraniMin": 207,
+   "kompetence": {
+    "logicke": {
+     "skore": 94,
+     "percentil": 99
+    },
+    "reseni": {
+     "skore": 81,
+     "percentil": 89
+    },
+    "zodpovednost": {
+     "skore": 79,
+     "percentil": 72
+    },
+    "uceni": {
+     "skore": 55,
+     "percentil": 53
+    },
+    "analyticke": {
+     "skore": 71,
+     "percentil": 48
+    }
+   },
+   "celkem": {
+    "skore": 76,
+    "percentil": 72
+   },
+   "ukoly": {
+    "vitriny": 40,
+    "nahrobky": 100,
+    "bludiste": 50,
+    "sochy": 70,
+    "okna": 90,
+    "svicky": 30,
+    "krypta": 80,
+    "pismena": 70,
+    "rytir": 30,
+    "parkour": 50,
+    "klenoty": 70
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123404",
+   "prezdivka": "Ema",
+   "datumRegistrace": "2026-11-14",
+   "datumDohrani": "2026-11-20",
+   "dokonceno": true,
+   "casHraniMin": 348,
+   "kompetence": {
+    "logicke": {
+     "skore": 50,
+     "percentil": 55
+    },
+    "reseni": {
+     "skore": 63,
+     "percentil": 60
+    },
+    "zodpovednost": {
+     "skore": 83,
+     "percentil": 84
+    },
+    "uceni": {
+     "skore": 84,
+     "percentil": 70
+    },
+    "analyticke": {
+     "skore": 100,
+     "percentil": 78
+    }
+   },
+   "celkem": {
+    "skore": 76,
+    "percentil": 69
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 70,
+    "bludiste": 70,
+    "sochy": 40,
+    "okna": 50,
+    "svicky": 80,
+    "krypta": 80,
+    "pismena": 40,
+    "rytir": 100,
+    "parkour": 40,
+    "klenoty": 90
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123405",
+   "prezdivka": "Tomáš",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 32,
+   "kompetence": {
+    "logicke": {
+     "skore": 77,
+     "percentil": 89
+    },
+    "reseni": {
+     "skore": 74,
+     "percentil": 36
+    },
+    "zodpovednost": {
+     "skore": 77,
+     "percentil": 66
+    },
+    "uceni": {
+     "skore": 43,
+     "percentil": 36
+    },
+    "analyticke": {
+     "skore": 79,
+     "percentil": 54
+    }
+   },
+   "celkem": {
+    "skore": 70,
+    "percentil": 56
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 70,
+    "bludiste": 30,
+    "sochy": null,
+    "okna": null,
+    "svicky": null,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123406",
+   "prezdivka": "Klára",
+   "datumRegistrace": "2026-11-02",
+   "datumDohrani": "2026-11-08",
+   "dokonceno": true,
+   "casHraniMin": 207,
+   "kompetence": {
+    "logicke": {
+     "skore": 79,
+     "percentil": 55
+    },
+    "reseni": {
+     "skore": 36,
+     "percentil": 26
+    },
+    "zodpovednost": {
+     "skore": 50,
+     "percentil": 36
+    },
+    "uceni": {
+     "skore": 79,
+     "percentil": 81
+    },
+    "analyticke": {
+     "skore": 91,
+     "percentil": 70
+    }
+   },
+   "celkem": {
+    "skore": 67,
+    "percentil": 53
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 100,
+    "bludiste": 60,
+    "sochy": 70,
+    "okna": 60,
+    "svicky": 100,
+    "krypta": 80,
+    "pismena": 50,
+    "rytir": 60,
+    "parkour": 70,
+    "klenoty": 30
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123407",
+   "prezdivka": "Vojta",
+   "datumRegistrace": "2026-11-09",
+   "datumDohrani": "2026-11-11",
+   "dokonceno": true,
+   "casHraniMin": 312,
+   "kompetence": {
+    "logicke": {
+     "skore": 62,
+     "percentil": 44
+    },
+    "reseni": {
+     "skore": 55,
+     "percentil": 59
+    },
+    "zodpovednost": {
+     "skore": 75,
+     "percentil": 77
+    },
+    "uceni": {
+     "skore": 65,
+     "percentil": 45
+    },
+    "analyticke": {
+     "skore": 47,
+     "percentil": 46
+    }
+   },
+   "celkem": {
+    "skore": 60,
+    "percentil": 54
+   },
+   "ukoly": {
+    "vitriny": 40,
+    "nahrobky": 50,
+    "bludiste": 60,
+    "sochy": 30,
+    "okna": 80,
+    "svicky": 80,
+    "krypta": 70,
+    "pismena": 60,
+    "rytir": 80,
+    "parkour": 70,
+    "klenoty": 100
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123408",
+   "prezdivka": "Anna",
+   "datumRegistrace": "2026-11-03",
+   "datumDohrani": "2026-11-12",
+   "dokonceno": true,
+   "casHraniMin": 354,
+   "kompetence": {
+    "logicke": {
+     "skore": 58,
+     "percentil": 49
+    },
+    "reseni": {
+     "skore": 80,
+     "percentil": 51
+    },
+    "zodpovednost": {
+     "skore": 72,
+     "percentil": 77
+    },
+    "uceni": {
+     "skore": 75,
+     "percentil": 78
+    },
+    "analyticke": {
+     "skore": 55,
+     "percentil": 35
+    }
+   },
+   "celkem": {
+    "skore": 68,
+    "percentil": 58
+   },
+   "ukoly": {
+    "vitriny": 80,
+    "nahrobky": 30,
+    "bludiste": 70,
+    "sochy": 90,
+    "okna": 60,
+    "svicky": 90,
+    "krypta": 50,
+    "pismena": 80,
+    "rytir": 70,
+    "parkour": 30,
+    "klenoty": 40
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123409",
+   "prezdivka": "Matěj",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-15",
+   "dokonceno": true,
+   "casHraniMin": 291,
+   "kompetence": {
+    "logicke": {
+     "skore": 64,
+     "percentil": 71
+    },
+    "reseni": {
+     "skore": 45,
+     "percentil": 60
+    },
+    "zodpovednost": {
+     "skore": 61,
+     "percentil": 58
+    },
+    "uceni": {
+     "skore": 69,
+     "percentil": 50
+    },
+    "analyticke": {
+     "skore": 42,
+     "percentil": 28
+    }
+   },
+   "celkem": {
+    "skore": 56,
+    "percentil": 53
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 90,
+    "bludiste": 40,
+    "sochy": 30,
+    "okna": 70,
+    "svicky": 90,
+    "krypta": 40,
+    "pismena": 50,
+    "rytir": 70,
+    "parkour": 70,
+    "klenoty": 70
+   },
+   "skolaId": "javorova",
+   "trida": "3.A",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123410",
+   "prezdivka": "Tereza",
+   "datumRegistrace": "2026-11-05",
+   "datumDohrani": "2026-11-13",
+   "dokonceno": true,
+   "casHraniMin": 232,
+   "kompetence": {
+    "logicke": {
+     "skore": 61,
+     "percentil": 47
+    },
+    "reseni": {
+     "skore": 66,
+     "percentil": 62
+    },
+    "zodpovednost": {
+     "skore": 58,
+     "percentil": 58
+    },
+    "uceni": {
+     "skore": 93,
+     "percentil": 68
+    },
+    "analyticke": {
+     "skore": 92,
+     "percentil": 56
+    }
+   },
+   "celkem": {
+    "skore": 74,
+    "percentil": 58
+   },
+   "ukoly": {
+    "vitriny": 40,
+    "nahrobky": 100,
+    "bludiste": 100,
+    "sochy": 40,
+    "okna": 60,
+    "svicky": 70,
+    "krypta": 70,
+    "pismena": 50,
+    "rytir": 30,
+    "parkour": 80,
+    "klenoty": 30
+   },
+   "skolaId": "javorova",
+   "trida": "4.B",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123411",
+   "prezdivka": "Filip",
+   "datumRegistrace": "2026-11-03",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 110,
+   "kompetence": {
+    "logicke": {
+     "skore": 59,
+     "percentil": 45
+    },
+    "reseni": {
+     "skore": 33,
+     "percentil": 18
+    },
+    "zodpovednost": {
+     "skore": 50,
+     "percentil": 15
+    },
+    "uceni": {
+     "skore": 64,
+     "percentil": 35
+    },
+    "analyticke": {
+     "skore": 46,
+     "percentil": 50
+    }
+   },
+   "celkem": {
+    "skore": 50,
+    "percentil": 32
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 70,
+    "bludiste": 60,
+    "sochy": 50,
+    "okna": 90,
+    "svicky": 90,
+    "krypta": 50,
+    "pismena": 100,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": "javorova",
+   "trida": "4.B",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123412",
+   "prezdivka": "Adéla",
+   "datumRegistrace": "2026-11-03",
+   "datumDohrani": "2026-11-11",
+   "dokonceno": true,
+   "casHraniMin": 243,
+   "kompetence": {
+    "logicke": {
+     "skore": 42,
+     "percentil": 55
+    },
+    "reseni": {
+     "skore": 58,
+     "percentil": 37
+    },
+    "zodpovednost": {
+     "skore": 58,
+     "percentil": 48
+    },
+    "uceni": {
+     "skore": 57,
+     "percentil": 48
+    },
+    "analyticke": {
+     "skore": 60,
+     "percentil": 76
+    }
+   },
+   "celkem": {
+    "skore": 55,
+    "percentil": 52
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 30,
+    "bludiste": 70,
+    "sochy": 40,
+    "okna": 70,
+    "svicky": 80,
+    "krypta": 30,
+    "pismena": 40,
+    "rytir": 70,
+    "parkour": 60,
+    "klenoty": 60
+   },
+   "skolaId": "javorova",
+   "trida": "4.B",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123413",
+   "prezdivka": "Lukáš",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-10",
+   "dokonceno": true,
+   "casHraniMin": 266,
+   "kompetence": {
+    "logicke": {
+     "skore": 87,
+     "percentil": 73
+    },
+    "reseni": {
+     "skore": 63,
+     "percentil": 72
+    },
+    "zodpovednost": {
+     "skore": 84,
+     "percentil": 67
+    },
+    "uceni": {
+     "skore": 47,
+     "percentil": 51
+    },
+    "analyticke": {
+     "skore": 66,
+     "percentil": 67
+    }
+   },
+   "celkem": {
+    "skore": 69,
+    "percentil": 66
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 70,
+    "bludiste": 80,
+    "sochy": 50,
+    "okna": 40,
+    "svicky": 30,
+    "krypta": 60,
+    "pismena": 60,
+    "rytir": 100,
+    "parkour": 50,
+    "klenoty": 100
+   },
+   "skolaId": "javorova",
+   "trida": "4.B",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123414",
+   "prezdivka": "Nela",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": "2026-11-12",
+   "dokonceno": true,
+   "casHraniMin": 259,
+   "kompetence": {
+    "logicke": {
+     "skore": 40,
+     "percentil": 50
+    },
+    "reseni": {
+     "skore": 66,
+     "percentil": 39
+    },
+    "zodpovednost": {
+     "skore": 30,
+     "percentil": 27
+    },
+    "uceni": {
+     "skore": 87,
+     "percentil": 55
+    },
+    "analyticke": {
+     "skore": 48,
+     "percentil": 34
+    }
+   },
+   "celkem": {
+    "skore": 54,
+    "percentil": 41
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 40,
+    "bludiste": 100,
+    "sochy": 30,
+    "okna": 60,
+    "svicky": 100,
+    "krypta": 70,
+    "pismena": 100,
+    "rytir": 50,
+    "parkour": 70,
+    "klenoty": 70
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123415",
+   "prezdivka": "Šimon",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-13",
+   "dokonceno": true,
+   "casHraniMin": 270,
+   "kompetence": {
+    "logicke": {
+     "skore": 81,
+     "percentil": 52
+    },
+    "reseni": {
+     "skore": 91,
+     "percentil": 96
+    },
+    "zodpovednost": {
+     "skore": 43,
+     "percentil": 34
+    },
+    "uceni": {
+     "skore": 76,
+     "percentil": 81
+    },
+    "analyticke": {
+     "skore": 65,
+     "percentil": 73
+    }
+   },
+   "celkem": {
+    "skore": 71,
+    "percentil": 67
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 80,
+    "bludiste": 100,
+    "sochy": 90,
+    "okna": 90,
+    "svicky": 90,
+    "krypta": 100,
+    "pismena": 90,
+    "rytir": 70,
+    "parkour": 40,
+    "klenoty": 100
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123416",
+   "prezdivka": "Eliška",
+   "datumRegistrace": "2026-11-01",
+   "datumDohrani": "2026-11-02",
+   "dokonceno": true,
+   "casHraniMin": 253,
+   "kompetence": {
+    "logicke": {
+     "skore": 72,
+     "percentil": 65
+    },
+    "reseni": {
+     "skore": 79,
+     "percentil": 64
+    },
+    "zodpovednost": {
+     "skore": 59,
+     "percentil": 76
+    },
+    "uceni": {
+     "skore": 57,
+     "percentil": 54
+    },
+    "analyticke": {
+     "skore": 52,
+     "percentil": 28
+    }
+   },
+   "celkem": {
+    "skore": 63,
+    "percentil": 57
+   },
+   "ukoly": {
+    "vitriny": 100,
+    "nahrobky": 60,
+    "bludiste": 90,
+    "sochy": 90,
+    "okna": 70,
+    "svicky": 90,
+    "krypta": 100,
+    "pismena": 40,
+    "rytir": 100,
+    "parkour": 90,
+    "klenoty": 40
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123417",
+   "prezdivka": "David",
+   "datumRegistrace": "2026-11-14",
+   "datumDohrani": "2026-11-19",
+   "dokonceno": true,
+   "casHraniMin": 200,
+   "kompetence": {
+    "logicke": {
+     "skore": 47,
+     "percentil": 26
+    },
+    "reseni": {
+     "skore": 44,
+     "percentil": 45
+    },
+    "zodpovednost": {
+     "skore": 35,
+     "percentil": 21
+    },
+    "uceni": {
+     "skore": 46,
+     "percentil": 39
+    },
+    "analyticke": {
+     "skore": 51,
+     "percentil": 36
+    }
+   },
+   "celkem": {
+    "skore": 44,
+    "percentil": 33
+   },
+   "ukoly": {
+    "vitriny": 80,
+    "nahrobky": 50,
+    "bludiste": 80,
+    "sochy": 80,
+    "okna": 30,
+    "svicky": 70,
+    "krypta": 70,
+    "pismena": 70,
+    "rytir": 60,
+    "parkour": 50,
+    "klenoty": 60
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123418",
+   "prezdivka": "Zuzka",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": "2026-11-09",
+   "dokonceno": true,
+   "casHraniMin": 287,
+   "kompetence": {
+    "logicke": {
+     "skore": 59,
+     "percentil": 51
+    },
+    "reseni": {
+     "skore": 76,
+     "percentil": 63
+    },
+    "zodpovednost": {
+     "skore": 76,
+     "percentil": 45
+    },
+    "uceni": {
+     "skore": 33,
+     "percentil": 39
+    },
+    "analyticke": {
+     "skore": 43,
+     "percentil": 47
+    }
+   },
+   "celkem": {
+    "skore": 57,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 50,
+    "nahrobky": 30,
+    "bludiste": 60,
+    "sochy": 100,
+    "okna": 70,
+    "svicky": 100,
+    "krypta": 60,
+    "pismena": 80,
+    "rytir": 90,
+    "parkour": 30,
+    "klenoty": 100
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123419",
+   "prezdivka": "Adam",
+   "datumRegistrace": "2026-11-05",
+   "datumDohrani": "2026-11-11",
+   "dokonceno": true,
+   "casHraniMin": 205,
+   "kompetence": {
+    "logicke": {
+     "skore": 28,
+     "percentil": 13
+    },
+    "reseni": {
+     "skore": 88,
+     "percentil": 86
+    },
+    "zodpovednost": {
+     "skore": 59,
+     "percentil": 54
+    },
+    "uceni": {
+     "skore": 76,
+     "percentil": 50
+    },
+    "analyticke": {
+     "skore": 40,
+     "percentil": 38
+    }
+   },
+   "celkem": {
+    "skore": 58,
+    "percentil": 48
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 40,
+    "bludiste": 70,
+    "sochy": 30,
+    "okna": 100,
+    "svicky": 50,
+    "krypta": 50,
+    "pismena": 50,
+    "rytir": 80,
+    "parkour": 80,
+    "klenoty": 50
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123420",
+   "prezdivka": "Lucie",
+   "datumRegistrace": "2026-11-09",
+   "datumDohrani": "2026-11-10",
+   "dokonceno": true,
+   "casHraniMin": 129,
+   "kompetence": {
+    "logicke": {
+     "skore": 55,
+     "percentil": 42
+    },
+    "reseni": {
+     "skore": 78,
+     "percentil": 86
+    },
+    "zodpovednost": {
+     "skore": 46,
+     "percentil": 23
+    },
+    "uceni": {
+     "skore": 43,
+     "percentil": 31
+    },
+    "analyticke": {
+     "skore": 68,
+     "percentil": 65
+    }
+   },
+   "celkem": {
+    "skore": 58,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 60,
+    "bludiste": 40,
+    "sochy": 70,
+    "okna": 50,
+    "svicky": 100,
+    "krypta": 70,
+    "pismena": 50,
+    "rytir": 80,
+    "parkour": 60,
+    "klenoty": 60
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123421",
+   "prezdivka": "Marek",
+   "datumRegistrace": "2026-11-07",
+   "datumDohrani": "2026-11-09",
+   "dokonceno": true,
+   "casHraniMin": 331,
+   "kompetence": {
+    "logicke": {
+     "skore": 61,
+     "percentil": 51
+    },
+    "reseni": {
+     "skore": 66,
+     "percentil": 70
+    },
+    "zodpovednost": {
+     "skore": 79,
+     "percentil": 62
+    },
+    "uceni": {
+     "skore": 65,
+     "percentil": 47
+    },
+    "analyticke": {
+     "skore": 59,
+     "percentil": 50
+    }
+   },
+   "celkem": {
+    "skore": 66,
+    "percentil": 56
+   },
+   "ukoly": {
+    "vitriny": 60,
+    "nahrobky": 30,
+    "bludiste": 80,
+    "sochy": 80,
+    "okna": 90,
+    "svicky": 80,
+    "krypta": 70,
+    "pismena": 100,
+    "rytir": 60,
+    "parkour": 90,
+    "klenoty": 70
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123422",
+   "prezdivka": "Natálie",
+   "datumRegistrace": "2026-11-01",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 136,
+   "kompetence": {
+    "logicke": {
+     "skore": 63,
+     "percentil": 44
+    },
+    "reseni": {
+     "skore": 86,
+     "percentil": 80
+    },
+    "zodpovednost": {
+     "skore": 80,
+     "percentil": 82
+    },
+    "uceni": {
+     "skore": 76,
+     "percentil": 68
+    },
+    "analyticke": {
+     "skore": 72,
+     "percentil": 43
+    }
+   },
+   "celkem": {
+    "skore": 75,
+    "percentil": 63
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 50,
+    "bludiste": null,
+    "sochy": null,
+    "okna": null,
+    "svicky": null,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123423",
+   "prezdivka": "Daniel",
+   "datumRegistrace": "2026-11-12",
+   "datumDohrani": "2026-11-13",
+   "dokonceno": true,
+   "casHraniMin": 277,
+   "kompetence": {
+    "logicke": {
+     "skore": 62,
+     "percentil": 64
+    },
+    "reseni": {
+     "skore": 70,
+     "percentil": 45
+    },
+    "zodpovednost": {
+     "skore": 77,
+     "percentil": 67
+    },
+    "uceni": {
+     "skore": 35,
+     "percentil": 1
+    },
+    "analyticke": {
+     "skore": 34,
+     "percentil": 9
+    }
+   },
+   "celkem": {
+    "skore": 55,
+    "percentil": 37
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 70,
+    "bludiste": 50,
+    "sochy": 60,
+    "okna": 90,
+    "svicky": 30,
+    "krypta": 70,
+    "pismena": 60,
+    "rytir": 90,
+    "parkour": 90,
+    "klenoty": 50
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123424",
+   "prezdivka": "Sára",
+   "datumRegistrace": "2026-11-09",
+   "datumDohrani": "2026-11-13",
+   "dokonceno": true,
+   "casHraniMin": 171,
+   "kompetence": {
+    "logicke": {
+     "skore": 62,
+     "percentil": 48
+    },
+    "reseni": {
+     "skore": 84,
+     "percentil": 46
+    },
+    "zodpovednost": {
+     "skore": 47,
+     "percentil": 35
+    },
+    "uceni": {
+     "skore": 39,
+     "percentil": 24
+    },
+    "analyticke": {
+     "skore": 52,
+     "percentil": 30
+    }
+   },
+   "celkem": {
+    "skore": 56,
+    "percentil": 36
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 80,
+    "bludiste": 50,
+    "sochy": 80,
+    "okna": 70,
+    "svicky": 70,
+    "krypta": 40,
+    "pismena": 40,
+    "rytir": 80,
+    "parkour": 70,
+    "klenoty": 100
+   },
+   "skolaId": "ulesa",
+   "trida": "2.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123425",
+   "prezdivka": "Jakub",
+   "datumRegistrace": "2026-11-14",
+   "datumDohrani": "2026-11-21",
+   "dokonceno": true,
+   "casHraniMin": 278,
+   "kompetence": {
+    "logicke": {
+     "skore": 85,
+     "percentil": 78
+    },
+    "reseni": {
+     "skore": 82,
+     "percentil": 83
+    },
+    "zodpovednost": {
+     "skore": 69,
+     "percentil": 51
+    },
+    "uceni": {
+     "skore": 52,
+     "percentil": 37
+    },
+    "analyticke": {
+     "skore": 76,
+     "percentil": 48
+    }
+   },
+   "celkem": {
+    "skore": 72,
+    "percentil": 59
+   },
+   "ukoly": {
+    "vitriny": 100,
+    "nahrobky": 50,
+    "bludiste": 40,
+    "sochy": 70,
+    "okna": 90,
+    "svicky": 70,
+    "krypta": 40,
+    "pismena": 40,
+    "rytir": 90,
+    "parkour": 30,
+    "klenoty": 70
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123426",
+   "prezdivka": "Kristýna",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-12",
+   "dokonceno": true,
+   "casHraniMin": 300,
+   "kompetence": {
+    "logicke": {
+     "skore": 90,
+     "percentil": 91
+    },
+    "reseni": {
+     "skore": 50,
+     "percentil": 36
+    },
+    "zodpovednost": {
+     "skore": 60,
+     "percentil": 29
+    },
+    "uceni": {
+     "skore": 61,
+     "percentil": 49
+    },
+    "analyticke": {
+     "skore": 53,
+     "percentil": 45
+    }
+   },
+   "celkem": {
+    "skore": 62,
+    "percentil": 50
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 100,
+    "bludiste": 70,
+    "sochy": 60,
+    "okna": 40,
+    "svicky": 100,
+    "krypta": 60,
+    "pismena": 40,
+    "rytir": 70,
+    "parkour": 30,
+    "klenoty": 40
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123427",
+   "prezdivka": "Petr",
+   "datumRegistrace": "2026-11-09",
+   "datumDohrani": "2026-11-12",
+   "dokonceno": true,
+   "casHraniMin": 237,
+   "kompetence": {
+    "logicke": {
+     "skore": 48,
+     "percentil": 27
+    },
+    "reseni": {
+     "skore": 57,
+     "percentil": 47
+    },
+    "zodpovednost": {
+     "skore": 79,
+     "percentil": 49
+    },
+    "uceni": {
+     "skore": 49,
+     "percentil": 18
+    },
+    "analyticke": {
+     "skore": 51,
+     "percentil": 46
+    }
+   },
+   "celkem": {
+    "skore": 56,
+    "percentil": 37
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 50,
+    "bludiste": 50,
+    "sochy": 90,
+    "okna": 70,
+    "svicky": 50,
+    "krypta": 40,
+    "pismena": 30,
+    "rytir": 70,
+    "parkour": 50,
+    "klenoty": 30
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123428",
+   "prezdivka": "Veronika",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 57,
+   "kompetence": {
+    "logicke": {
+     "skore": 60,
+     "percentil": 38
+    },
+    "reseni": {
+     "skore": 52,
+     "percentil": 38
+    },
+    "zodpovednost": {
+     "skore": 48,
+     "percentil": 61
+    },
+    "uceni": {
+     "skore": 53,
+     "percentil": 20
+    },
+    "analyticke": {
+     "skore": 71,
+     "percentil": 45
+    }
+   },
+   "celkem": {
+    "skore": 56,
+    "percentil": 40
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 50,
+    "bludiste": 80,
+    "sochy": 100,
+    "okna": 90,
+    "svicky": null,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123429",
+   "prezdivka": "Honza",
+   "datumRegistrace": "2026-11-07",
+   "datumDohrani": "2026-11-12",
+   "dokonceno": true,
+   "casHraniMin": 348,
+   "kompetence": {
+    "logicke": {
+     "skore": 56,
+     "percentil": 40
+    },
+    "reseni": {
+     "skore": 83,
+     "percentil": 44
+    },
+    "zodpovednost": {
+     "skore": 59,
+     "percentil": 34
+    },
+    "uceni": {
+     "skore": 68,
+     "percentil": 48
+    },
+    "analyticke": {
+     "skore": 95,
+     "percentil": 73
+    }
+   },
+   "celkem": {
+    "skore": 72,
+    "percentil": 47
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 30,
+    "bludiste": 70,
+    "sochy": 80,
+    "okna": 70,
+    "svicky": 30,
+    "krypta": 70,
+    "pismena": 30,
+    "rytir": 100,
+    "parkour": 30,
+    "klenoty": 60
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123430",
+   "prezdivka": "Markéta",
+   "datumRegistrace": "2026-11-04",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 85,
+   "kompetence": {
+    "logicke": {
+     "skore": 53,
+     "percentil": 35
+    },
+    "reseni": {
+     "skore": 55,
+     "percentil": 66
+    },
+    "zodpovednost": {
+     "skore": 62,
+     "percentil": 57
+    },
+    "uceni": {
+     "skore": 54,
+     "percentil": 14
+    },
+    "analyticke": {
+     "skore": 74,
+     "percentil": 77
+    }
+   },
+   "celkem": {
+    "skore": 59,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 70,
+    "bludiste": 60,
+    "sochy": 70,
+    "okna": 40,
+    "svicky": 80,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123431",
+   "prezdivka": "Radek",
+   "datumRegistrace": "2026-11-13",
+   "datumDohrani": "2026-11-18",
+   "dokonceno": true,
+   "casHraniMin": 350,
+   "kompetence": {
+    "logicke": {
+     "skore": 56,
+     "percentil": 57
+    },
+    "reseni": {
+     "skore": 54,
+     "percentil": 60
+    },
+    "zodpovednost": {
+     "skore": 52,
+     "percentil": 26
+    },
+    "uceni": {
+     "skore": 60,
+     "percentil": 34
+    },
+    "analyticke": {
+     "skore": 71,
+     "percentil": 72
+    }
+   },
+   "celkem": {
+    "skore": 58,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 80,
+    "bludiste": 90,
+    "sochy": 50,
+    "okna": 60,
+    "svicky": 80,
+    "krypta": 70,
+    "pismena": 70,
+    "rytir": 80,
+    "parkour": 70,
+    "klenoty": 60
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": true
+  },
+  {
+   "hracId": "123432",
+   "prezdivka": "Julie",
+   "datumRegistrace": "2026-11-07",
+   "datumDohrani": "2026-11-09",
+   "dokonceno": true,
+   "casHraniMin": 201,
+   "kompetence": {
+    "logicke": {
+     "skore": 95,
+     "percentil": 81
+    },
+    "reseni": {
+     "skore": 54,
+     "percentil": 51
+    },
+    "zodpovednost": {
+     "skore": 57,
+     "percentil": 40
+    },
+    "uceni": {
+     "skore": 26,
+     "percentil": 21
+    },
+    "analyticke": {
+     "skore": 39,
+     "percentil": 19
+    }
+   },
+   "celkem": {
+    "skore": 54,
+    "percentil": 42
+   },
+   "ukoly": {
+    "vitriny": 90,
+    "nahrobky": 30,
+    "bludiste": 30,
+    "sochy": 70,
+    "okna": 60,
+    "svicky": 80,
+    "krypta": 50,
+    "pismena": 80,
+    "rytir": 40,
+    "parkour": 60,
+    "klenoty": 50
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123433",
+   "prezdivka": "Michal",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-07",
+   "dokonceno": true,
+   "casHraniMin": 224,
+   "kompetence": {
+    "logicke": {
+     "skore": 65,
+     "percentil": 46
+    },
+    "reseni": {
+     "skore": 59,
+     "percentil": 57
+    },
+    "zodpovednost": {
+     "skore": 86,
+     "percentil": 69
+    },
+    "uceni": {
+     "skore": 77,
+     "percentil": 65
+    },
+    "analyticke": {
+     "skore": 56,
+     "percentil": 52
+    }
+   },
+   "celkem": {
+    "skore": 68,
+    "percentil": 57
+   },
+   "ukoly": {
+    "vitriny": 40,
+    "nahrobky": 40,
+    "bludiste": 50,
+    "sochy": 50,
+    "okna": 40,
+    "svicky": 90,
+    "krypta": 70,
+    "pismena": 40,
+    "rytir": 100,
+    "parkour": 30,
+    "klenoty": 40
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123434",
+   "prezdivka": "Karolína",
+   "datumRegistrace": "2026-11-02",
+   "datumDohrani": "2026-11-08",
+   "dokonceno": true,
+   "casHraniMin": 189,
+   "kompetence": {
+    "logicke": {
+     "skore": 78,
+     "percentil": 70
+    },
+    "reseni": {
+     "skore": 42,
+     "percentil": 30
+    },
+    "zodpovednost": {
+     "skore": 65,
+     "percentil": 56
+    },
+    "uceni": {
+     "skore": 84,
+     "percentil": 82
+    },
+    "analyticke": {
+     "skore": 51,
+     "percentil": 30
+    }
+   },
+   "celkem": {
+    "skore": 64,
+    "percentil": 53
+   },
+   "ukoly": {
+    "vitriny": 80,
+    "nahrobky": 100,
+    "bludiste": 70,
+    "sochy": 100,
+    "okna": 90,
+    "svicky": 70,
+    "krypta": 70,
+    "pismena": 50,
+    "rytir": 50,
+    "parkour": 70,
+    "klenoty": 30
+   },
+   "skolaId": "ulesa",
+   "trida": "3.C",
+   "verejnost": false,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123435",
+   "prezdivka": "Patrik",
+   "datumRegistrace": "2026-11-02",
+   "datumDohrani": "2026-11-09",
+   "dokonceno": true,
+   "casHraniMin": 262,
+   "kompetence": {
+    "logicke": {
+     "skore": 46,
+     "percentil": 49
+    },
+    "reseni": {
+     "skore": 40,
+     "percentil": 31
+    },
+    "zodpovednost": {
+     "skore": 93,
+     "percentil": 83
+    },
+    "uceni": {
+     "skore": 52,
+     "percentil": 29
+    },
+    "analyticke": {
+     "skore": 83,
+     "percentil": 56
+    }
+   },
+   "celkem": {
+    "skore": 62,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 80,
+    "bludiste": 30,
+    "sochy": 80,
+    "okna": 30,
+    "svicky": 60,
+    "krypta": 100,
+    "pismena": 100,
+    "rytir": 40,
+    "parkour": 40,
+    "klenoty": 100
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123436",
+   "prezdivka": "Denisa",
+   "datumRegistrace": "2026-11-01",
+   "datumDohrani": "2026-11-09",
+   "dokonceno": true,
+   "casHraniMin": 123,
+   "kompetence": {
+    "logicke": {
+     "skore": 44,
+     "percentil": 38
+    },
+    "reseni": {
+     "skore": 49,
+     "percentil": 60
+    },
+    "zodpovednost": {
+     "skore": 66,
+     "percentil": 63
+    },
+    "uceni": {
+     "skore": 66,
+     "percentil": 73
+    },
+    "analyticke": {
+     "skore": 31,
+     "percentil": 36
+    }
+   },
+   "celkem": {
+    "skore": 51,
+    "percentil": 54
+   },
+   "ukoly": {
+    "vitriny": 60,
+    "nahrobky": 70,
+    "bludiste": 70,
+    "sochy": 40,
+    "okna": 40,
+    "svicky": 70,
+    "krypta": 70,
+    "pismena": 70,
+    "rytir": 80,
+    "parkour": 90,
+    "klenoty": 30
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123437",
+   "prezdivka": "Štěpán",
+   "datumRegistrace": "2026-11-14",
+   "datumDohrani": "2026-11-16",
+   "dokonceno": true,
+   "casHraniMin": 167,
+   "kompetence": {
+    "logicke": {
+     "skore": 63,
+     "percentil": 61
+    },
+    "reseni": {
+     "skore": 36,
+     "percentil": 9
+    },
+    "zodpovednost": {
+     "skore": 65,
+     "percentil": 52
+    },
+    "uceni": {
+     "skore": 54,
+     "percentil": 28
+    },
+    "analyticke": {
+     "skore": 44,
+     "percentil": 57
+    }
+   },
+   "celkem": {
+    "skore": 52,
+    "percentil": 41
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 30,
+    "bludiste": 80,
+    "sochy": 80,
+    "okna": 50,
+    "svicky": 40,
+    "krypta": 90,
+    "pismena": 60,
+    "rytir": 30,
+    "parkour": 60,
+    "klenoty": 40
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123438",
+   "prezdivka": "Hana",
+   "datumRegistrace": "2026-11-11",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 77,
+   "kompetence": {
+    "logicke": {
+     "skore": 61,
+     "percentil": 33
+    },
+    "reseni": {
+     "skore": 70,
+     "percentil": 50
+    },
+    "zodpovednost": {
+     "skore": 79,
+     "percentil": 73
+    },
+    "uceni": {
+     "skore": 50,
+     "percentil": 49
+    },
+    "analyticke": {
+     "skore": 24,
+     "percentil": 24
+    }
+   },
+   "celkem": {
+    "skore": 56,
+    "percentil": 45
+   },
+   "ukoly": {
+    "vitriny": 30,
+    "nahrobky": 60,
+    "bludiste": 80,
+    "sochy": 80,
+    "okna": 60,
+    "svicky": null,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123439",
+   "prezdivka": "Robert",
+   "datumRegistrace": "2026-11-10",
+   "datumDohrani": "2026-11-15",
+   "dokonceno": true,
+   "casHraniMin": 259,
+   "kompetence": {
+    "logicke": {
+     "skore": 60,
+     "percentil": 55
+    },
+    "reseni": {
+     "skore": 75,
+     "percentil": 84
+    },
+    "zodpovednost": {
+     "skore": 76,
+     "percentil": 73
+    },
+    "uceni": {
+     "skore": 61,
+     "percentil": 73
+    },
+    "analyticke": {
+     "skore": 81,
+     "percentil": 65
+    }
+   },
+   "celkem": {
+    "skore": 70,
+    "percentil": 70
+   },
+   "ukoly": {
+    "vitriny": 70,
+    "nahrobky": 100,
+    "bludiste": 70,
+    "sochy": 70,
+    "okna": 90,
+    "svicky": 40,
+    "krypta": 100,
+    "pismena": 70,
+    "rytir": 90,
+    "parkour": 70,
+    "klenoty": 90
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123440",
+   "prezdivka": "Jana",
+   "datumRegistrace": "2026-11-05",
+   "datumDohrani": null,
+   "dokonceno": false,
+   "casHraniMin": 110,
+   "kompetence": {
+    "logicke": {
+     "skore": 70,
+     "percentil": 31
+    },
+    "reseni": {
+     "skore": 67,
+     "percentil": 58
+    },
+    "zodpovednost": {
+     "skore": 77,
+     "percentil": 73
+    },
+    "uceni": {
+     "skore": 57,
+     "percentil": 53
+    },
+    "analyticke": {
+     "skore": 60,
+     "percentil": 54
+    }
+   },
+   "celkem": {
+    "skore": 66,
+    "percentil": 53
+   },
+   "ukoly": {
+    "vitriny": 100,
+    "nahrobky": 30,
+    "bludiste": 90,
+    "sochy": 70,
+    "okna": 90,
+    "svicky": 100,
+    "krypta": null,
+    "pismena": null,
+    "rytir": null,
+    "parkour": null,
+    "klenoty": null
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123441",
+   "prezdivka": "Igor",
+   "datumRegistrace": "2026-11-13",
+   "datumDohrani": "2026-11-15",
+   "dokonceno": true,
+   "casHraniMin": 377,
+   "kompetence": {
+    "logicke": {
+     "skore": 54,
+     "percentil": 47
+    },
+    "reseni": {
+     "skore": 56,
+     "percentil": 37
+    },
+    "zodpovednost": {
+     "skore": 61,
+     "percentil": 69
+    },
+    "uceni": {
+     "skore": 83,
+     "percentil": 45
+    },
+    "analyticke": {
+     "skore": 69,
+     "percentil": 49
+    }
+   },
+   "celkem": {
+    "skore": 64,
+    "percentil": 49
+   },
+   "ukoly": {
+    "vitriny": 100,
+    "nahrobky": 50,
+    "bludiste": 70,
+    "sochy": 70,
+    "okna": 70,
+    "svicky": 100,
+    "krypta": 90,
+    "pismena": 30,
+    "rytir": 100,
+    "parkour": 90,
+    "klenoty": 30
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  },
+  {
+   "hracId": "123442",
+   "prezdivka": "Monika",
+   "datumRegistrace": "2026-11-06",
+   "datumDohrani": "2026-11-10",
+   "dokonceno": true,
+   "casHraniMin": 246,
+   "kompetence": {
+    "logicke": {
+     "skore": 59,
+     "percentil": 61
+    },
+    "reseni": {
+     "skore": 67,
+     "percentil": 71
+    },
+    "zodpovednost": {
+     "skore": 41,
+     "percentil": 29
+    },
+    "uceni": {
+     "skore": 73,
+     "percentil": 49
+    },
+    "analyticke": {
+     "skore": 27,
+     "percentil": 17
+    }
+   },
+   "celkem": {
+    "skore": 53,
+    "percentil": 45
+   },
+   "ukoly": {
+    "vitriny": 40,
+    "nahrobky": 60,
+    "bludiste": 70,
+    "sochy": 90,
+    "okna": 40,
+    "svicky": 90,
+    "krypta": 40,
+    "pismena": 90,
+    "rytir": 90,
+    "parkour": 80,
+    "klenoty": 70
+   },
+   "skolaId": null,
+   "trida": null,
+   "verejnost": true,
+   "sdilenoSUcitelem": false
+  }
+ ]
+}

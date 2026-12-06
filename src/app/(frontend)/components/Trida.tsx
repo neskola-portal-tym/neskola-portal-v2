@@ -1,0 +1,160 @@
+import Link from 'next/link'
+import type { Pasmo, SouhrnTridy } from '@/lib/data'
+import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
+import type { Kompetence } from '@/payload-types'
+import { Pruhy } from './Pruhy'
+
+type Props = {
+  nazev: string
+  skola?: string | null
+  souhrn: SouhrnTridy
+  prumer: { celkem: number | null; kompetence: Record<KompetenceKlic, number | null> }
+  K: Record<KompetenceKlic, Kompetence>
+  pasma: Pasmo[]
+}
+
+/** Karta třídy v přehledu učitele. Pod prahem jen „málo dat“, žádná čísla. */
+export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; skola?: string | null; souhrn: SouhrnTridy; odkaz: string }) {
+  return (
+    <div className="card">
+      <p className="small muted" style={{ margin: 0 }}>{skola}</p>
+      <h2>Třída {nazev}</h2>
+      {souhrn.stav === 'ok' ? (
+        <>
+          <div className="grid g3" style={{ gap: 10 }}>
+            <div className="kpi">
+              <div className="n">{souhrn.pocetDohralo}</div>
+              <div className="l">dohrálo z {souhrn.pocetHracu}</div>
+            </div>
+            <div className="kpi">
+              <div className="n">{souhrn.celkem ?? '–'} %</div>
+              <div className="l">průměrné skóre</div>
+            </div>
+          </div>
+          <Link className="btn" href={odkaz} style={{ marginTop: 16 }}>
+            Otevřít souhrn
+          </Link>
+        </>
+      ) : (
+        <p className="note" style={{ margin: 0 }}>
+          <strong>Málo dat.</strong> Souhrn ukážeme, až hru dohraje aspoň {MIN_HRACU_SOUHRN} hráčů. Chráníme tím soukromí jednotlivců.
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Detail třídy: průměry za třídu proti průměru všech hráčů + tipy k interpretaci. */
+export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
+  if (souhrn.stav !== 'ok') {
+    return (
+      <div className="stack">
+        <div>
+          <div className="bar" />
+          <p className="muted" style={{ margin: 0 }}>{skola}</p>
+          <h1>Třída {nazev}</h1>
+        </div>
+        <p className="note">
+          <strong>Málo dat.</strong> Hru zatím dohrálo méně než {MIN_HRACU_SOUHRN} hráčů, takže souhrn neukazujeme. Z tak malé skupiny by šlo poznat konkrétní žáky.
+        </p>
+      </div>
+    )
+  }
+
+  const serazene = [...KOMPETENCE_KLICE].sort((a, b) => (souhrn.kompetence[b] ?? 0) - (souhrn.kompetence[a] ?? 0))
+  const silna = serazene[0]
+  const rozvoj = serazene[serazene.length - 1]
+
+  return (
+    <div className="stack">
+      <div>
+        <div className="bar" />
+        <p className="muted" style={{ margin: 0 }}>{skola}</p>
+        <h1>Třída {nazev}: souhrn výsledků</h1>
+      </div>
+
+      <div className="grid g4">
+        <div className="card kpi">
+          <div className="n">{souhrn.pocetHracu}</div>
+          <div className="l">hráčů ze třídy</div>
+        </div>
+        <div className="card kpi">
+          <div className="n">{souhrn.pocetDohralo}</div>
+          <div className="l">hru dohrálo</div>
+        </div>
+        <div className="card kpi">
+          <div className="n">{souhrn.celkem ?? '–'} %</div>
+          <div className="l">průměrné skóre třídy</div>
+        </div>
+        <div className="card kpi">
+          <div className="n">{prumer.celkem ?? '–'} %</div>
+          <div className="l">průměr všech hráčů</div>
+        </div>
+      </div>
+
+      <section className="card">
+        <h2>V čem je třída silná</h2>
+        <p className="muted small">Průměr třídy. Čárka je průměr všech hráčů. Počítá se jen z těch, kdo hru dohráli.</p>
+        <Pruhy
+          pasma={pasma}
+          legendaJa="Průměr třídy"
+          legendaPrumer="Průměr všech hráčů"
+          radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
+        />
+      </section>
+
+      <section className="grid g2">
+        <div className="tipbox">
+          <h3>Silná stránka třídy: {K[silna]?.nazev}</h3>
+          <p style={{ margin: 0 }}>
+            V průměru třídy vychází nejvýš. Žáci, kterým to jde, si ve výsledku přečtou: „{K[silna]?.silnaStranka}“
+          </p>
+        </div>
+        <div className="tipbox">
+          <h3>Prostor k rozvoji: {K[rozvoj]?.nazev}</h3>
+          <p style={{ margin: 0 }}>
+            Tady má třída nejvíc prostoru růst. Žáci dostávají tip: „{K[rozvoj]?.tip}“
+          </p>
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>Jak výsledky číst</h2>
+        <ul className="kroky">
+          <li>Je to průměr skupiny, ne hodnocení žáků. Nepoužívejte ho ke známkování.</li>
+          <li>Rozdíl pár procent od průměru je běžný a nic neznamená.</li>
+          <li>Nejlépe poslouží jako začátek rozhovoru se třídou o tom, co je baví a co jim jde.</li>
+          <li>Jednotlivé výsledky nevidíte záměrně. Každý žák má svůj výsledek ve vlastním odkazu.</li>
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+/** Přehled tříd učitele (sdílí /ucitel a náhled týmu). */
+export function PrehledTrid({
+  tridy,
+  odkaz,
+}: {
+  tridy: Array<{ id: number; nazev: string; kod: string; skola: string | null; souhrn: SouhrnTridy }>
+  odkaz: (t: { kod: string }) => string
+}) {
+  return (
+    <div className="stack">
+      <div>
+        <div className="bar" />
+        <h1>Moje třídy</h1>
+        <p className="lead">Souhrny výsledků náborové hry za vaše třídy. Jednotlivé žáky ani pořadí neukazujeme.</p>
+      </div>
+      {tridy.length === 0 ? (
+        <p className="note">Zatím nemáte přiřazenou žádnou třídu. Ozvěte se týmu IT NeŠkoly.</p>
+      ) : (
+        <div className="grid g2">
+          {tridy.map((t) => (
+            <KartaTridy key={t.id} nazev={t.nazev} skola={t.skola} souhrn={t.souhrn} odkaz={odkaz(t)} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

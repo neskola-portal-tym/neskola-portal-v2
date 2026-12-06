@@ -1,0 +1,93 @@
+/* Vzhled převzatý z bety v1: zelená IT NeŠkoly, jemné stíny, bubliny kompetencí.
+   Žádné tvrdé stíny ani tlusté obrysy. Mobil na prvním místě. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#141a12);--soft:light-dark(#eff5ea,#1d2719);--card:light-dark(#ffffff,#1b2318);
+ --ink:light-dark(#333333,#e8eee4);--mute:light-dark(#62685e,#a7b2a1);--line:light-dark(#dfe6d8,#2d3a28);
+ --g:light-dark(#568a35,#8cc35d);--g2:#7ab648;--gbtn:#568a35;--gink:light-dark(#3e6a22,#a9d982);
+ --warn:light-dark(#9a5b00,#f0b45c);--warnbg:light-dark(#fff4e0,#33270f);
+ --top:#2f5f17;--ok:#7ab648;--mid:#e0b43a;--dev:#e8854a;
+ --shadow:0 6px 24px light-dark(rgba(40,60,30,.09),rgba(0,0,0,.35))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,44px)}h2{font-size:clamp(21px,3.4vw,27px)}h3{font-size:19px}
+a{color:var(--gink)}p{margin:0 0 .8em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+main{padding:clamp(22px,4vw,44px) 0 64px}
+/* lišta SIMULACE */
+.sim{background:var(--top);color:#fff;font-size:14px}
+.sim .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
+.sim a{color:#fff;font-weight:600}
+.tag{display:inline-block;background:#ffd84d;color:#2b2b2b;font:700 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.04em}
+/* hlavička */
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;font:700 24px/1 "Roboto Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.logo b{display:inline-grid;place-items:center;width:34px;height:32px;border-radius:8px;background:var(--soft);color:var(--g);font-size:18px}
+.nav{display:flex;gap:14px;align-items:center;font:600 16px "Roboto Condensed",sans-serif}
+.nav a,.nav button{color:var(--ink);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:8px 0}
+.bar{width:96px;height:5px;background:var(--g2);border-radius:3px;margin-bottom:16px}
+/* tlačítka a karty */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;background:var(--gbtn);color:#fff;border:0;border-radius:10px;font:700 18px "Roboto Condensed",sans-serif;text-decoration:none;cursor:pointer}
+.btn.light{background:#fff;color:#3e6a22}
+.btn.ghost{background:var(--soft);color:var(--gink)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.stack>*+*{margin-top:16px}
+.kpi .n{font:700 clamp(28px,3.4vw,40px)/1 "Roboto Condensed",sans-serif;color:var(--gink)}.kpi .l{color:var(--mute);font-size:14px;margin-top:6px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.lead{font-size:18px;color:var(--mute);max-width:40em}
+/* štítky pásem */
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--gink);white-space:nowrap}
+.pill.top{background:var(--top);color:#fff}.pill.ok{background:light-dark(#e3f0d6,#2a3b20);color:var(--gink)}
+.pill.mid{background:light-dark(#fbf0cf,#3a3216);color:light-dark(#7a5b00,#f0d27a)}.pill.dev{background:var(--warnbg);color:var(--warn)}
+/* bubliny kompetencí */
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 4px}
+.bub{width:var(--s);height:var(--s);display:grid;place-items:center;align-content:center;text-align:center;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;line-height:1.15;padding:10px;box-shadow:var(--shadow);animation:pop .6s ease both}
+.bub b{display:block;font:700 22px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
+.bub.top{background:var(--g);color:#fff}.bub.top b{color:#fff}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* řádky s pruhy */
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.track{position:relative;height:14px;background:var(--soft);border-radius:99px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:99px;transform-origin:left;animation:fillin 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fillin{from{transform:scaleX(0)}}
+.avg{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
+.num{text-align:right;font-weight:700;white-space:nowrap;display:grid;justify-items:end;gap:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:4px;background:var(--g2);margin-right:6px;vertical-align:middle}.legend i.a{width:3px;height:14px;background:var(--ink)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.bub,.fill{animation:none}}
+/* texty a výzvy */
+.tipbox{background:var(--soft);border-radius:16px;padding:18px 20px}.tipbox h3{color:var(--gink)}
+.tipbox.warm{background:var(--warnbg)}.tipbox.warm h3{color:var(--warn)}
+.kroky{margin:4px 0 12px;padding-left:1.3em}.kroky li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;background:var(--card);color:var(--gink);font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+.cta{background:var(--gbtn);color:#fff;border-radius:16px;padding:clamp(22px,4vw,34px);text-align:center}
+.cta h2{color:#fff}.cta p{opacity:.92}
+.note{background:var(--warnbg);color:var(--ink);padding:14px 18px;border-radius:12px}
+.hl{color:var(--g)}
+/* cesta hrou */
+.journey{display:grid;gap:14px}
+.act{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center}
+.actname{font:700 16px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
+.nodes{display:flex;gap:4px}
+.node{flex:1 1 0;min-width:64px;display:grid;justify-items:center;text-align:center}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 15px "Roboto Condensed","Arial Narrow",sans-serif;background:var(--soft);color:var(--ink);box-shadow:var(--shadow)}
+.node.top .dot{background:var(--top);color:#fff}.node.ok .dot{background:var(--ok);color:#fff}.node.mid .dot{background:var(--mid);color:#3b2f00}.node.dev .dot{background:var(--dev);color:#fff}
+.node.lock .dot{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--mute)}
+.nn{font-weight:600;font-size:12.5px;margin-top:6px;line-height:1.2;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:600px){.act{grid-template-columns:1fr}}
+/* formuláře a tabulky */
+.login{max-width:440px;margin:0 auto}
+label{display:block;font-weight:600;margin-top:6px}
+input,select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:6px 0 14px}
+.demo{display:grid;gap:8px;margin-top:10px}
+.demo button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.err{color:var(--warn);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:13px}

@@ -1,0 +1,169 @@
+/**
+ * /v/<token> — výsledek studenta. Bez hesla, na mobilu.
+ * Neplatný token → 404. Do prohlížeče jde jen to, co vrátí nactiHraceDleTokenu().
+ * Žádné pořadí ani percentil: jen skóre, srovnání s průměrem a silné stránky.
+ */
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { nactiDalsiKroky, nactiHraceDleTokenu, nactiKompetence, nactiPrumerVsech, pasmoUkolu } from '@/lib/data'
+import { KOMPETENCE_KLICE, UKOLY_KLICE, type KompetenceKlic } from '@/lib/hra'
+import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
+import { Pruhy } from '../../components/Pruhy'
+import { Simulace } from '../../components/Simulace'
+
+export const dynamic = 'force-dynamic'
+// Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
+export const metadata: Metadata = { referrer: 'no-referrer', robots: { index: false, follow: false } }
+
+export default async function StudentPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>
+  searchParams: Promise<{ nahled?: string }>
+}) {
+  const { token } = await params
+  const { nahled } = await searchParams
+  const payload = await ziskejPayload()
+
+  const h = await nactiHraceDleTokenu(payload, token)
+  if (!h) notFound()
+
+  const [K, kroky, prumer, user] = await Promise.all([
+    nactiKompetence(payload),
+    nactiDalsiKroky(payload),
+    nactiPrumerVsech(payload),
+    nahled ? aktualniUzivatel() : Promise.resolve(null),
+  ])
+  const simulace = DEMO_MODE && nahled === '1' && user?.role === 'tym'
+
+  const maSkore = KOMPETENCE_KLICE.filter((k) => h.kompetence[k].skore !== null)
+  const serazene = [...maSkore].sort((a, b) => (h.kompetence[b].skore ?? 0) - (h.kompetence[a].skore ?? 0))
+  const top: KompetenceKlic | undefined = serazene[0]
+  const kRozvoji: KompetenceKlic | undefined = serazene[serazene.length - 1]
+  const hotovo = h.ukoly.flatMap((a) => a.ukoly).filter((u) => u.skore !== null).length
+
+  const max = Math.max(1, ...maSkore.map((k) => h.kompetence[k].skore ?? 0))
+
+  return (
+    <div className="stack" style={{ maxWidth: 760, marginInline: 'auto' }}>
+      {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
+
+      {/* 1) Výsledek */}
+      <section>
+        <div className="bar" />
+        {h.dokonceno && top ? (
+          <h1>
+            Ahoj, {h.prezdivka}! Tvoje silná stránka je <span className="hl">{K[top]?.nazev.toLowerCase()}</span>.
+          </h1>
+        ) : (
+          <h1>
+            Ahoj, {h.prezdivka}! Máš hotovo {hotovo} z {UKOLY_KLICE.length} úkolů.
+          </h1>
+        )}
+        <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
+        {maSkore.length > 0 && (
+          <div className="bubbles" aria-label="Tvoje kompetence jako bubliny">
+            {maSkore.map((k, i) => {
+              const v = h.kompetence[k].skore ?? 0
+              const s = Math.round(86 + (v / max) * 70)
+              return (
+                <div key={k} className={`bub ${k === top ? 'top' : ''}`} style={{ ['--s' as string]: `${s}px`, animationDelay: `${i * 0.08}s` }}>
+                  <span>
+                    <b>{v} %</b>
+                    {K[k]?.kratce ?? k}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      {!h.dokonceno && (
+        <div className="tipbox warm">
+          <h3>Hru jsi ještě nedohrál(a)</h3>
+          <p style={{ margin: 0 }}>{kroky.textNedohrano}</p>
+        </div>
+      )}
+
+      {/* 2) Srovnání s průměrem */}
+      {maSkore.length > 0 && (
+        <section className="card">
+          <h2>Jak jsi na tom proti průměru</h2>
+          <p className="muted small">Čárka ukazuje průměr všech hráčů, kteří hru dohráli.</p>
+          <Pruhy
+            pasma={kroky.pasma}
+            legendaJa="Ty"
+            legendaPrumer="Průměr všech hráčů"
+            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: h.kompetence[k].skore, avg: prumer.kompetence[k] }))}
+          />
+        </section>
+      )}
+
+      {/* 3) Vysvětlení kompetencí */}
+      {top && K[top] && (
+        <section className="grid g2">
+          <div className="tipbox">
+            <h3>Tvoje silná stránka: {K[top].nazev}</h3>
+            <p>{K[top].silnaStranka}</p>
+            {K[top].obor && (
+              <p className="small" style={{ margin: 0 }}>
+                Hodí se třeba v oboru <strong>{K[top].obor}</strong>.
+              </p>
+            )}
+          </div>
+          {kRozvoji && kRozvoji !== top && K[kRozvoji] && (
+            <div className="tipbox">
+              <h3>Na čem můžeš stavět: {K[kRozvoji].nazev}</h3>
+              <p>{K[kRozvoji].tip}</p>
+              {(K[kRozvoji].odkazy ?? []).length > 0 && (
+                <div className="links">
+                  {(K[kRozvoji].odkazy ?? []).map((o) => (
+                    <a className="lnk" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
+                      {o.nazev}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="card">
+        <h2>Tvoje cesta hrou</h2>
+        <div className="journey">
+          {h.ukoly.map((akt) => (
+            <div className="act" key={akt.nazev}>
+              <div className="actname">{akt.nazev}</div>
+              <div className="nodes">
+                {akt.ukoly.map((u) => {
+                  const p = pasmoUkolu(u.skore)
+                  return (
+                    <div className={`node ${p ? p.c : 'lock'}`} key={u.klic}>
+                      <div className="dot">{u.skore !== null ? `${u.skore}%` : '?'}</div>
+                      <div className="nn">{u.nazev}</div>
+                      <div className="small muted" style={{ fontSize: 11.5 }}>{p ? p.t : 'čeká na tebe'}</div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4) Další krok */}
+      <section className="cta">
+        <h2>{h.dokonceno ? 'Co dál?' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
+        <p>{h.dokonceno ? kroky.textDohrano : kroky.textNedohrano}</p>
+        {kroky.bootcampOdkaz && (
+          <a className="btn light" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+            Podívat se na IT NeŠkolu
+          </a>
+        )}
+      </section>
+    </div>
+  )
+}

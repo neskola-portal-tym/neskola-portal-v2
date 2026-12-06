@@ -11,7 +11,7 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 
 ## Živá ukázka
 
-**Odkaz:** _doplní se po nasazení na Vercel_ (běží s `DEMO_MODE=true`, všechna data jsou vymyšlená)
+**Odkaz:** [neskola-portal-v2.vercel.app](https://neskola-portal-v2.vercel.app) (běží s `DEMO_MODE=true`, všechna data jsou vymyšlená)
 
 Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo předáme v odevzdání.
 

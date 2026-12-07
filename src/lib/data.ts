@@ -26,7 +26,7 @@ export type Pasmo = { odSkore: number; nazev: string; barva: 'top' | 'ok' | 'mid
 /** Barvy pásem pro stránky (v1: hodnota `b` v pasmoSkore). */
 export const BARVY_PASEM: Record<Pasmo['barva'], string> = {
   top: '#2f5f17',
-  ok: '#7ab648',
+  ok: '#70B746',
   mid: '#e0b43a',
   dev: '#e8854a',
 }

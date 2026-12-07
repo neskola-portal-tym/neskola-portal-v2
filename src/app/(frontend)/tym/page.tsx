@@ -4,11 +4,11 @@
  */
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { nactiDalsiKroky, nactiKompetence, type Pasmo } from '@/lib/data'
+import { nactiDalsiKroky, nactiKompetence, pasmoSkore, type Pasmo } from '@/lib/data'
 import { KOMPETENCE_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import type { Hraci, Vysledky } from '@/payload-types'
-import { Pruhy } from '../components/Pruhy'
+import { Kruh } from '../components/Kruh'
 
 export const dynamic = 'force-dynamic'
 
@@ -67,39 +67,47 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="grid g2">
         <div className="card">
           <h2>Podle škol a tříd</h2>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Skupina</th>
-                  <th className="r">Hrálo</th>
-                  <th className="r">Dohrálo</th>
-                  <th className="r">Průměr</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...skupiny.entries()].sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs'))).map(([nazev, hs]) => {
-                  const d = hs.filter((h) => vysledekHrace.get(h.id)?.dokonceno)
-                  return (
-                    <tr key={nazev}>
-                      <td>{nazev}</td>
-                      <td className="r">{hs.length}</td>
-                      <td className="r">{d.length}</td>
-                      <td className="r">{prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore)) ?? '–'} %</td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <p className="small muted">Pruh = kolik hráčů hru dohrálo. Kruh = jejich průměrné skóre.</p>
+          <ul className="skupiny">
+            {[...skupiny.entries()]
+              .sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs')))
+              .map(([nazev, hs], i) => {
+                const d = hs.filter((h) => vysledekHrace.get(h.id)?.dokonceno)
+                const [skola, trida] = nazev.includes(' · ') ? nazev.split(' · ') : ['', nazev]
+                const podil = hs.length ? Math.round((d.length / hs.length) * 100) : 0
+                return (
+                  <li key={nazev} className="skupina">
+                    <div>
+                      {skola && <div className="small muted">{skola}</div>}
+                      <strong className="sk-nazev">{trida}</strong>
+                      <div className="track sk-track" role="img" aria-label={`Dohrálo ${d.length} z ${hs.length}`}>
+                        <div className="fill" style={{ width: `${podil}%`, background: 'var(--brand)', animationDelay: `${i * 0.07}s` }} />
+                      </div>
+                      <div className="small muted">
+                        dohrálo <strong>{d.length}</strong> z {hs.length}
+                      </div>
+                    </div>
+                    <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />
+                  </li>
+                )
+              })}
+          </ul>
         </div>
         <div className="card">
           <h2>Kompetence všech hráčů</h2>
-          <Pruhy
-            pasma={kroky.pasma as Pasmo[]}
-            legendaJa="Průměr hráčů, kteří hru dohráli"
-            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: kompetenceVsech[k] }))}
-          />
+          <p className="small muted">Průměr hráčů, kteří hru dohráli. Barva podle pásma.</p>
+          <div className="kruhy">
+            {KOMPETENCE_KLICE.map((k) => {
+              const p = pasmoSkore(kompetenceVsech[k], kroky.pasma as Pasmo[])
+              return (
+                <div key={k} className="kruh-polozka">
+                  <Kruh hodnota={kompetenceVsech[k]} velikost="m" />
+                  <strong>{K[k]?.nazev ?? k}</strong>
+                  {p && <span className={`pill ${p.barva}`}>{p.nazev}</span>}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 

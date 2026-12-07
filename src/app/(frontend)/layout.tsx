@@ -8,6 +8,7 @@ export const metadata = {
   title: 'Výsledky náborové hry | IT NeŠkola',
   description: 'Portál výsledků náborové hry IT NeŠkoly',
   robots: { index: false, follow: false },
+  icons: { icon: '/symbol-itneskola.svg' },
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap"
         />
       </head>
       {/* suppressHydrationWarning: rozšíření prohlížeče (např. ColorZilla) přidávají do <body> atributy */}
@@ -36,7 +37,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="top">
           <div className="wrap">
             <Link href={domov} className="logo" aria-label="IT NeŠkola, domů">
-              <b aria-hidden="true">IT</b> NeŠkola
+              {/* Oficiální logo z grafického manuálu (vektor, barvy RGB podle manuálu), nepřekreslené. */}
+              <picture>
+                <source srcSet="/logo-itneskola-negativ.svg" media="(prefers-color-scheme: dark)" />
+                <img src="/logo-itneskola.svg" alt="IT NeŠkola" width={142} height={38} />
+              </picture>
             </Link>
             <nav className="nav" aria-label="Hlavní">
               {user ? (
@@ -54,7 +59,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap">{children}</div>
         </main>
         <footer>
-          <div className="wrap">Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</div>
+          <div className="wrap">
+            <span>Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</span>
+            <Link href="/knihovna">Knihovna komponent</Link>
+          </div>
         </footer>
       </body>
     </html>

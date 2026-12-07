@@ -73,6 +73,11 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
         <h1>Třída {nazev}: souhrn výsledků</h1>
       </div>
 
+      <Doporuceni
+        silna={K[silna] ? { nazev: K[silna].nazev, krok: K[silna].kroky?.[0]?.text } : undefined}
+        rozvoj={K[rozvoj] ? { nazev: K[rozvoj].nazev, krok: K[rozvoj].kroky?.[0]?.text } : undefined}
+      />
+
       <div className="grid g4">
         <div className="card kpi">
           <div className="n">{souhrn.pocetHracu}</div>
@@ -120,16 +125,48 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
 
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
-      <section className="card">
-        <h2>Jak výsledky číst</h2>
+    </div>
+  )
+}
+
+/** Doporučení pro učitele: nahoře na stránce, schovatelné. */
+function Doporuceni({ silna, rozvoj, otevrene = false }: { silna?: { nazev: string; krok?: string }; rozvoj?: { nazev: string; krok?: string }; otevrene?: boolean }) {
+  return (
+    <details className="doporuceni" open={otevrene}>
+      <summary>
+        <span>Doporučení: jak s výsledky pracovat</span>
+        <span className="small muted">rozbalit</span>
+      </summary>
+      <div className="doporuceni-obsah">
+        {(silna?.krok || rozvoj?.krok) && (
+          <>
+            <h3>Co zkusit se třídou</h3>
+            <ul className="kroky">
+              {silna?.krok && (
+                <li>
+                  <strong>Stavte na síle ({silna.nazev}):</strong> {silna.krok}
+                </li>
+              )}
+              {rozvoj?.krok && (
+                <li>
+                  <strong>Posuňte slabší místo ({rozvoj.nazev}):</strong> {rozvoj.krok}
+                </li>
+              )}
+              <li>
+                <strong>Na třídnické hodině:</strong> zeptejte se, co žáky ve hře bavilo nejvíc a co je překvapilo.
+              </li>
+            </ul>
+          </>
+        )}
+        <h3>Jak výsledky číst</h3>
         <ul className="kroky">
           <li>Je to průměr skupiny, ne hodnocení žáků. Nepoužívejte ho ke známkování.</li>
           <li>Rozdíl pár procent od průměru je běžný a nic neznamená.</li>
           <li>Nejlépe poslouží jako začátek rozhovoru se třídou o tom, co je baví a co jim jde.</li>
           <li>Jednotlivé výsledky nevidíte záměrně. Každý žák má svůj výsledek ve vlastním odkazu.</li>
         </ul>
-      </section>
-    </div>
+      </div>
+    </details>
   )
 }
 
@@ -223,6 +260,7 @@ export function PrehledTrid({
         <h1>Moje třídy</h1>
         <p className="lead">Souhrny výsledků náborové hry za vaše třídy. Jednotlivé žáky ani pořadí neukazujeme.</p>
       </div>
+      <Doporuceni />
       {skola && <KartaSkoly nazev={skola.nazev} souhrn={skola.souhrn} />}
       {tridy.length === 0 ? (
         <p className="note">Zatím nemáte přiřazenou žádnou třídu. Ozvěte se týmu IT NeŠkoly.</p>

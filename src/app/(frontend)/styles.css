@@ -91,3 +91,25 @@ input,select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}td.r,th.r{text-align:right}
 .scroll{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:13px}
+
+/* Student: plán na tenhle týden */
+.akce{background:var(--card);border:2px solid var(--g2);border-radius:18px;padding:clamp(18px,4vw,28px);box-shadow:0 6px 24px rgba(86,138,53,.12)}
+.akce h2{margin:.1em 0 .5em}
+.akce-stitek{margin:0;color:var(--gink);font:700 13px/1.2 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.akce-seznam{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.akce-seznam label{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+.akce-seznam input{width:22px;height:22px;margin-top:2px;accent-color:var(--gbtn);flex:none}
+.akce-seznam small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:2px}
+.akce-seznam label.hotovo span{text-decoration:line-through;opacity:.65}
+.akce-pata{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--card);color:var(--gink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.btn.big{min-height:56px;padding:12px 28px;font-size:20px}
+.cta-kroky{text-align:left;display:inline-block;margin:0 auto 18px;padding-left:1.3em;line-height:1.6}
+/* Učitel: schovatelné doporučení */
+.doporuceni{background:var(--soft);border-radius:16px;padding:0}
+.doporuceni summary{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;padding:16px 20px;font:700 18px "Roboto Condensed",sans-serif;color:var(--gink);list-style:none}
+.doporuceni summary::-webkit-details-marker{display:none}
+.doporuceni[open] summary .muted{visibility:hidden}
+.doporuceni-obsah{padding:0 20px 18px}
+.doporuceni-obsah h3{margin:.4em 0 .3em;font-size:17px}

@@ -10,6 +10,7 @@ import { KOMPETENCE_KLICE, UKOLY_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { Pruhy } from '../../components/Pruhy'
 import { Simulace } from '../../components/Simulace'
+import { Akce, type Krok } from '../../components/Akce'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -44,6 +45,17 @@ export default async function StudentPage({
   const hotovo = h.ukoly.flatMap((a) => a.ukoly).filter((u) => u.skore !== null).length
 
   const max = Math.max(1, ...maSkore.map((k) => h.kompetence[k].skore ?? 0))
+
+  // 3 konkrétní kroky: dva na silné stránce, jeden na tom, kde má prostor růst
+  const akce: Krok[] = []
+  if (h.dokonceno && top) {
+    const silne = (K[top]?.kroky ?? []).map((x) => x.text)
+    const rust = kRozvoji && kRozvoji !== top ? (K[kRozvoji]?.kroky ?? []).map((x) => x.text) : []
+    if (silne[0]) akce.push({ text: silne[0], stitek: `Stav na tom, co ti jde · ${K[top]?.nazev}` })
+    if (rust[0]) akce.push({ text: rust[0], stitek: `Posuň se dál · ${K[kRozvoji!]?.nazev}` })
+    if (silne[1]) akce.push({ text: silne[1], stitek: `Stav na tom, co ti jde · ${K[top]?.nazev}` })
+  }
+  const pozice = top ? (K[top]?.pozice ?? []).map((p) => p.nazev) : []
 
   return (
     <div className="stack" style={{ maxWidth: 760, marginInline: 'auto' }}>
@@ -80,6 +92,8 @@ export default async function StudentPage({
         )}
       </section>
 
+      {akce.length > 0 && top && <Akce kroky={akce} klic={`neskola-kroky-${top}`} odkazDal="#co-dal" />}
+
       {!h.dokonceno && (
         <div className="tipbox warm">
           <h3>Hru jsi ještě nedohrál(a)</h3>
@@ -111,6 +125,15 @@ export default async function StudentPage({
               <p className="small" style={{ margin: 0 }}>
                 Hodí se třeba v oboru <strong>{K[top].obor}</strong>.
               </p>
+            )}
+            {pozice.length > 0 && (
+              <div className="chips" aria-label="Práce, které tě můžou bavit">
+                {pozice.map((p) => (
+                  <span className="chip" key={p}>
+                    {p}
+                  </span>
+                ))}
+              </div>
             )}
           </div>
           {kRozvoji && kRozvoji !== top && K[kRozvoji] && (
@@ -155,16 +178,29 @@ export default async function StudentPage({
       </section>
 
       {/* 4) Další krok */}
-      <section className="cta">
-        <h2>{h.dokonceno ? 'Co dál?' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
+      <section className="cta" id="co-dal">
+        <h2>{h.dokonceno ? 'Baví tě to? Udělej další krok' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
         <p>{h.dokonceno ? kroky.textDohrano : kroky.textNedohrano}</p>
-        {kroky.bootcampOdkaz && (
-          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
-            <a className="btn light" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
-              Podívat se na IT NeŠkolu
+        {h.dokonceno && (
+          <ol className="cta-kroky">
+            <li>Projdi si, co se na IT NeŠkole učí.</li>
+            <li>Přihlas se na bootcamp a vyzkoušej si to naživo.</li>
+            <li>Vezmi s sebou svůj výsledek: ukaž, v čem jsi dobrý/á.</li>
+          </ol>
+        )}
+        {kroky.bootcampOdkaz ? (
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'center', margin: 0 }}>
+            <a className="btn light big" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+              Chci na bootcamp IT NeŠkoly
             </a>
             {DEMO_MODE && <span className="tag">SIMULACE</span>}
           </p>
+        ) : (
+          DEMO_MODE && (
+            <p className="small" style={{ margin: 0 }}>
+              <span className="tag">SIMULACE</span> Tlačítko „Chci na bootcamp“ se ukáže, až tým doplní odkaz v /admin → Další kroky.
+            </p>
+          )
         )}
       </section>
     </div>

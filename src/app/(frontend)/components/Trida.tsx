@@ -3,6 +3,7 @@ import type { Odpadani, Pasmo, SouhrnSkoly, SouhrnTridy } from '@/lib/data'
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
 import type { Kompetence } from '@/payload-types'
 import { Pruhy } from './Pruhy'
+import { Kruh } from './Kruh'
 
 type Props = {
   nazev: string
@@ -21,13 +22,13 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
       <h2>Třída {nazev}</h2>
       {souhrn.stav === 'ok' ? (
         <>
-          <div className="grid g3" style={{ gap: 10 }}>
+          <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
             <div className="kpi">
               <div className="n">{souhrn.pocetDohralo}</div>
               <div className="l">dohrálo z {souhrn.pocetHracu}</div>
             </div>
             <div className="kpi">
-              <div className="n">{souhrn.celkem ?? '–'} %</div>
+              <Kruh hodnota={souhrn.celkem} />
               <div className="l">průměrné skóre</div>
             </div>
           </div>
@@ -88,11 +89,11 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
           <div className="l">hru dohrálo</div>
         </div>
         <div className="card kpi">
-          <div className="n">{souhrn.celkem ?? '–'} %</div>
+          <Kruh hodnota={souhrn.celkem} />
           <div className="l">průměrné skóre třídy</div>
         </div>
         <div className="card kpi">
-          <div className="n">{prumer.celkem ?? '–'} %</div>
+          <Kruh hodnota={prumer.celkem} />
           <div className="l">průměr všech hráčů</div>
         </div>
       </div>
@@ -216,17 +217,17 @@ export function KartaSkoly({ nazev, souhrn }: { nazev: string; souhrn: SouhrnSko
       <p className="small muted" style={{ margin: 0 }}>Celá škola</p>
       <h2>{nazev}</h2>
       {souhrn.stav === 'ok' ? (
-        <div className="grid g3" style={{ gap: 10 }}>
+        <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
           <div className="kpi">
             <div className="n">{souhrn.pocetDohralo}</div>
             <div className="l">dohrálo z {souhrn.pocetHracu}</div>
           </div>
           <div className="kpi">
-            <div className="n">{souhrn.celkem ?? '–'} %</div>
+            <Kruh hodnota={souhrn.celkem} />
             <div className="l">průměrné skóre školy</div>
           </div>
           <div className="kpi">
-            <div className="n">{souhrn.prumerSkol?.celkem ?? '–'} %</div>
+            <Kruh hodnota={souhrn.prumerSkol?.celkem} />
             <div className="l">průměr všech škol</div>
           </div>
         </div>

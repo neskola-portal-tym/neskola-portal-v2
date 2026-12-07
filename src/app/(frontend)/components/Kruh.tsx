@@ -1,0 +1,18 @@
+import { pasmoSkore } from '@/lib/data'
+import { VYCHOZI_PASMA } from '@/import/texty'
+
+/** Procento v barevném kruhu. Barva kruhu podle pásma (stejné hranice jako u bublin studenta). */
+export function Kruh({ hodnota }: { hodnota: number | null | undefined }) {
+  const p = typeof hodnota === 'number' ? Math.max(0, Math.min(100, hodnota)) : 0
+  const pasmo = typeof hodnota === 'number' ? pasmoSkore(hodnota, VYCHOZI_PASMA) : null
+  return (
+    <div
+      className={`kruh ${pasmo?.barva ?? ''}`}
+      style={{ ['--p' as string]: p }}
+      role="img"
+      aria-label={typeof hodnota === 'number' ? `${hodnota} %${pasmo ? `, ${pasmo.nazev}` : ''}` : 'bez dat'}
+    >
+      <span className="in">{typeof hodnota === 'number' ? `${hodnota} %` : '–'}</span>
+    </div>
+  )
+}

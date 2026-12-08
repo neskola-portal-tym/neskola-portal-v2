@@ -21,7 +21,7 @@ const BARVY_NASE = [
   { hex: '#70B746', nazev: 'Silná stránka', k: 'pásmo ok' },
   { hex: '#e0b43a', nazev: 'Dobrý základ', k: 'pásmo mid (naše, teplá)' },
   { hex: '#e8854a', nazev: 'Prostor k rozvoji', k: 'pásmo dev (naše, teplá)' },
-  { hex: '#4f8f2a', nazev: 'Tmavší zelená', k: 'zelený text, aby byl čitelný' },
+  { hex: '#3f7a1f', nazev: 'Tmavší zelená', k: 'zelený text, aby byl čitelný' },
   { hex: '#f2f8ee', nazev: 'Jemná zelená plocha', k: 'pozadí doporučení, bublin' },
 ]
 
@@ -90,6 +90,21 @@ export default function KnihovnaPage() {
         </h3>
         <p className="small muted">Manuál nemá barvy pro hodnocení. Pásma potřebují odlišit, a tak k zelené přidáváme teplou žlutou a oranžovou.</p>
         <Barvy barvy={BARVY_NASE} />
+      </section>
+
+      <section className="card stack">
+        <h2>
+          Čitelnost <Puvod manual={false} />
+        </h2>
+        <p className="muted">
+          Kontrast textu a pozadí jsme změřili ve světlém i tmavém režimu. Text má aspoň 4,5 : 1, jak chce pravidlo přístupnosti WCAG AA (běžná
+          hranice čitelnosti).
+        </p>
+        <ul className="small">
+          <li>Zelený text je o odstín tmavší než zelená značky, jinak by na bílé byl málo čitelný.</li>
+          <li>Kruhy a pruhy: barva pomáhá, ale vždy je u ní i číslo a slovo (pásmo). Barvoslepý člověk tak o nic nepřijde.</li>
+          <li>Tmavý režim: světlé závorky, světlejší zelená a tmavý text na nejsilnější bublině.</li>
+        </ul>
       </section>
 
       <section className="card stack">

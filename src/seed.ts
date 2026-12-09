@@ -59,8 +59,11 @@ async function main() {
 
   // 3) Global další kroky + jedna sada pásem
   const g = await payload.findGlobal({ slug: 'dalsi-kroky', overrideAccess: true })
-  const prvniKlic = Object.keys(VYCHOZI_DALSI_KROKY)[0]
-  const jePrazdny = !g || !(g as unknown as Record<string, unknown>)[prvniKlic]
+  // Prázdný = ještě nikdo nic neuložil: žádné z textových polí nemá hodnotu.
+  // (Nestačí kontrolovat jen první pole: bootcampOdkaz je ve výchozích datech prázdný,
+  // takže by seed při každém spuštění přepsal texty upravené v administraci.)
+  const ulozene = (g ?? {}) as unknown as Record<string, unknown>
+  const jePrazdny = Object.keys(VYCHOZI_DALSI_KROKY).every((klic) => !ulozene[klic])
   if (PREPSAT_TEXTY || jePrazdny) {
     await payload.updateGlobal({
       slug: 'dalsi-kroky',

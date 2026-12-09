@@ -41,6 +41,8 @@ Pak otevři http://localhost:3000.
 | `DEMO_MODE` | `true` = štítek DEMO, náhled „Zobrazit jako“ a demo účty na přihlášení; `false` = vypnuto |
 | `MIN_HRACU_SOUHRN` | od kolika hráčů se ukáže souhrn třídy (výchozí 5) |
 | `DEMO_HESLO` | heslo pro demo účty, které vytvoří `pnpm seed` |
+| `SEED_PREPSAT_TEXTY` | volitelné, `true` = seed přepíše texty upravené v administraci výchozími (jinak je nechá být) |
+| `SEED_RESET_HESLA` | volitelné, `true` = seed nastaví demo účtům znovu heslo z `DEMO_HESLO` |
 
 ## Demo účty
 

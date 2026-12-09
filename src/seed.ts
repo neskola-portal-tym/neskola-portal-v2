@@ -60,7 +60,7 @@ async function main() {
   // 3) Global další kroky + jedna sada pásem
   const g = await payload.findGlobal({ slug: 'dalsi-kroky', overrideAccess: true })
   const prvniKlic = Object.keys(VYCHOZI_DALSI_KROKY)[0]
-  const jePrazdny = !g || !(g as Record<string, unknown>)[prvniKlic]
+  const jePrazdny = !g || !(g as unknown as Record<string, unknown>)[prvniKlic]
   if (PREPSAT_TEXTY || jePrazdny) {
     await payload.updateGlobal({
       slug: 'dalsi-kroky',

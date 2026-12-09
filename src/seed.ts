@@ -26,6 +26,9 @@ async function main() {
   const heslo = process.env.DEMO_HESLO
   if (!heslo) throw new Error('Chybí DEMO_HESLO v .env')
 
+  const PREPSAT_TEXTY = process.env.SEED_PREPSAT_TEXTY === 'true'
+  const RESET_HESLA = process.env.SEED_RESET_HESLA === 'true'
+
   // 1) Školy, třídy, hráči a výsledky z fiktivních dat
   const souhrn = await importuj(payload, vstup as VstupData)
   payload.logger.info(`Import: ${souhrn.skoly} školy, ${souhrn.tridy} třídy, ${souhrn.hraci} hráčů`)
@@ -45,25 +48,40 @@ async function main() {
       pozice: t.pozice.map((nazev) => ({ nazev })),
     }
     const nalez = await payload.find({ collection: 'kompetence', where: { klic: { equals: klic } }, limit: 1, overrideAccess: true })
-    if (nalez.docs[0]) await payload.update({ collection: 'kompetence', id: nalez.docs[0].id, data, overrideAccess: true })
-    else await payload.create({ collection: 'kompetence', data, overrideAccess: true })
+    if (nalez.docs[0]) {
+      if (PREPSAT_TEXTY) {
+        await payload.update({ collection: 'kompetence', id: nalez.docs[0].id, data, overrideAccess: true })
+      }
+    } else {
+      await payload.create({ collection: 'kompetence', data, overrideAccess: true })
+    }
   }
 
   // 3) Global další kroky + jedna sada pásem
-  await payload.updateGlobal({ slug: 'dalsi-kroky', data: { ...VYCHOZI_DALSI_KROKY, pasma: VYCHOZI_PASMA }, overrideAccess: true })
+  const g = await payload.findGlobal({ slug: 'dalsi-kroky', overrideAccess: true })
+  const prvniKlic = Object.keys(VYCHOZI_DALSI_KROKY)[0]
+  const jePrazdny = !g || !(g as Record<string, unknown>)[prvniKlic]
+  if (PREPSAT_TEXTY || jePrazdny) {
+    await payload.updateGlobal({
+      slug: 'dalsi-kroky',
+      data: { ...VYCHOZI_DALSI_KROKY, pasma: VYCHOZI_PASMA },
+      overrideAccess: true,
+    })
+  }
 
   // 4) Demo účty (1 tým, 2 učitelé z různých škol)
-  for (const ucet of DEMO_UCTY) {
-    let skola: number | undefined
-    let tridy: number[] = []
-    if (ucet.role === 'ucitel') {
-      const s = await payload.find({ collection: 'skoly', where: { kod: { equals: ucet.skola } }, limit: 1, overrideAccess: true })
-      skola = s.docs[0]?.id
-      const t = await payload.find({
-        collection: 'tridy',
-        where: { kod: { in: ucet.tridy.map((n) => kodTridy(ucet.skola, n)) } },
+    const nalez = await payload.find({ collection: 'uzivatele', where: { email: { equals: ucet.email } }, limit: 1, overrideAccess: true })
+    if (nalez.docs[0]) {
+      const { password: _heslo, ...bezHesla } = data
+      await payload.update({
+        collection: 'uzivatele',
+        id: nalez.docs[0].id,
+        data: RESET_HESLA ? data : bezHesla,
         overrideAccess: true,
       })
+    } else {
+      await payload.create({ collection: 'uzivatele', data, overrideAccess: true })
+    }
       tridy = t.docs.map((d) => d.id)
     }
     const data = { email: ucet.email, password: heslo, role: ucet.role, skola, tridy }

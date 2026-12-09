@@ -47,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {user ? (
                 <>
                   <Link href={domov}>{user.role === 'tym' ? 'Přehled náboru' : 'Moje třídy'}</Link>
+                  {user.role === 'tym' && <Link href="/knihovna">Knihovna</Link>}
                   <Odhlasit />
                 </>
               ) : (
@@ -61,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer>
           <div className="wrap">
             <span>Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</span>
-            <Link href="/knihovna">Knihovna komponent</Link>
+            {user?.role === 'tym' && <Link href="/knihovna">Knihovna komponent</Link>}
           </div>
         </footer>
       </body>

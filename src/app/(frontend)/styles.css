@@ -48,7 +48,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .bubbles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 4px}
 .bub{width:var(--s);height:var(--s);display:grid;place-items:center;align-content:center;text-align:center;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;line-height:1.15;padding:10px;box-shadow:var(--shadow);animation:pop .6s ease both}
 .bub b{display:block;font:700 22px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
-.bub.top{background:var(--g);color:light-dark(#fff,#16260c)}.bub.top b{color:light-dark(#fff,#16260c)}
+.bub{background:light-dark(color-mix(in srgb,#2f5f17 calc(var(--tl,0) * 100%),#e8ebe5),color-mix(in srgb,#8fcd68 calc(var(--td,0) * 100%),#333));color:light-dark(#16260c,#ececec)}.bub b{color:inherit}
+.bub.silna{color:light-dark(#fff,#16260c)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 /* řádky s pruhy */
 .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}

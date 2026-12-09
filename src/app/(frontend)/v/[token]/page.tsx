@@ -3,6 +3,7 @@
  * Neplatný token → 404. Do prohlížeče jde jen to, co vrátí nactiHraceDleTokenu().
  * Žádné pořadí ani percentil: jen skóre, srovnání s průměrem a silné stránky.
  */
+import { bublinaStyl } from '../../components/bublina'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { nactiDalsiKroky, nactiHraceDleTokenu, nactiKompetence, nactiPrumerVsech, pasmoUkolu } from '@/lib/data'
@@ -80,7 +81,7 @@ export default async function StudentPage({
               const v = h.kompetence[k].skore ?? 0
               const s = Math.round(86 + (v / max) * 70)
               return (
-                <div key={k} className={`bub ${k === top ? 'top' : ''}`} style={{ ['--s' as string]: `${s}px`, animationDelay: `${i * 0.08}s` }}>
+                <div key={k} className={bublinaStyl(v).className} style={{ ...bublinaStyl(v).vars, ['--s' as string]: `${s}px`, animationDelay: `${i * 0.08}s` }}>
                   <span>
                     <b>{v} %</b>
                     {K[k]?.kratce ?? k}

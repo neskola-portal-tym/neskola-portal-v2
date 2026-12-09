@@ -7,7 +7,7 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 |---|---|---|---|
 | Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, další krok |
 | Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), tipy k interpretaci |
-| Tým IT NeŠkoly | `/tym`, `/admin` | e-mail + heslo, role `tym` | vše + náhled „Zobrazit jako“ se štítkem SIMULACE |
+| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + náhled „Zobrazit jako“ se štítkem SIMULACE a knihovna komponent (vzhled portálu) |
 
 ## Živá ukázka
 

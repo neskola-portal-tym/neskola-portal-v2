@@ -1,9 +1,12 @@
 /**
  * /knihovna — nástřel knihovny komponent portálu (style guide).
- * Veřejná stránka bez dat: ukazuje barvy, písmo, logo a stavební kostky, ze kterých jsou pohledy složené.
+ * Jen pro tým IT NeŠkoly (studenti a učitelé ji nepotřebují). Bez dat: ukazuje barvy, písmo, logo a stavební kostky, ze kterých jsou pohledy složené.
  * U každé části je napsáno, co je podle grafického manuálu IT NeŠkoly a co je naše vlastní (kreativní) rozhodnutí.
  */
+import { redirect } from 'next/navigation'
 import { VYCHOZI_PASMA } from '@/import/texty'
+import { aktualniUzivatel } from '@/lib/server'
+import { bublinaStyl } from '../components/bublina'
 import { Akce } from '../components/Akce'
 import { Kruh } from '../components/Kruh'
 import { Pruhy } from '../components/Pruhy'
@@ -44,7 +47,13 @@ function Barvy({ barvy }: { barvy: typeof BARVY_MANUAL }) {
   )
 }
 
-export default function KnihovnaPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function KnihovnaPage() {
+  const user = await aktualniUzivatel()
+  if (!user) redirect('/prihlaseni')
+  if (user.role !== 'tym') redirect('/ucitel')
+
   return (
     <div className="stack">
       <div>
@@ -103,7 +112,7 @@ export default function KnihovnaPage() {
         <ul className="small">
           <li>Zelený text je o odstín tmavší než zelená značky, jinak by na bílé byl málo čitelný.</li>
           <li>Kruhy a pruhy: barva pomáhá, ale vždy je u ní i číslo a slovo (pásmo). Barvoslepý člověk tak o nic nepřijde.</li>
-          <li>Tmavý režim: světlé závorky, světlejší zelená a tmavý text na nejsilnější bublině.</li>
+          <li>Tmavý režim: světlé závorky, světlejší zelená a tmavý text na sytých bublinách.</li>
         </ul>
       </section>
 
@@ -185,21 +194,28 @@ export default function KnihovnaPage() {
 
       <section className="card stack">
         <h2>Bubliny dovedností</h2>
-        <p className="small muted">Pohled studenta: čím větší bublina, tím víc mu to jde. Nejsilnější je tmavě zelená.</p>
+        <p className="small muted">
+          Pohled studenta: čím větší bublina, tím víc mu to jde. Barva se plynule sytí od šedé (málo) k tmavě zelené (hodně). Od 65 % (pásmo Silná
+          stránka) je zelená sytá a text bílý, aby byl text vždy čitelný. <Puvod manual={false} />
+        </p>
         <div className="bubbles">
           {[
-            ['Logika', 84, true],
-            ['Řešení problémů', 70, false],
-            ['Zodpovědnost', 61, false],
-            ['Učení za běhu', 55, false],
-          ].map(([n, v, top], i) => (
-            <div key={String(n)} className={`bub ${top ? 'top' : ''}`} style={{ ['--s' as string]: `${86 + Number(v) * 0.8}px`, animationDelay: `${i * 0.08}s` }}>
-              <span>
-                <b>{v} %</b>
-                {n}
-              </span>
-            </div>
-          ))}
+            ['Logika', 84],
+            ['Řešení problémů', 70],
+            ['Zodpovědnost', 61],
+            ['Učení za běhu', 42],
+            ['Analýza', 20],
+          ].map(([n, v], i) => {
+            const b = bublinaStyl(Number(v))
+            return (
+              <div key={String(n)} className={b.className} style={{ ...b.vars, ['--s' as string]: `${86 + Number(v) * 0.8}px`, animationDelay: `${i * 0.08}s` }}>
+                <span>
+                  <b>{v} %</b>
+                  {n}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </section>
 

@@ -70,6 +70,20 @@ async function main() {
   }
 
   // 4) Demo účty (1 tým, 2 učitelé z různých škol)
+  for (const ucet of DEMO_UCTY) {
+    let skola: number | undefined
+    let tridy: number[] = []
+    if (ucet.role === 'ucitel') {
+      const s = await payload.find({ collection: 'skoly', where: { kod: { equals: ucet.skola } }, limit: 1, overrideAccess: true })
+      skola = s.docs[0]?.id
+      const t = await payload.find({
+        collection: 'tridy',
+        where: { kod: { in: ucet.tridy.map((n) => kodTridy(ucet.skola, n)) } },
+        overrideAccess: true,
+      })
+      tridy = t.docs.map((d) => d.id)
+    }
+    const data = { email: ucet.email, password: heslo, role: ucet.role, skola, tridy }
     const nalez = await payload.find({ collection: 'uzivatele', where: { email: { equals: ucet.email } }, limit: 1, overrideAccess: true })
     if (nalez.docs[0]) {
       const { password: _heslo, ...bezHesla } = data
@@ -82,12 +96,6 @@ async function main() {
     } else {
       await payload.create({ collection: 'uzivatele', data, overrideAccess: true })
     }
-      tridy = t.docs.map((d) => d.id)
-    }
-    const data = { email: ucet.email, password: heslo, role: ucet.role, skola, tridy }
-    const nalez = await payload.find({ collection: 'uzivatele', where: { email: { equals: ucet.email } }, limit: 1, overrideAccess: true })
-    if (nalez.docs[0]) await payload.update({ collection: 'uzivatele', id: nalez.docs[0].id, data, overrideAccess: true })
-    else await payload.create({ collection: 'uzivatele', data, overrideAccess: true })
   }
 
   payload.logger.info('Seed hotový.')

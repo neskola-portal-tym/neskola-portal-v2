@@ -157,7 +157,7 @@ export default async function KnihovnaPage() {
           </a>
         </div>
         <div className="links" id="tlacitka">
-          <span className="tag">DEMO</span>
+          <span className="tag">SIMULACE</span>
           <span className="tag">SIMULACE</span>
           {VYCHOZI_PASMA.map((p) => (
             <span key={p.barva} className={`pill ${p.barva}`}>

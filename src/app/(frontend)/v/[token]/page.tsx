@@ -138,8 +138,7 @@ export default async function StudentPage({
         <div className="tipbox">
           <h3>Posuň se dál: {K[kRozvoji].nazev}</h3>
           <p>{K[kRozvoji].tip}</p>
-          {(K[kRozvoji].odkazy ?? []).length > 0 && (
-            {kroky.bootcampOdkaz && (
+          {kroky.bootcampOdkaz && (
             <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: '0 0 12px' }}>
               <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
                 Zlepši se s IT NeŠkolou
@@ -147,10 +146,18 @@ export default async function StudentPage({
               {DEMO_MODE && <span className="tag">SIMULACE</span>}
             </p>
           )}
+          {(K[kRozvoji].odkazy ?? []).length > 0 && (
+            <div className="links">
+              {(K[kRozvoji].odkazy ?? []).map((o) => (
+                <a className="lnk" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
+                  {o.nazev}
+                </a>
+              ))}
+            </div>
           )}
         </div>
       )}
-
+      
             {!h.dokonceno && (
         <div className="tipbox warm">
           <h3>Hru jsi ještě nedohrál(a)</h3>

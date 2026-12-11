@@ -93,6 +93,19 @@ export default async function StudentPage({
         )}
       </section>
 
+            {h.dokonceno && kroky.bootcampOdkaz && (
+        <aside className="tipbox" aria-label="Nabídka bootcampu">
+          <h3>Baví tě, co ti jde?</h3>
+          <p style={{ margin: '0 0 10px' }}>Na bootcampu IT NeŠkoly si to můžeš vyzkoušet naživo.</p>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
+            <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+              Zjistit víc o bootcampu
+            </a>
+            {DEMO_MODE && <span className="tag">SIMULACE</span>}
+          </p>
+        </aside>
+      )}
+      
       {akce.length > 0 && top && <Akce kroky={akce} klic={`neskola-kroky-${top}`} odkazDal="#co-dal" />}
 
       {!h.dokonceno && (

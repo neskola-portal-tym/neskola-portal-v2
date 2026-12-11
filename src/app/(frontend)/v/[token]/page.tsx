@@ -150,9 +150,49 @@ export default async function StudentPage({
         </div>
       )}
 
+            {!h.dokonceno && (
+        <div className="tipbox warm">
+          <h3>Hru jsi ještě nedohrál(a)</h3>
+          <p style={{ margin: 0 }}>{kroky.textNedohrano}</p>
+        </div>
+      )}
+
+      {maSkore.length > 2 && (
+        <section className="card">
+          <h2>Tvůj profil</h2>
+          <p className="muted small">Zelená plocha jsi ty, čárkovaná čára je průměr všech hráčů.</p>
+          <Radar
+            popis="Paprskový graf tvých kompetencí"
+            popisky={Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, K[k]?.nazev ?? k])) as Record<KompetenceKlic, string>}
+            rady={[
+              { trida: 'prumer', hodnoty: prumer.kompetence },
+              { trida: 'ja', hodnoty: Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, h.kompetence[k].skore])) as Record<KompetenceKlic, number | null> },
+            ]}
+          />
+          <div className="legend">
+            <span><i className="me" />tvůj výsledek</span>
+            <span><i className="av" />průměr všech hráčů</span>
+          </div>
+        </section>
+      )}
+
+      {/* 2) Srovnání s průměrem */}
+      {maSkore.length > 0 && (
+        <section className="card">
+          <h2>Jak jsi na tom proti průměru</h2>
+          <p className="muted small">Čárka ukazuje průměr všech hráčů, kteří hru dohráli.</p>
+          <Pruhy
+            pasma={kroky.pasma}
+            legendaJa="Ty"
+            legendaPrumer="Průměr všech hráčů"
+            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: h.kompetence[k].skore, avg: prumer.kompetence[k] }))}
+          />
+        </section>
+      )}
+
       {/* 3) Vysvětlení kompetencí */}
       {top && K[top] && (
-        <section className="grid g2">
+        <section>
           <div className="tipbox">
             <h3>Tvoje silná stránka: {K[top].nazev}</h3>
             <p>{K[top].silnaStranka}</p>
@@ -171,21 +211,7 @@ export default async function StudentPage({
               </div>
             )}
           </div>
-          {kRozvoji && kRozvoji !== top && K[kRozvoji] && (
-            <div className="tipbox">
-              <h3>Na čem můžeš stavět: {K[kRozvoji].nazev}</h3>
-              <p>{K[kRozvoji].tip}</p>
-              {(K[kRozvoji].odkazy ?? []).length > 0 && (
-                <div className="links">
-                  {(K[kRozvoji].odkazy ?? []).map((o) => (
-                    <a className="lnk" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
-                      {o.nazev}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+
         </section>
       )}
 

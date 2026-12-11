@@ -94,7 +94,7 @@ export default async function StudentPage({
       </section>
 
             {h.dokonceno && kroky.bootcampOdkaz && (
-        <aside className="tipbox" aria-label="Nabídka bootcampu">
+        <aside className="tipbox rohy" aria-label="Nabídka bootcampu">
           <h3>Baví tě, co ti jde?</h3>
           <p style={{ margin: '0 0 10px' }}>Na bootcampu IT NeŠkoly si to můžeš vyzkoušet naživo.</p>
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>

@@ -10,6 +10,7 @@ import { nactiDalsiKroky, nactiHraceDleTokenu, nactiKompetence, nactiPrumerVsech
 import { KOMPETENCE_KLICE, UKOLY_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { Pruhy } from '../../components/Pruhy'
+import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
 

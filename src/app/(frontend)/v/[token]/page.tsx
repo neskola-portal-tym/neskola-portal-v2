@@ -112,7 +112,7 @@ export default async function StudentPage({
         {akce.length > 0 && (
           <p className="hero-cta">
             <a className="btn big" href="#akce-nadpis">
-              Co mám teď udělat? Ukaž mi 3 kroky
+              Nevíš, co dál?
             </a>
           </p>
         )}
@@ -135,7 +135,7 @@ export default async function StudentPage({
       {akce.length > 0 && top && <Akce kroky={akce} klic={`neskola-kroky-${top}`} odkazDal="#co-dal" />}
 
             {h.dokonceno && kRozvoji && kRozvoji !== top && K[kRozvoji] && (
-        <div className="tipbox">
+        <aside className="tipbox rohy" aria-label="Nabídka bootcampu">
           <h3>Posuň se dál: {K[kRozvoji].nazev}</h3>
           <p>{K[kRozvoji].tip}</p>
           {kroky.bootcampOdkaz && (
@@ -155,7 +155,7 @@ export default async function StudentPage({
               ))}
             </div>
           )}
-        </div>
+        </aside>
       )}
       
             {!h.dokonceno && (

@@ -123,6 +123,25 @@ export default async function StudentPage({
         </div>
       )}
 
+      {maSkore.length > 2 && (
+        <section className="card">
+          <h2>Tvůj profil</h2>
+          <p className="muted small">Zelená plocha jsi ty, čárkovaná čára je průměr všech hráčů.</p>
+          <Radar
+            popis="Paprskový graf tvých kompetencí"
+            popisky={Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, K[k]?.nazev ?? k])) as Record<KompetenceKlic, string>}
+            rady={[
+              { trida: 'prumer', hodnoty: prumer.kompetence },
+              { trida: 'ja', hodnoty: Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, h.kompetence[k].skore])) as Record<KompetenceKlic, number | null> },
+            ]}
+          />
+          <div className="legend">
+            <span><i className="me" />tvůj výsledek</span>
+            <span><i className="av" />průměr všech hráčů</span>
+          </div>
+        </section>
+      )}
+      
       {/* 2) Srovnání s průměrem */}
       {maSkore.length > 0 && (
         <section className="card">

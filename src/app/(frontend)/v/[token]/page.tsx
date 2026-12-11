@@ -146,14 +146,7 @@ export default async function StudentPage({
               {DEMO_MODE && <span className="tag">SIMULACE</span>}
             </p>
           )}
-          {(K[kRozvoji].odkazy ?? []).length > 0 && (
-            <div className="links">
-              {(K[kRozvoji].odkazy ?? []).map((o) => (
-                <a className="lnk" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
-                  {o.nazev}
-                </a>
-              ))}
-            </div>
+
           )}
         </aside>
       )}

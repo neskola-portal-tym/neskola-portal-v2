@@ -153,3 +153,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betw
 /* kontrast: nevyplněná část kruhu je šedá (ne zelenkavá), aby žlutá a oranžová nesplývaly; číslo a štítek nesou stejnou informaci */
 .kruh{background:conic-gradient(var(--c) calc(var(--p) * 1%),light-dark(#e3e6e0,#3a3a3a) 0)}
 .bar::before{border-color:light-dark(#404040,#B7B7B7)}
+
+<aside className="tipbox rohy"> … </aside>
+<section className="card rohy"> … </section>

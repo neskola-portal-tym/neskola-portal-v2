@@ -139,13 +139,14 @@ export default async function StudentPage({
           <h3>Posuň se dál: {K[kRozvoji].nazev}</h3>
           <p>{K[kRozvoji].tip}</p>
           {(K[kRozvoji].odkazy ?? []).length > 0 && (
-            <div className="links">
-              {(K[kRozvoji].odkazy ?? []).map((o) => (
-                <a className="lnk" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
-                  {o.nazev}
-                </a>
-              ))}
-            </div>
+            {kroky.bootcampOdkaz && (
+            <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: '0 0 12px' }}>
+              <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+                Zlepši se s IT NeŠkolou
+              </a>
+              {DEMO_MODE && <span className="tag">SIMULACE</span>}
+            </p>
+          )}
           )}
         </div>
       )}

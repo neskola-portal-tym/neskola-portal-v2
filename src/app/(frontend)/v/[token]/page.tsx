@@ -63,43 +63,58 @@ export default async function StudentPage({
     <div className="stack" style={{ maxWidth: 760, marginInline: 'auto' }}>
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
-      {/* 1) Výsledek */}
+     {/* 1) Výsledek */}
       <section>
         <div className="bar" />
-        {h.dokonceno && top ? (
-          <h1>
-            Ahoj, {h.prezdivka}! Tvoje silná stránka je <span className="hl">{K[top]?.nazev.toLowerCase()}</span>.
-          </h1>
-        ) : (
-          <h1>
-            Ahoj, {h.prezdivka}! Máš hotovo {hotovo} z {UKOLY_KLICE.length} úkolů.
-          </h1>
-        )}
-        <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
-        {akce.length > 0 && (
-          <p style={{ margin: '0 0 18px' }}>
-            <a className="btn" href="#akce-nadpis">
-              Co mám teď udělat? Ukaž mi 3 kroky
-            </a>
-          </p>
-        )}
-        {maSkore.length > 0 && (
-          <div className="bubbles" aria-label="Tvoje kompetence jako bubliny">
-            {maSkore.map((k, i) => {
-              const v = h.kompetence[k].skore ?? 0
-              const s = Math.round(86 + (v / max) * 70)
-              return (
-                <div key={k} className={bublinaStyl(v).className} style={{ ...bublinaStyl(v).vars, ['--s' as string]: `${s}px`, animationDelay: `${i * 0.08}s` }}>
-                  <span>
-                    <b>{v} %</b>
-                    {K[k]?.kratce ?? k}
-                  </span>
-                </div>
-              )
-            })}
+        <div className="hero">
+          <div className="hero-text">
+            {h.dokonceno && top ? (
+              <h1>
+                Ahoj, {h.prezdivka}! Tvoje silná stránka je <span className="hl">{K[top]?.nazev.toLowerCase()}</span>.
+              </h1>
+            ) : (
+              <h1>
+                Ahoj, {h.prezdivka}! Máš hotovo {hotovo} z {UKOLY_KLICE.length} úkolů.
+              </h1>
+            )}
+            <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
+          </div>
+          {top && (
+            <div className="hero-bub">
+              <div
+                className={bublinaStyl(h.kompetence[top].skore ?? 0).className}
+                style={{ ...bublinaStyl(h.kompetence[top].skore ?? 0).vars, ['--s' as string]: 'clamp(150px, 38vw, 210px)' }}
+              >
+                <span>
+                  <b>{h.kompetence[top].skore} %</b>
+                  {K[top]?.kratce ?? top}
+                </span>
+              </div>
+              <small>Tvoje nejsilnější stránka</small>
+            </div>
+          )}
+          {akce.length > 0 && (
+            <p className="hero-cta">
+              <a className="btn big" href="#akce-nadpis">
+                Co mám teď udělat? Ukaž mi 3 kroky
+              </a>
+            </p>
+          )}
+        </div>
+        {serazene.length > 1 && (
+          <div className="bubbles" aria-label="Tvoje další kompetence jako bubliny">
+            {serazene.slice(1).map((k, i) => (
+              <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
+                <span>
+                  <b>{h.kompetence[k].skore} %</b>
+                  {K[k]?.kratce ?? k}
+                </span>
+              </div>
+            ))}
           </div>
         )}
       </section>
+
 
             {h.dokonceno && kroky.bootcampOdkaz && (
         <aside className="tipbox rohy" aria-label="Nabídka bootcampu">

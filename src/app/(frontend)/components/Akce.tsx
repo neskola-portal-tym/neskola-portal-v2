@@ -36,6 +36,7 @@ export function Akce({ kroky, klic, odkazDal }: { kroky: Krok[]; klic: string; o
     <section className="akce" aria-labelledby="akce-nadpis">
       <p className="akce-stitek">Tvůj plán na tenhle týden</p>
       <h2 id="akce-nadpis">Vyzkoušej 3 věci</h2>
+      <p className="muted small">Vyber si aspoň jeden krok a zkus ho ještě tenhle týden. Odškrtnutí si pamatuje jen tvůj prohlížeč.</p>
       <ul className="akce-seznam">
         {kroky.map((k, i) => (
           <li key={i}>
@@ -54,7 +55,7 @@ export function Akce({ kroky, klic, odkazDal }: { kroky: Krok[]; klic: string; o
           {pocet === kroky.length ? 'Všechno hotové. Paráda!' : `Hotovo ${pocet} z ${kroky.length}`}
         </span>
         <a className="btn" href={odkazDal}>
-          Chci jít dál
+          Co dál? Ukaž mi další krok
         </a>
       </div>
     </section>

@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {DEMO_MODE && (
           <div className="sim" role="note">
             <div className="wrap">
-              <span className="tag">DEMO</span>
+              <span className="tag">SIMULACE</span>
               <span>Ukázková verze. Všechna data jsou vymyšlená.</span>
             </div>
           </div>

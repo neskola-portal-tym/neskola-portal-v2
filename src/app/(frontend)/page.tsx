@@ -30,7 +30,7 @@ export default async function HomePage() {
       </div>
       {DEMO_MODE && (
         <p className="note">
-          <span className="tag">DEMO</span> Vyzkoušej si to: přihlas se jako tým a v části <strong>Zobrazit jako</strong> uvidíš pohled studenta i učitele.
+          <span className="tag">SIMULACE</span> Vyzkoušej si to: přihlas se jako tým a v části <strong>Zobrazit jako</strong> uvidíš pohled studenta i učitele.
         </p>
       )}
     </div>

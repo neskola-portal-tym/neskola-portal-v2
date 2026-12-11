@@ -64,6 +64,7 @@ export default async function StudentPage({
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
      {/* 1) Výsledek */}
+            {/* 1) Výsledek */}
       <section>
         <div className="bar" />
         <div className="hero">
@@ -90,28 +91,30 @@ export default async function StudentPage({
                   {K[top]?.kratce ?? top}
                 </span>
               </div>
-              <small>Tvoje nejsilnější stránka</small>
             </div>
-          )}
-          {akce.length > 0 && (
-            <p className="hero-cta">
-              <a className="btn big" href="#akce-nadpis">
-                Co mám teď udělat? Ukaž mi 3 kroky
-              </a>
-            </p>
           )}
         </div>
         {serazene.length > 1 && (
-          <div className="bubbles" aria-label="Tvoje další kompetence jako bubliny">
-            {serazene.slice(1).map((k, i) => (
-              <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
-                <span>
-                  <b>{h.kompetence[k].skore} %</b>
-                  {K[k]?.kratce ?? k}
-                </span>
-              </div>
-            ))}
-          </div>
+          <>
+            <h2 className="dalsi-nadpis">Další dovednosti</h2>
+            <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">
+              {serazene.slice(1).map((k, i) => (
+                <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
+                  <span>
+                    <b>{h.kompetence[k].skore} %</b>
+                    {K[k]?.kratce ?? k}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {akce.length > 0 && (
+          <p className="hero-cta">
+            <a className="btn big" href="#akce-nadpis">
+              Co mám teď udělat? Ukaž mi 3 kroky
+            </a>
+          </p>
         )}
       </section>
 

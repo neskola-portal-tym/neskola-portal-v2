@@ -75,6 +75,13 @@ export default async function StudentPage({
           </h1>
         )}
         <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
+        {akce.length > 0 && (
+          <p style={{ margin: '0 0 18px' }}>
+            <a className="btn" href="#akce-nadpis">
+              Co mám teď udělat? Ukaž mi 3 kroky
+            </a>
+          </p>
+        )}
         {maSkore.length > 0 && (
           <div className="bubbles" aria-label="Tvoje kompetence jako bubliny">
             {maSkore.map((k, i) => {

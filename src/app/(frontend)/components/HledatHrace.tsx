@@ -26,10 +26,13 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
     )
   }, [hraci, dotaz, skupina, stav])
 
-  const filtrovano = dotaz !== '' || skupina !== '' || stav !== ''
+  const filtrovano = dotaz.trim() !== '' || skupina !== '' || stav !== ''
+  const MAX = 8
+  const zobrazene = nalezeni.slice(0, MAX)
 
   return (
-    <div>
+    <section className="card" id="hraci">
+      <h2>Najít hráče</h2>
       <div className="grid g3">
         <div>
           <label htmlFor="hledat">Přezdívka</label>
@@ -56,11 +59,14 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
         </div>
       </div>
 
-      <p className="small muted" style={{ margin: '0 0 8px' }} aria-live="polite">
-        Zobrazeno {nalezeni.length} z {hraci.length} hráčů.
-        {filtrovano && (
-          <>
-            {' '}
+      {!filtrovano ? (
+        <p className="small muted" style={{ margin: '0 0 4px' }}>
+          Začni psát přezdívku, nebo vyber školu a třídu či stav. Hráči se ukážou až potom.
+        </p>
+      ) : (
+        <>
+          <p className="small muted" style={{ margin: '0 0 8px' }} aria-live="polite">
+            Nalezeno {nalezeni.length} z {hraci.length} hráčů.{' '}
             <button
               type="button"
               className="small"
@@ -73,41 +79,45 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
             >
               Zrušit filtr
             </button>
-          </>
-        )}
-      </p>
-
-      {nalezeni.length === 0 ? (
-        <p className="note">Nikdo takový se nenašel.</p>
-      ) : (
-        <ul className="skupiny" style={{ maxHeight: 360, overflowY: 'auto', margin: 0, padding: 0, listStyle: 'none' }}>
-          {nalezeni.map((h) => (
-            <li key={h.id} className="skupina">
-              <div>
-                <strong>{h.prezdivka}</strong>
-                <div className="small muted">
-                  {h.skupina}
-                  {h.dokonceno ? '' : ' · nedohráno'}
-                </div>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {demo && (
-                  <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
-                    Zobrazit jako
-                  </a>
-                )}
-                <form action="/tym/novy-odkaz" method="post" style={{ margin: 0 }}>
-                  <input type="hidden" name="hrac" value={String(h.id)} />
-                  <button className="btn ghost" type="submit" style={{ margin: 0 }}>
-                    Nový odkaz
-                  </button>
-                </form>
-              </div>
-            </li>
-          ))}
-        </ul>
+          </p>
+          {nalezeni.length === 0 ? (
+            <p className="note">Nikdo takový se nenašel.</p>
+          ) : (
+            <ul className="skupiny" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+              {zobrazene.map((h) => (
+                <li key={h.id} className="skupina">
+                  <div>
+                    <strong>{h.prezdivka}</strong>
+                    <div className="small muted">
+                      {h.skupina}
+                      {h.dokonceno ? '' : ' · nedohráno'}
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {demo && (
+                      <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
+                        Zobrazit jako
+                      </a>
+                    )}
+                    <form action="/tym/novy-odkaz" method="post" style={{ margin: 0 }}>
+                      <input type="hidden" name="hrac" value={String(h.id)} />
+                      <button className="btn ghost" type="submit" style={{ margin: 0 }}>
+                        Nový odkaz
+                      </button>
+                    </form>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {nalezeni.length > MAX && (
+            <p className="small muted" style={{ margin: '10px 0 0' }}>
+              Ukazuji prvních {MAX}. Dalších {nalezeni.length - MAX} najdeš zpřesněním hledání.
+            </p>
+          )}
+        </>
       )}
-      {demo && <p className="small muted" style={{ margin: '10px 0 0' }}>„Zobrazit jako“ otevře stránku studenta se štítkem SIMULACE.</p>}
-    </div>
+      {demo && filtrovano && <p className="small muted" style={{ margin: '10px 0 0' }}>„Zobrazit jako“ otevře stránku studenta se štítkem SIMULACE.</p>}
+    </section>
   )
 }

@@ -114,8 +114,7 @@ export default async function StudentPage({
             )}
             <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
           </div>
-          <p className="small muted" style={{ margin: '8px 0 0' }}>Odkaz je jen tvůj, nikomu ho nepřeposílej.</p>
-
+          
           {/* A2) Největší bublina = nejsilnější stránka */}
           {top && (
             <div className="hero-bub">
@@ -136,6 +135,8 @@ export default async function StudentPage({
         {serazene.length > 1 && (
           <>
             <h2 className="dalsi-nadpis">Další dovednosti</h2>
+            <p className="small muted" style={{ margin: '8px 0 0' }}>Odkaz je jen tvůj, nikomu ho nepřeposílej.</p>
+
             <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">
               {serazene.slice(1).map((k, i) => (
                 <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>

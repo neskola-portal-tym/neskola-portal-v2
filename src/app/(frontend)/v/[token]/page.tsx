@@ -163,7 +163,7 @@ export default async function StudentPage({
           
             {akce.length > 0 && (
               <a className="btn ghost big" href="#akce-nadpis">
-                Tipy na tento týden ↓
+                Tipy na tento týden
               </a>
             )}
           </p>

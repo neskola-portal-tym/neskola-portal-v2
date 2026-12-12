@@ -131,32 +131,34 @@ export default async function StudentPage({
             </div>
           )}
         </div>
-
+        
+     {/* A4) Hlavní tlačítko: vede na IT NeŠkolu, nebo (bez odkazu / nedohráno) na výzvu níže */}
+            <div className="hero-cta">
+              <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
+                {bootcamp ? (
+                  <a className="btn big" href={bootcamp} target="_blank" rel="noopener noreferrer">
+                    Nevíš, co dál?
+                  </a>
+                ) : (
+                  <a className="btn big" href="#co-dal">
+                    {h.dokonceno ? 'Nevíš, co dál?' : 'Dohraj hru'}
+                  </a>
+                )}
+              
+                {akce.length > 0 && (
+                  <a className="btn ghost big" href="#akce-nadpis">
+                    Tipy na tento týden
+                  </a>
+                )}
+              </p>
+            </div>
+        
         {/* A3) Další dovednosti: menší bubliny pod hero */}
         {serazene.length > 1 && (
           <>
             <h2 className="dalsi-nadpis">Další dovednosti</h2>
 
-             {/* A4) Hlavní tlačítko: vede na IT NeŠkolu, nebo (bez odkazu / nedohráno) na výzvu níže */}
-        <div className="hero-cta">
-          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
-            {bootcamp ? (
-              <a className="btn big" href={bootcamp} target="_blank" rel="noopener noreferrer">
-                Nevíš, co dál?
-              </a>
-            ) : (
-              <a className="btn big" href="#co-dal">
-                {h.dokonceno ? 'Nevíš, co dál?' : 'Dohraj hru'}
-              </a>
-            )}
-          
-            {akce.length > 0 && (
-              <a className="btn ghost big" href="#akce-nadpis">
-                Tipy na tento týden
-              </a>
-            )}
-          </p>
-        </div>
+            
             
 
             <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">

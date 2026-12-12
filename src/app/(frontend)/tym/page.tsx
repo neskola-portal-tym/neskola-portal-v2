@@ -71,12 +71,6 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
             Stáhnout tabulku (CSV)
           </a>
         </div>
-        <nav className="tym-nav" aria-label="Rychlá navigace na stránce">
-          <a href="#hraci">Najít hráče</a>
-          <a href="#tridy">Podle tříd</a>
-          <a href="#kompetence">Kompetence</a>
-          <a href="#ucitel">Zobrazit jako učitel</a>
-        </nav>
       </section>
 
       <div className="grid g4">

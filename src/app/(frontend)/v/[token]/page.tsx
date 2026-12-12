@@ -2,6 +2,15 @@
  * /v/<token> — výsledek studenta. Bez hesla, na mobilu.
  * Neplatný token → 404. Do prohlížeče jde jen to, co vrátí nactiHraceDleTokenu().
  * Žádné pořadí ani percentil: jen skóre, srovnání s průměrem a silné stránky.
+ *
+ * Pořadí stránky:
+ *   A) Hero (nadpis, největší bublina, další dovednosti, tlačítko)
+ *   B) Upozornění pro ty, kdo hru nedohráli
+ *   C) Tvoje silné stránky (2 karty)
+ *   D) Tipy na tento týden (3 kroky)
+ *   E) Jak se zlepšit (slabší oblast)
+ *   F) Výzva IT NeŠkoly (tmavý blok)
+ *   G) Podrobný přehled (pavučina, srovnání s průměrem, cesta hrou)
  */
 import { bublinaStyl } from '../../components/bublina'
 import type { Metadata } from 'next'
@@ -25,6 +34,7 @@ export default async function StudentPage({
   params: Promise<{ token: string }>
   searchParams: Promise<{ nahled?: string }>
 }) {
+  // ---------- Data ----------
   const { token } = await params
   const { nahled } = await searchParams
   const payload = await ziskejPayload()
@@ -40,13 +50,15 @@ export default async function StudentPage({
   ])
   const simulace = DEMO_MODE && nahled === '1' && user?.role === 'tym'
 
+  // Kompetence seřazené od nejsilnější, nejsilnější a nejslabší
   const maSkore = KOMPETENCE_KLICE.filter((k) => h.kompetence[k].skore !== null)
   const serazene = [...maSkore].sort((a, b) => (h.kompetence[b].skore ?? 0) - (h.kompetence[a].skore ?? 0))
   const top: KompetenceKlic | undefined = serazene[0]
   const kRozvoji: KompetenceKlic | undefined = serazene[serazene.length - 1]
   const hotovo = h.ukoly.flatMap((a) => a.ukoly).filter((u) => u.skore !== null).length
-
-  const max = Math.max(1, ...maSkore.map((k) => h.kompetence[k].skore ?? 0))
+  const silneKlice = serazene.slice(0, 2)
+  // Odkaz na IT NeŠkolu se ukáže jen tomu, kdo hru dohrál (nastavuje se v /admin → Další kroky)
+  const bootcamp = h.dokonceno ? kroky.bootcampOdkaz : null
 
   // 3 konkrétní kroky: dva na silné stránce, jeden na tom, kde má prostor růst
   const akce: Krok[] = []
@@ -57,17 +69,17 @@ export default async function StudentPage({
     if (rust[0]) akce.push({ text: rust[0], stitek: `Posuň se dál · ${K[kRozvoji!]?.nazev}` })
     if (silne[1]) akce.push({ text: silne[1], stitek: `Stav na tom, co ti jde · ${K[top]?.nazev}` })
   }
-  const pozice = top ? (K[top]?.pozice ?? []).map((p) => p.nazev) : []
 
   return (
     <div className="stack" style={{ maxWidth: 760, marginInline: 'auto' }}>
+      {/* Žlutý pruh SIMULACE: jen když tým otevře náhled „Zobrazit jako“ */}
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
-     {/* 1) Výsledek */}
-    
+      {/* ===== A) HERO ===== */}
       <section>
         <div className="bar" />
         <div className="hero">
+          {/* A1) Nadpis a úvodní věta */}
           <div className="hero-text">
             {h.dokonceno && top ? (
               <h1>
@@ -80,6 +92,8 @@ export default async function StudentPage({
             )}
             <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
           </div>
+
+          {/* A2) Největší bublina = nejsilnější stránka */}
           {top && (
             <div className="hero-bub">
               <div
@@ -94,6 +108,8 @@ export default async function StudentPage({
             </div>
           )}
         </div>
+
+        {/* A3) Další dovednosti: menší bubliny pod hero */}
         {serazene.length > 1 && (
           <>
             <h2 className="dalsi-nadpis">Další dovednosti</h2>
@@ -109,136 +125,85 @@ export default async function StudentPage({
             </div>
           </>
         )}
-        {akce.length > 0 && (
-          <p className="hero-cta">
-            <a className="btn big" href="#akce-nadpis">
-              Nevíš, co dál?
-            </a>
-          </p>
-        )}
-      </section>
 
-
-            {h.dokonceno && kroky.bootcampOdkaz && (
-        <aside className="tipbox rohy" aria-label="Nabídka bootcampu">
-          <h3>Baví tě, co ti jde?</h3>
-          <p style={{ margin: '0 0 10px' }}>Na bootcampu IT NeŠkoly si to můžeš vyzkoušet naživo.</p>
+        {/* A4) Hlavní tlačítko: vede na IT NeŠkolu, nebo (bez odkazu / nedohráno) na výzvu níže */}
+        <div className="hero-cta">
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
-            <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
-              Zjistit víc o bootcampu
-            </a>
-            {DEMO_MODE && <span className="tag">SIMULACE</span>}
-          </p>
-        </aside>
-      )}
-      
-      {akce.length > 0 && top && <Akce kroky={akce} klic={`neskola-kroky-${top}`} odkazDal="#co-dal" />}
-
-            {h.dokonceno && kRozvoji && kRozvoji !== top && K[kRozvoji] && (
-        <aside className="tipbox rohy" aria-label="Nabídka bootcampu">
-          <h3>Posuň se dál: {K[kRozvoji].nazev}</h3>
-          <p>{K[kRozvoji].tip}</p>
-          {kroky.bootcampOdkaz && (
-            <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: '0 0 12px' }}>
-              <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
-                Zlepši se s IT NeŠkolou
+            {bootcamp ? (
+              <a className="btn big" href={bootcamp} target="_blank" rel="noopener noreferrer">
+                Nevíš, co dál?
               </a>
-              {DEMO_MODE && <span className="tag">SIMULACE</span>}
+            ) : (
+              <a className="btn big" href="#co-dal">
+                {h.dokonceno ? 'Nevíš, co dál?' : 'Dohraj hru'}
+              </a>
+            )}
+            {DEMO_MODE && bootcamp && <span className="tag">SIMULACE</span>}
+          </p>
+          {akce.length > 0 && (
+            <p className="small" style={{ margin: '10px 0 0' }}>
+              <a href="#akce-nadpis">Nebo začni tipy na tento týden ↓</a>
             </p>
           )}
+        </div>
+      </section>
 
-        </aside>
-      )}
-      
-            {!h.dokonceno && (
+      {/* ===== B) NEDOHRÁNO: upozornění ===== */}
+      {!h.dokonceno && (
         <div className="tipbox warm">
           <h3>Hru jsi ještě nedohrál(a)</h3>
           <p style={{ margin: 0 }}>{kroky.textNedohrano}</p>
         </div>
       )}
 
-      {maSkore.length > 2 && (
-        <section className="card">
-          <h2>Tvůj profil</h2>
-          <p className="muted small">Zelená plocha jsi ty, čárkovaná čára je průměr všech hráčů.</p>
-          <Radar
-            popis="Paprskový graf tvých kompetencí"
-            popisky={Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, K[k]?.nazev ?? k])) as Record<KompetenceKlic, string>}
-            rady={[
-              { trida: 'prumer', hodnoty: prumer.kompetence },
-              { trida: 'ja', hodnoty: Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, h.kompetence[k].skore])) as Record<KompetenceKlic, number | null> },
-            ]}
-          />
-          <div className="legend">
-            <span><i className="me" />tvůj výsledek</span>
-            <span><i className="av" />průměr všech hráčů</span>
-          </div>
-        </section>
-      )}
-
-      {/* 2) Srovnání s průměrem */}
-      {maSkore.length > 0 && (
-        <section className="card">
-          <h2>Jak jsi na tom proti průměru</h2>
-          <p className="muted small">Čárka ukazuje průměr všech hráčů, kteří hru dohráli.</p>
-          <Pruhy
-            pasma={kroky.pasma}
-            legendaJa="Ty"
-            legendaPrumer="Průměr všech hráčů"
-            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: h.kompetence[k].skore, avg: prumer.kompetence[k] }))}
-          />
-        </section>
-      )}
-
-      {/* 3) Vysvětlení kompetencí */}
-      {top && K[top] && (
+      {/* ===== C) TVOJE SILNÉ STRÁNKY: dvě karty (popis, obor, pozice) ===== */}
+      {h.dokonceno && silneKlice.length > 0 && (
         <section>
-          <div className="tipbox">
-            <h3>Tvoje silná stránka: {K[top].nazev}</h3>
-            <p>{K[top].silnaStranka}</p>
-            {K[top].obor && (
-              <p className="small" style={{ margin: 0 }}>
-                Hodí se třeba v oboru <strong>{K[top].obor}</strong>.
-              </p>
-            )}
-            {pozice.length > 0 && (
-              <div className="chips" aria-label="Práce, které tě můžou bavit">
-                {pozice.map((p) => (
-                  <span className="chip" key={p}>
-                    {p}
-                  </span>
-                ))}
+          <h2>Tvoje silné stránky</h2>
+          <div className="grid g2">
+            {silneKlice.map((k) => (
+              <div className="tipbox" key={k}>
+                <h3>{K[k]?.nazev}</h3>
+                <p>{K[k]?.silnaStranka}</p>
+                {K[k]?.obor && (
+                  <p className="small" style={{ margin: 0 }}>
+                    Hodí se třeba v oboru <strong>{K[k]?.obor}</strong>.
+                  </p>
+                )}
+                {(K[k]?.pozice ?? []).length > 0 && (
+                  <div className="chips" aria-label="Práce, které tě můžou bavit">
+                    {(K[k]?.pozice ?? []).map((p) => (
+                      <span className="chip" key={p.nazev}>
+                        {p.nazev}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
+            ))}
           </div>
-
         </section>
       )}
 
-      <section className="card">
-        <h2>Tvoje cesta hrou</h2>
-        <div className="journey">
-          {h.ukoly.map((akt) => (
-            <div className="act" key={akt.nazev}>
-              <div className="actname">{akt.nazev}</div>
-              <div className="nodes">
-                {akt.ukoly.map((u) => {
-                  const p = pasmoUkolu(u.skore)
-                  return (
-                    <div className={`node ${p ? p.c : 'lock'}`} key={u.klic}>
-                      <div className="dot">{u.skore !== null ? `${u.skore}%` : '?'}</div>
-                      <div className="nn">{u.nazev}</div>
-                      <div className="small muted" style={{ fontSize: 11.5 }}>{p ? p.t : 'čeká na tebe'}</div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ===== D) TIPY NA TENTO TÝDEN: 3 kroky k odškrtnutí ===== */}
+      {akce.length > 0 && top && <Akce kroky={akce} klic={`neskola-kroky-${top}`} odkazDal="#co-dal" />}
 
-      {/* 4) Další krok */}
+      {/* ===== E) JAK SE ZLEPŠIT: tip a kroky pro slabší oblast ===== */}
+      {h.dokonceno && kRozvoji && kRozvoji !== top && K[kRozvoji] && (
+        <div className="tipbox warm">
+          <h3>Jak se zlepšit: {K[kRozvoji].nazev.toLowerCase()}</h3>
+          <p>{K[kRozvoji].tip}</p>
+          {(K[kRozvoji].kroky ?? []).length > 0 && (
+            <ol style={{ margin: 0, paddingLeft: '1.2em' }}>
+              {(K[kRozvoji].kroky ?? []).slice(0, 3).map((x, i) => (
+                <li key={i}>{x.text}</li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+
+      {/* ===== F) VÝZVA IT NEŠKOLY: tmavý blok, odkaz z /admin → Další kroky ===== */}
       <section className="cta" id="co-dal">
         <h2>{h.dokonceno ? 'Baví tě to? Udělej další krok' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
         <p>{h.dokonceno ? kroky.textDohrano : kroky.textNedohrano}</p>
@@ -263,6 +228,66 @@ export default async function StudentPage({
             </p>
           )
         )}
+      </section>
+
+      {/* ===== G) PODROBNÝ PŘEHLED ===== */}
+
+      {/* G1) Pavučina: tvůj profil proti průměru */}
+      {maSkore.length > 2 && (
+        <section className="card">
+          <h2>Tvůj profil</h2>
+          <p className="muted small">Zelená plocha jsi ty, čárkovaná čára je průměr všech hráčů.</p>
+          <Radar
+            popis="Paprskový graf tvých kompetencí"
+            popisky={Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, K[k]?.nazev ?? k])) as Record<KompetenceKlic, string>}
+            rady={[
+              { trida: 'prumer', hodnoty: prumer.kompetence },
+              { trida: 'ja', hodnoty: Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, h.kompetence[k].skore])) as Record<KompetenceKlic, number | null> },
+            ]}
+          />
+          <div className="legend">
+            <span><i className="me" />tvůj výsledek</span>
+            <span><i className="av" />průměr všech hráčů</span>
+          </div>
+        </section>
+      )}
+
+      {/* G2) Srovnání s průměrem po kompetencích (pruhy) */}
+      {maSkore.length > 0 && (
+        <section className="card">
+          <h2>Jak jsi na tom proti průměru</h2>
+          <p className="muted small">Čárka ukazuje průměr všech hráčů, kteří hru dohráli.</p>
+          <Pruhy
+            pasma={kroky.pasma}
+            legendaJa="Ty"
+            legendaPrumer="Průměr všech hráčů"
+            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: h.kompetence[k].skore, avg: prumer.kompetence[k] }))}
+          />
+        </section>
+      )}
+
+      {/* G3) Cesta hrou: výsledky po úkolech */}
+      <section className="card">
+        <h2>Tvoje cesta hrou</h2>
+        <div className="journey">
+          {h.ukoly.map((akt) => (
+            <div className="act" key={akt.nazev}>
+              <div className="actname">{akt.nazev}</div>
+              <div className="nodes">
+                {akt.ukoly.map((u) => {
+                  const p = pasmoUkolu(u.skore)
+                  return (
+                    <div className={`node ${p ? p.c : 'lock'}`} key={u.klic}>
+                      <div className="dot">{u.skore !== null ? `${u.skore}%` : '?'}</div>
+                      <div className="nn">{u.nazev}</div>
+                      <div className="small muted" style={{ fontSize: 11.5 }}>{p ? p.t : 'čeká na tebe'}</div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   )

@@ -32,7 +32,7 @@ export default async function JakoUcitelTridaPage({ params }: { params: Promise<
   return (
     <>
       <Simulace kdo={`učitel ${ucitel.email}`} zpet={`/tym/jako-ucitel/${id}`} />
-      <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} />
+      <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} bootcampOdkaz={kroky.bootcampOdkaz} demo={DEMO_MODE} />
     </>
   )
 }

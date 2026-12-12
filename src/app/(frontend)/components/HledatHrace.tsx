@@ -96,7 +96,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {demo && (
                       <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
-                        Zobrazit jako
+                        Zobrazit hráče
                       </a>
                     )}
                     <form action="/tym/novy-odkaz" method="post" style={{ margin: 0 }}>

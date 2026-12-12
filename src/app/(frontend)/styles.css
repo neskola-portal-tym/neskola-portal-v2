@@ -69,8 +69,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .kroky{margin:4px 0 12px;padding-left:1.3em}.kroky li{margin:4px 0}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .lnk{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;background:var(--card);color:var(--gink);font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
-.cta{position:relative;background:var(--brand-dk);color:#fff;border-radius:16px;padding:clamp(30px,5vw,42px);text-align:center;overflow:hidden}.cta::before,.cta::after{content:"";position:absolute;width:28px;height:28px;border:5px solid var(--brand)}.cta::before{left:12px;top:12px;;border-right:0;border-bottom:0}.cta::after{right:12px;bottom:12px;;border-top:0;border-color:#B7B7B7}
-.cta h2{color:#fff}.cta p{opacity:.92}
+.cta{position:relative;background:var(--brand-dk);color:#fff;border-radius:16px;padding:clamp(30px,5vw,42px);text-align:center;overflow:hidden}.cta::before,.cta::after{content:"";position:absolute;width:28px;height:28px;border:5px solid var(--brand)}.cta::before{left:12px;top:12px;border-right:0;border-bottom:0}.cta::after{right:12px;bottom:12px;border-left:0;border-top:0;border-color:#B7B7B7}.cta h2{color:#fff}.cta p{opacity:.92}
 .note{background:var(--warnbg);color:var(--ink);padding:14px 18px;border-radius:12px}
 .hl{color:var(--g)}
 /* cesta hrou */
@@ -155,13 +154,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betw
 .bar::before{border-color:light-dark(#404040,#B7B7B7)}
 
 /* Nejsilnější bublina vedle nadpisu */
-/* Nejsilnější bublina vedle nadpisu */
 .hero{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .hero-bub{display:grid;justify-items:center}
 .dalsi-nadpis{font-size:20px;margin:28px 0 6px}
 .bubbles-rest{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:14px;justify-items:center;padding:6px 0 0}
 .hero-cta{margin:26px 0 0}
-
+@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:center}.hero-text{justify-self:stretch}.bubbles-rest{grid-template-columns:repeat(2,1fr)}.hero-cta .btn{width:100%}}
 
 /* komponenta radar */
 .rohy{position:relative;padding:clamp(30px,5vw,42px)}.rohy::before,.rohy::after{content:"";position:absolute;width:28px;height:28px;border:5px solid var(--brand)}.rohy::before{left:12px;top:12px;border-right:0;border-bottom:0}.rohy::after{right:12px;bottom:12px;border-left:0;border-top:0;border-color:#B7B7B7}

@@ -47,7 +47,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {user ? (
                 <>
                   <Link href={domov}>{user.role === 'tym' ? 'Přehled náboru' : 'Moje třídy'}</Link>
-                  {user.role === 'tym' && <Link href="/knihovna">Knihovna</Link>}
+                  {user.role === 'ucitel' && <Link href="/ucitel#doporuceni">Doporučení</Link>}
+                  {user.role === 'tym' && (
+                    <>
+                      <Link href="/tym#hraci">Hráči</Link>
+                      <Link href="/tym#tridy">Třídy</Link>
+                      <Link href="/tym#kompetence">Kompetence</Link>
+                      <Link href="/knihovna">Knihovna</Link>
+                    </>
+                  )}
                   <Odhlasit />
                 </>
               ) : (

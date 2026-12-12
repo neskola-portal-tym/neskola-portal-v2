@@ -35,12 +35,7 @@ export default async function HomePage() {
           <p className="small muted" style={{ margin: '8px 0 0' }}>
             Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.
           </p>
-          <p style={{ margin: '20px 0 0' }}>
-            <Link className="btn big" href="/prihlaseni">
-              Přihlásit se
-            </Link>
-          </p>
-          
+                    
         </div>
         <div className="domov-radar">
           <Radar
@@ -57,18 +52,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ===== B) KDO JSI: student / učitel a tým ===== */}
+      {/* ===== B) KDO JSI: učitel , tým / student ===== */}
       <section className="grid g2">
-        <div className="tipbox rohy">
-          <h3>Jsem student</h3>
-          <p style={{ margin: 0 }}>Svůj výsledek otevřeš osobním odkazem, který ti přišel e-mailem. Heslo nepotřebuješ.</p>
-        </div>
         <div className="tipbox rohy">
           <h3>Jsem učitel nebo z týmu</h3>
           <p>Přihlas se e-mailem a heslem.</p>
           <Link className="btn" href="/prihlaseni">
             Přihlásit se
           </Link>
+        </div>
+        <div className="tipbox rohy">
+          <h3>Jsem student</h3>
+          <p style={{ margin: 0 }}>Svůj výsledek otevřeš osobním odkazem, který ti přišel e-mailem. Heslo nepotřebuješ.</p>
         </div>
       </section>
 

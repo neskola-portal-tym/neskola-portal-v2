@@ -59,28 +59,24 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
 
   return (
     <div className="stack">
-      <div>
+      {/* ===== HERO: nadpis, CSV, čísla, hledání hráčů ===== */}
+      <section>
         <div className="bar" />
-        <h1>Jak si vede nábor</h1>
-        <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
-        <p style={{ margin: '12px 0 0' }}>
-          <a className="btn ghost" href="/tym/export">
+        <div className="tym-hero-top">
+          <div>
+            <h1>Jak si vede nábor</h1>
+            <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
+          </div>
+          <a className="btn" href="/tym/export">
             Stáhnout tabulku (CSV)
           </a>
-        </p>
-      </div>
-
-      {/* Hráči: filtr, Zobrazit jako, nový odkaz */}
-      <section className="card" id="hraci">
-        <h2>Hráči</h2>
-        <p className="muted small">Najdi hráče a rovnou s ním pracuj. Nový odkaz zneplatní ten starý.</p>
-        {novyHrac?.token && (
-          <p className="note">
-            <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
-          </p>
-        )}
-        {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}
-        <HledatHrace hraci={radky} demo={DEMO_MODE} />
+        </div>
+        <nav className="tym-nav" aria-label="Rychlá navigace na stránce">
+          <a href="#hraci">Najít hráče</a>
+          <a href="#tridy">Podle tříd</a>
+          <a href="#kompetence">Kompetence</a>
+          <a href="#ucitel">Zobrazit jako učitel</a>
+        </nav>
       </section>
 
       <div className="grid g4">
@@ -90,8 +86,17 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         <Kpi n={hraci.filter((h) => h.verejnost).length} l="z veřejnosti" />
       </div>
 
+      {/* ===== HRÁČI: filtr, Zobrazit jako, nový odkaz (seznam až po zadání filtru) ===== */}
+      {novyHrac?.token && (
+        <p className="note">
+          <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
+        </p>
+      )}
+      {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}
+      <HledatHrace hraci={radky} demo={DEMO_MODE} />
+
       <section className="grid g2">
-        <div className="card">
+        <div className="card" id="tridy">
           <h2>Podle škol a tříd</h2>
           <p className="small muted">Pruh = kolik hráčů hru dohrálo. Kruh = jejich průměrné skóre.</p>
           <ul className="skupiny">
@@ -119,7 +124,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
               })}
           </ul>
         </div>
-        <div className="card">
+        <div className="card" id="kompetence">
           <h2>Kompetence všech hráčů</h2>
           <p className="small muted">Průměr hráčů, kteří hru dohráli. Barva podle pásma.</p>
           <div className="kruhy">
@@ -137,7 +142,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
       </section>
 
-      <section className="card">
+      <section className="card" id="ucitel">
         <h2>
           Zobrazit jako učitel <span className="tag">SIMULACE</span>
         </h2>

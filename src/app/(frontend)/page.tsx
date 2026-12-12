@@ -1,18 +1,21 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { KONTAKT } from '@/lib/kontakt'
+import type { KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
-import { bublinaStyl } from './components/bublina'
+import { Radar } from './components/Radar'
 
 export const dynamic = 'force-dynamic'
 
-// Ukázkové bubliny do úvodu (jen výzdoba, žádná skutečná data)
-const UKAZKA = [
-  { nazev: 'Řešení problémů', procenta: 86, velikost: 150 },
-  { nazev: 'Logické myšlení', procenta: 72, velikost: 118 },
-  { nazev: 'Učení', procenta: 64, velikost: 100 },
-  { nazev: 'Zodpovědnost', procenta: 48, velikost: 92 },
-]
+// Ukázková pavučina do úvodu (jen výzdoba, žádná skutečná data)
+const UKAZKA_POPISKY: Record<KompetenceKlic, string> = {
+  logicke: 'Logické myšlení',
+  reseni: 'Řešení problémů',
+  zodpovednost: 'Zodpovědnost',
+  uceni: 'Učení',
+  analyticke: 'Analytické myšlení',
+}
+const UKAZKA_JA: Record<KompetenceKlic, number> = { logicke: 72, reseni: 86, zodpovednost: 48, uceni: 64, analyticke: 78 }
+const UKAZKA_PRUMER: Record<KompetenceKlic, number> = { logicke: 60, reseni: 62, zodpovednost: 58, uceni: 55, analyticke: 61 }
 
 export default async function HomePage() {
   const user = await aktualniUzivatel()
@@ -20,7 +23,7 @@ export default async function HomePage() {
 
   return (
     <div className="stack domov">
-      {/* ===== A) HERO: nadpis a ukázkové bubliny ===== */}
+      {/* ===== A) HERO: nadpis, tlačítko přihlášení, ukázková pavučina ===== */}
       <section className="domov-hero">
         <div>
           <div className="bar" />
@@ -29,19 +32,27 @@ export default async function HomePage() {
           <p className="small muted" style={{ margin: 0 }}>
             Žádný žebříček a žádná známka. Jen přehled toho, v čem jsi dobrý/á.
           </p>
+          <p style={{ margin: '20px 0 0' }}>
+            <Link className="btn big" href="/prihlaseni">
+              Přihlásit se
+            </Link>
+          </p>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>
+            Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.
+          </p>
         </div>
-        <div className="domov-bubliny" aria-hidden="true">
-          {UKAZKA.map((b, i) => {
-            const s = bublinaStyl(b.procenta)
-            return (
-              <div key={b.nazev} className={s.className} style={{ ...s.vars, ['--s' as string]: `${b.velikost}px`, animationDelay: `${i * 0.1}s` }}>
-                <span>
-                  <b>{b.procenta} %</b>
-                  {b.nazev}
-                </span>
-              </div>
-            )
-          })}
+        <div className="domov-radar">
+          <Radar
+            popis="Ukázka mapy silných stránek"
+            popisky={UKAZKA_POPISKY}
+            rady={[
+              { trida: 'prumer', hodnoty: UKAZKA_PRUMER },
+              { trida: 'ja', hodnoty: UKAZKA_JA },
+            ]}
+          />
+          <p className="small muted" style={{ textAlign: 'center', margin: 0 }}>
+            Ukázka mapy silných stránek, nejsou to skutečná data.
+          </p>
         </div>
       </section>
 
@@ -95,36 +106,6 @@ export default async function HomePage() {
           a pod <strong>Zobrazit jako učitel</strong> i pohled učitele.
         </p>
       )}
-
-      {/* ===== E) KONTAKT: kdyby byly potíže ===== */}
-      <section className="card domov-kontakt" id="kontakt">
-        <h2>Potřebuješ pomoct?</h2>
-        <p>
-          Ztratil/a jsi odkaz, nefunguje ti, nebo máš dotaz k výsledku? Napiš týmu IT NeŠkoly. Vydáme ti nový odkaz a vysvětlíme, co čísla znamenají.
-        </p>
-        {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
-          <ul className="domov-kontakty">
-            {KONTAKT.email && (
-              <li>
-                E-mail: <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
-              </li>
-            )}
-            {KONTAKT.telefon && (
-              <li>
-                Telefon: <a href={`tel:${KONTAKT.telefon.replace(/\s/g, '')}`}>{KONTAKT.telefon}</a>
-              </li>
-            )}
-            {KONTAKT.web && (
-              <li>
-                Web:{' '}
-                <a href={KONTAKT.web} target="_blank" rel="noopener noreferrer">
-                  {KONTAKT.web.replace(/^https?:\/\//, '')}
-                </a>
-              </li>
-            )}
-          </ul>
-        )}
-      </section>
     </div>
   )
 }

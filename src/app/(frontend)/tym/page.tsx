@@ -62,6 +62,11 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         <div className="bar" />
         <h1>Jak si vede nábor</h1>
         <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
+        <p style={{ margin: '12px 0 0' }}>
+          <a className="btn ghost" href="/tym/export">
+            Stáhnout tabulku (CSV)
+          </a>
+        </p>
       </div>
 
       <div className="grid g4">

@@ -136,22 +136,8 @@ export default async function StudentPage({
         {serazene.length > 1 && (
           <>
             <h2 className="dalsi-nadpis">Další dovednosti</h2>
-            
 
-            <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">
-              {serazene.slice(1).map((k, i) => (
-                <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
-                  <span>
-                    <b>{h.kompetence[k].skore} %</b>
-                    {K[k]?.kratce ?? k}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {/* A4) Hlavní tlačítko: vede na IT NeŠkolu, nebo (bez odkazu / nedohráno) na výzvu níže */}
+             {/* A4) Hlavní tlačítko: vede na IT NeŠkolu, nebo (bez odkazu / nedohráno) na výzvu níže */}
         <div className="hero-cta">
           <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
             {bootcamp ? (
@@ -171,6 +157,22 @@ export default async function StudentPage({
             )}
           </p>
         </div>
+            
+
+            <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">
+              {serazene.slice(1).map((k, i) => (
+                <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
+                  <span>
+                    <b>{h.kompetence[k].skore} %</b>
+                    {K[k]?.kratce ?? k}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+       
       </section>
 
       {/* ===== B) NEDOHRÁNO: upozornění ===== */}

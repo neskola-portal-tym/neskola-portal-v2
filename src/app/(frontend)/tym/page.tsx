@@ -17,8 +17,8 @@ const prumer = (xs: Array<number | null | undefined>) => {
   return p.length ? Math.round(p.reduce((a, b) => a + b, 0) / p.length) : null
 }
 
-export default async function TymPage({ searchParams }: { searchParams: Promise<{ novy?: string; chyba?: string }> }) {
-  const { novy, chyba } = await searchParams
+export default async function TymPage({ searchParams }: { searchParams: Promise<{ novy?: string; chyba?: string; hledat?: string }> }) {
+  const { novy, chyba, hledat } = await searchParams
   const user = await aktualniUzivatel()
   if (!user) redirect('/prihlaseni')
   if (user.role !== 'tym') redirect('/ucitel')
@@ -44,6 +44,13 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
     skupiny.set(nazev, [...(skupiny.get(nazev) ?? []), h])
   }
   const novyHrac = novy ? hraci.find((h) => String(h.id) === novy) : undefined
+  // Hledání hráče podle přezdívky, školy nebo třídy (jen přezdívky, žádná jména)
+  const dotaz = (hledat ?? '').trim().toLowerCase()
+  const nalezeni = dotaz
+    ? hraci
+        .filter((h) => [h.prezdivka, h.verejnost ? 'veřejnost' : '', nazevSkoly(h), nazevTridy(h)].join(' ').toLowerCase().includes(dotaz))
+        .slice(0, 30)
+    : []
   const verejnaAdresa = process.env.PUBLIC_URL ?? ''
   const kompetenceVsech = Object.fromEntries(
     KOMPETENCE_KLICE.map((k) => [k, prumer(dohrane.map((h) => vysledekHrace.get(h.id)?.kompetence?.[k]?.skore))]),
@@ -109,6 +116,39 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
             })}
           </div>
         </div>
+      </section>
+
+      <section className="card" id="hledani">
+        <h2>Najít hráče</h2>
+        <p className="muted small">Hledej podle přezdívky, školy nebo třídy.</p>
+        <form action="/tym#hledani" method="get">
+          <label htmlFor="hledat">Hledat</label>
+          <input id="hledat" name="hledat" type="search" defaultValue={hledat ?? ''} placeholder="např. 3.A nebo přezdívka" />
+          <button className="btn" type="submit">
+            Hledat
+          </button>
+        </form>
+        {dotaz && nalezeni.length === 0 && <p className="note">Nikdo takový se nenašel.</p>}
+        {nalezeni.length > 0 && (
+          <ul className="skupiny" style={{ marginTop: 12 }}>
+            {nalezeni.map((h) => (
+              <li key={h.id} className="skupina">
+                <div>
+                  <strong>{h.prezdivka}</strong>
+                  <div className="small muted">
+                    {h.verejnost ? 'veřejnost' : `${nazevSkoly(h)} · ${nazevTridy(h)}`}
+                    {vysledekHrace.get(h.id)?.dokonceno ? '' : ' · nedohráno'}
+                  </div>
+                </div>
+                {DEMO_MODE && (
+                  <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
+                    Zobrazit jako
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="card">
@@ -183,6 +223,13 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       </section>
     </div>
   )
+}
+
+function nazevSkoly(h: Hraci) {
+  return typeof h.skola === 'object' && h.skola ? h.skola.nazev : ''
+}
+function nazevTridy(h: Hraci) {
+  return typeof h.trida === 'object' && h.trida ? h.trida.nazev : ''
 }
 
 function Kpi({ n, l }: { n: number; l: string }) {

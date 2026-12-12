@@ -160,7 +160,7 @@ export default async function StudentPage({
                 {h.dokonceno ? 'Nevíš, co dál?' : 'Dohraj hru'}
               </a>
             )}
-            {DEMO_MODE && bootcamp && <span className="tag">SIMULACE</span>}
+          
             {akce.length > 0 && (
               <a className="btn ghost big" href="#akce-nadpis">
                 Tipy na tento týden ↓
@@ -188,8 +188,8 @@ export default async function StudentPage({
             </p>
           )}
           {pasmoCelkem && (
-            <p style={{ margin: '0 0 8px' }}>
-              <span className="tag">{pasmoCelkem.nazev}</span>
+            <p style={{ margin: '0 0 8px', color: 'var(--gink)', font: '700 22px "Roboto Condensed", sans-serif' }}>
+              {pasmoCelkem.nazev}
             </p>
           )}
           <p>

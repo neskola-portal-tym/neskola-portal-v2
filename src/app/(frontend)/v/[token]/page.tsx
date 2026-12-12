@@ -161,12 +161,12 @@ export default async function StudentPage({
               </a>
             )}
             {DEMO_MODE && bootcamp && <span className="tag">SIMULACE</span>}
+            {akce.length > 0 && (
+              <a className="btn ghost big" href="#akce-nadpis">
+                Tipy na tento týden ↓
+              </a>
+            )}
           </p>
-          {akce.length > 0 && (
-            <p className="small" style={{ margin: '10px 0 0' }}>
-              <a href="#akce-nadpis">Nebo začni tipy na tento týden ↓</a>
-            </p>
-          )}
         </div>
       </section>
 

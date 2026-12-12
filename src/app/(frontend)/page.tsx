@@ -32,14 +32,15 @@ export default async function HomePage() {
           <p className="small muted" style={{ margin: 0 }}>
             Žádný žebříček a žádná známka. Jen přehled toho, v čem jsi dobrý/á.
           </p>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>
+            Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.
+          </p>
           <p style={{ margin: '20px 0 0' }}>
             <Link className="btn big" href="/prihlaseni">
               Přihlásit se
             </Link>
           </p>
-          <p className="small muted" style={{ margin: '8px 0 0' }}>
-            Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.
-          </p>
+          
         </div>
         <div className="domov-radar">
           <Radar

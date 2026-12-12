@@ -114,6 +114,7 @@ export default async function StudentPage({
             )}
             <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
           </div>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>Odkaz je jen tvůj, nikomu ho nepřeposílej.</p>
 
           {/* A2) Největší bublina = nejsilnější stránka */}
           {top && (

@@ -12,6 +12,10 @@ type Props = {
   prumer: { celkem: number | null; kompetence: Record<KompetenceKlic, number | null> }
   K: Record<KompetenceKlic, Kompetence>
   pasma: Pasmo[]
+  /** Odkaz na bootcamp IT NeŠkoly (z /admin → Další kroky); bez něj se tlačítko neukáže. */
+  bootcampOdkaz?: string | null
+  /** Demo režim: u odkazu se ukáže štítek SIMULACE. */
+  demo?: boolean
 }
 
 /** Karta třídy v přehledu učitele. Pod prahem jen „málo dat“, žádná čísla. */
@@ -46,7 +50,7 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
 }
 
 /** Detail třídy: průměry za třídu proti průměru všech hráčů + tipy k interpretaci. */
-export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
+export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, bootcampOdkaz, demo }: Props) {
   if (souhrn.stav !== 'ok') {
     return (
       <div className="stack">
@@ -126,6 +130,22 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
 
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
+      {/* Zelená výzva: co dál se třídou (odkaz na IT NeŠkolu z /admin → Další kroky) */}
+      <aside className="tipbox rohy" id="co-dal">
+        <h3>Co dál se třídou?</h3>
+        <p>
+          Žáky, které hra zaujala, můžete nasměrovat dál. Ukažte jim na třídnické hodině, co se učí na bootcampu IT NeŠkoly, a zeptejte se, co by je bavilo
+          zkusit.
+        </p>
+        {bootcampOdkaz && (
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
+            <a className="btn" href={bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+              Podívat se na IT NeŠkolu
+            </a>
+            {demo && <span className="tag">SIMULACE</span>}
+          </p>
+        )}
+      </aside>
     </div>
   )
 }
@@ -133,7 +153,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma }: Props) {
 /** Doporučení pro učitele: nahoře na stránce, schovatelné. */
 function Doporuceni({ silna, rozvoj, otevrene = false }: { silna?: { nazev: string; krok?: string }; rozvoj?: { nazev: string; krok?: string }; otevrene?: boolean }) {
   return (
-    <details className="doporuceni" open={otevrene}>
+    <details className="doporuceni" id="doporuceni" open={otevrene}>
       <summary>
         <span>Doporučení: jak s výsledky pracovat</span>
         <span className="small muted">rozbalit</span>

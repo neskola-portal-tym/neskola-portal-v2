@@ -28,9 +28,9 @@ export default async function HomePage() {
         <div>
           <div className="bar" />
           <h1>Výsledky náborové hry</h1>
-          <p className="lead">Mapa tvých silných stránek z hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.</p>
-          <p className="small muted" style={{ margin: 0 }}>
-            Žádný žebříček a žádná známka. Jen přehled toho, v čem jsi dobrý/á.
+          <p className="lead">Mapa tvých silných stránek z hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.
+          </p>
+          <p className="lead">Žádný žebříček a žádná známka. Jen přehled toho, v čem jsi dobrý/á.
           </p>
           <p className="small muted" style={{ margin: '8px 0 0' }}>
             Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.

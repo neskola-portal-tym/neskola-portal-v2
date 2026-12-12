@@ -8,6 +8,7 @@ import { nactiDalsiKroky, nactiKompetence, pasmoSkore, type Pasmo } from '@/lib/
 import { KOMPETENCE_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import type { Hraci, Vysledky } from '@/payload-types'
+import { HledatHrace, type HracRadek } from '../components/HledatHrace'
 import { Kruh } from '../components/Kruh'
 
 export const dynamic = 'force-dynamic'
@@ -17,8 +18,8 @@ const prumer = (xs: Array<number | null | undefined>) => {
   return p.length ? Math.round(p.reduce((a, b) => a + b, 0) / p.length) : null
 }
 
-export default async function TymPage({ searchParams }: { searchParams: Promise<{ novy?: string; chyba?: string; hledat?: string }> }) {
-  const { novy, chyba, hledat } = await searchParams
+export default async function TymPage({ searchParams }: { searchParams: Promise<{ novy?: string; chyba?: string }> }) {
+  const { novy, chyba } = await searchParams
   const user = await aktualniUzivatel()
   if (!user) redirect('/prihlaseni')
   if (user.role !== 'tym') redirect('/ucitel')
@@ -44,13 +45,13 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
     skupiny.set(nazev, [...(skupiny.get(nazev) ?? []), h])
   }
   const novyHrac = novy ? hraci.find((h) => String(h.id) === novy) : undefined
-  // Hledání hráče podle přezdívky, školy nebo třídy (jen přezdívky, žádná jména)
-  const dotaz = (hledat ?? '').trim().toLowerCase()
-  const nalezeni = dotaz
-    ? hraci
-        .filter((h) => [h.prezdivka, h.verejnost ? 'veřejnost' : '', nazevSkoly(h), nazevTridy(h)].join(' ').toLowerCase().includes(dotaz))
-        .slice(0, 30)
-    : []
+  // Řádky pro filtr hráčů (jen id, přezdívka, skupina, stav; žádné tokeny)
+  const radky: HracRadek[] = hraci.map((h) => ({
+    id: h.id,
+    prezdivka: h.prezdivka,
+    skupina: h.verejnost ? 'Veřejnost' : `${nazevSkoly(h)} · ${nazevTridy(h)}`,
+    dokonceno: !!vysledekHrace.get(h.id)?.dokonceno,
+  }))
   const verejnaAdresa = process.env.PUBLIC_URL ?? ''
   const kompetenceVsech = Object.fromEntries(
     KOMPETENCE_KLICE.map((k) => [k, prumer(dohrane.map((h) => vysledekHrace.get(h.id)?.kompetence?.[k]?.skore))]),
@@ -68,6 +69,19 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           </a>
         </p>
       </div>
+
+      {/* Hráči: filtr, Zobrazit jako, nový odkaz */}
+      <section className="card" id="hraci">
+        <h2>Hráči</h2>
+        <p className="muted small">Najdi hráče a rovnou s ním pracuj. Nový odkaz zneplatní ten starý.</p>
+        {novyHrac?.token && (
+          <p className="note">
+            <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
+          </p>
+        )}
+        {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}
+        <HledatHrace hraci={radky} demo={DEMO_MODE} />
+      </section>
 
       <div className="grid g4">
         <Kpi n={hraci.length} l="hráčů celkem" />
@@ -123,102 +137,18 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
       </section>
 
-      <section className="card" id="hledani">
-        <h2>Najít hráče</h2>
-        <p className="muted small">Hledej podle přezdívky, školy nebo třídy.</p>
-        <form action="/tym#hledani" method="get">
-          <label htmlFor="hledat">Hledat</label>
-          <input id="hledat" name="hledat" type="search" defaultValue={hledat ?? ''} placeholder="např. 3.A nebo přezdívka" />
-          <button className="btn" type="submit">
-            Hledat
-          </button>
-        </form>
-        {dotaz && nalezeni.length === 0 && <p className="note">Nikdo takový se nenašel.</p>}
-        {nalezeni.length > 0 && (
-          <ul className="skupiny" style={{ marginTop: 12 }}>
-            {nalezeni.map((h) => (
-              <li key={h.id} className="skupina">
-                <div>
-                  <strong>{h.prezdivka}</strong>
-                  <div className="small muted">
-                    {h.verejnost ? 'veřejnost' : `${nazevSkoly(h)} · ${nazevTridy(h)}`}
-                    {vysledekHrace.get(h.id)?.dokonceno ? '' : ' · nedohráno'}
-                  </div>
-                </div>
-                {DEMO_MODE && (
-                  <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
-                    Zobrazit jako
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="card">
-        <h2>Nový odkaz pro studenta</h2>
-        <p className="muted small">
-          Když student odkaz ztratí nebo ho poslal dál, vydej mu nový. Starý odkaz tím přestane fungovat.
-        </p>
-        {novyHrac?.token && (
-          <p className="note">
-            <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
-          </p>
-        )}
-        {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}
-        <form action="/tym/novy-odkaz" method="post">
-          <label htmlFor="novy-hrac">Hráč</label>
-          <select id="novy-hrac" name="hrac" required defaultValue="">
-            <option value="" disabled>
-              Vyber hráče
-            </option>
-            {hraci.map((h) => (
-              <option key={h.id} value={h.id}>
-                {h.prezdivka} · {h.verejnost ? 'veřejnost' : typeof h.trida === 'object' && h.trida ? h.trida.nazev : ''}
-              </option>
-            ))}
-          </select>
-          <button className="btn" type="submit">
-            Vydat nový odkaz
-          </button>
-        </form>
-      </section>
-
       <section className="card">
         <h2>
-          Zobrazit jako <span className="tag">SIMULACE</span>
+          Zobrazit jako učitel <span className="tag">SIMULACE</span>
         </h2>
         {DEMO_MODE ? (
-          <div className="grid g2">
-            <form action="/tym/jako-student" method="get">
-              <label htmlFor="hrac">Student</label>
-              <select id="hrac" name="hrac" required defaultValue="">
-                <option value="" disabled>
-                  Vyber hráče
-                </option>
-                {hraci.map((h) => (
-                  <option key={h.id} value={h.id}>
-                    {h.prezdivka} · {h.verejnost ? 'veřejnost' : typeof h.trida === 'object' && h.trida ? h.trida.nazev : ''}
-                    {vysledekHrace.get(h.id)?.dokonceno ? '' : ' (nedohráno)'}
-                  </option>
-                ))}
-              </select>
-              <button className="btn" type="submit">
-                Zobrazit jako student
-              </button>
-            </form>
-            <div>
-              <label>Učitel</label>
-              <div className="demo">
-                {ucitelR.docs.map((u) => (
-                  <Link key={u.id} className="lnk" href={`/tym/jako-ucitel/${u.id}`}>
-                    {u.email}
-                    {typeof u.skola === 'object' && u.skola ? ` · ${u.skola.nazev}` : ''}
-                  </Link>
-                ))}
-              </div>
-            </div>
+          <div className="demo">
+            {ucitelR.docs.map((u) => (
+              <Link key={u.id} className="lnk" href={`/tym/jako-ucitel/${u.id}`}>
+                {u.email}
+                {typeof u.skola === 'object' && u.skola ? ` · ${u.skola.nazev}` : ''}
+              </Link>
+            ))}
           </div>
         ) : (
           <p className="muted" style={{ margin: 0 }}>

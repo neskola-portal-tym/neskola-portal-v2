@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
+import { KONTAKT } from '@/lib/kontakt'
 import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
 import { Odhlasit } from './components/Odhlasit'
 import './styles.css'
@@ -59,7 +60,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Odhlasit />
                 </>
               ) : (
-                <Link href="/prihlaseni">Přihlášení</Link>
+                <Link href="/prihlaseni" className="btn nav-btn">
+                  Přihlásit se
+                </Link>
               )}
             </nav>
           </div>
@@ -68,9 +71,42 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap">{children}</div>
         </main>
         <footer>
-          <div className="wrap">
-            <span>Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</span>
-            {user?.role === 'tym' && <Link href="/knihovna">Knihovna komponent</Link>}
+          {/* Šedý blok s kontaktem: kdyby byly potíže s odkazem nebo výsledkem */}
+          <div className="paticka" id="kontakt">
+            <div className="wrap paticka-grid">
+              <div>
+                <h2>Potřebuješ pomoct?</h2>
+                <p>Ztratil/a jsi odkaz, nefunguje ti, nebo máš dotaz k výsledku? Napiš týmu IT NeŠkoly. Vydáme ti nový odkaz a vysvětlíme, co čísla znamenají.</p>
+              </div>
+              {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
+                <ul className="paticka-kontakty">
+                  {KONTAKT.email && (
+                    <li>
+                      <span>E-mail</span>
+                      <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
+                    </li>
+                  )}
+                  {KONTAKT.telefon && (
+                    <li>
+                      <span>Telefon</span>
+                      <a href={`tel:${KONTAKT.telefon.replace(/\s/g, '')}`}>{KONTAKT.telefon}</a>
+                    </li>
+                  )}
+                  {KONTAKT.web && (
+                    <li>
+                      <span>Web</span>
+                      <a href={KONTAKT.web} target="_blank" rel="noopener noreferrer">
+                        {KONTAKT.web.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
+            <div className="wrap paticka-dole">
+              <span>Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</span>
+              {user?.role === 'tym' && <Link href="/knihovna">Knihovna komponent</Link>}
+            </div>
           </div>
         </footer>
       </body>

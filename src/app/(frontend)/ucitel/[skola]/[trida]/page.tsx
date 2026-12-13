@@ -6,6 +6,7 @@ import { notFound, redirect } from 'next/navigation'
 import type { Uzivatel } from '@/access/role'
 import { kodTridy } from '@/import/mapovani'
 import { nactiDalsiKroky, nactiKompetence, nactiPrumerVsech, souhrnTridy } from '@/lib/data'
+import { rozlozeniTridy } from '@/lib/rozlozeni'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { DetailTridy } from '../../../components/Trida'
 import { tridaUcitele } from '../../data'
@@ -30,6 +31,7 @@ export default async function TridaPage({ params }: { params: Promise<{ skola: s
     nactiDalsiKroky(payload),
   ])
   if (souhrn.stav === 'nepovoleno') notFound()
+  const rozlozeni = await rozlozeniTridy(payload, u, t.id, kroky.pasma)
 
-  return <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} bootcampOdkaz={kroky.bootcampOdkaz} demo={DEMO_MODE} />
+  return <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} rozlozeni={rozlozeni} bootcampOdkaz={kroky.bootcampOdkaz} demo={DEMO_MODE} />
 }

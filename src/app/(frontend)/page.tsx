@@ -56,7 +56,7 @@ export default async function HomePage() {
       <section className="grid g2">
         <div className="tipbox rohy">
           <h3>Jsem učitel nebo z týmu</h3>
-          <p>Přihlas se e-mailem a heslem.</p>
+          <p>Přihlaste se e-mailem a heslem.</p>
           <Link className="btn" href="/prihlaseni">
             Přihlásit se
           </Link>
@@ -98,7 +98,7 @@ export default async function HomePage() {
       {/* ===== D) SIMULACE: nápověda pro porotu ===== */}
       {DEMO_MODE && (
         <p className="note">
-          <span className="tag">SIMULACE</span> Vyzkoušej si to: přihlas se jako tým a v části <strong>Hráči</strong> klikni u hráče na <strong>Zobrazit</strong>. Uvidíš pohled studenta,
+          <span className="tag">SIMULACE</span> Vyzkoušejte si to: přihlaste se jako tým a v části <strong>Hráči</strong> klikněte u hráče na <strong>Zobrazit</strong>. Uvidíte pohled studenta,
           a pod <strong>Zobrazit jako učitel</strong> i pohled učitele.
         </p>
       )}

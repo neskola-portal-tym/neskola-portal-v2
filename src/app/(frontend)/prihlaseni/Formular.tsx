@@ -22,11 +22,11 @@ export function Formular({ demoUcty }: { demoUcty: Array<{ email: string; popis:
       })
     } catch {
       setOdesila(false)
-      return setChyba('Nepodařilo se spojit se serverem. Obnov stránku (F5) a zkus to znovu.')
+      return setChyba('Nepodařilo se spojit se serverem. Obnovte stránku (F5) a zkuste to znovu.')
     }
     setOdesila(false)
     if (r.status === 401) return setChyba('E-mail nebo heslo nesedí.')
-    if (!r.ok) return setChyba(`Přihlášení se nepovedlo (chyba serveru ${r.status}). Zkus to za chvíli znovu.`)
+    if (!r.ok) return setChyba(`Přihlášení se nepovedlo (chyba serveru ${r.status}). Zkuste to za chvíli znovu.`)
     const { user } = await r.json()
     window.location.href = user?.role === 'tym' ? '/tym' : '/ucitel'
   }

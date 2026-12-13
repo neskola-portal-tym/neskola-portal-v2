@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Roboto+Condensed:wght@400;700&display=swap"
         />
       </head>
       {/* suppressHydrationWarning: rozšíření prohlížeče (např. ColorZilla) přidávají do <body> atributy */}
@@ -67,7 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       {DEMO_MODE && <ZobrazitJako ucitele={ucitele} />}
                     </>
                   )}
-                  <a href="#kontakt">Nevíš si rady?</a>
+                  <a href="#kontakt">Nevíte si rady?</a>
                   <Odhlasit />
                 </>
               ) : (
@@ -89,8 +89,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="paticka" id="kontakt">
             <div className="wrap paticka-grid">
               <div>
-                <h2>Potřebuješ pomoct?</h2>
-                <p>Ztratil/a jsi odkaz, nefunguje ti, nebo máš dotaz k výsledku? Napiš týmu IT NeŠkoly. Vydáme ti nový odkaz a vysvětlíme, co čísla znamenají.</p>
+                <h2>Potřebujete pomoct?</h2>
+                <p>Ztratil se odkaz, nefunguje, nebo máte dotaz k výsledku? Napište týmu IT NeŠkoly. Vydáme nový odkaz a vysvětlíme, co čísla znamenají.</p>
               </div>
               {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
                 <ul className="paticka-kontakty">

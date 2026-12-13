@@ -14,7 +14,7 @@ export function Radar({ rady, popisky, popis }: { rady: Rada[]; popisky: Record<
     KOMPETENCE_KLICE.map((_, i) => bod(i, f(i)).map((x) => x.toFixed(1)).join(',')).join(' ')
 
   return (
-    <svg viewBox="0 0 360 300" className="radar" role="img" aria-label={popis}>
+    <svg viewBox="-90 0 540 300" className="radar" role="img" aria-label={popis}>
       <g transform="translate(180,150)">
         {[20, 40, 60, 80, 100].map((v) => (
           <polygon key={v} points={body(() => v)} className="rdr-grid" />

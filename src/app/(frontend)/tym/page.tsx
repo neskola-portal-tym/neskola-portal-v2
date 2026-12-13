@@ -2,7 +2,6 @@
  * /tym — přehled náboru pro tým IT NeŠkoly. Jen souhrnná čísla, žádný žebříček.
  * V demo režimu navíc náhled „Zobrazit jako student / učitel“.
  */
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { nactiDalsiKroky, nactiKompetence, pasmoSkore, type Pasmo } from '@/lib/data'
 import { KOMPETENCE_KLICE, type KompetenceKlic } from '@/lib/hra'
@@ -28,10 +27,9 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
 
   const payload = await ziskejPayload()
   // Tým smí číst vše; i tak jdeme přes jeho oprávnění (overrideAccess: false).
-  const [hraciR, vysledkyR, ucitelR, K, kroky] = await Promise.all([
+  const [hraciR, vysledkyR, K, kroky] = await Promise.all([
     payload.find({ collection: 'hraci', depth: 1, pagination: false, user, overrideAccess: false, sort: 'prezdivka' }),
     payload.find({ collection: 'vysledky', depth: 0, pagination: false, user, overrideAccess: false }),
-    payload.find({ collection: 'uzivatele', where: { role: { equals: 'ucitel' } }, depth: 1, pagination: false, user, overrideAccess: false }),
     nactiKompetence(payload),
     nactiDalsiKroky(payload),
   ])
@@ -172,24 +170,6 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
       </section>
 
-      <section className="card" id="ucitel">
-        <h2>Zobrazit jako učitel</h2>
-        {DEMO_MODE ? (
-          <div className="demo">
-            {ucitelR.docs.map((u) => (
-              <Link key={u.id} className="lnk" href={`/tym/jako-ucitel/${u.id}`}>
-                {u.email}
-                {typeof u.skola === 'object' && u.skola ? ` · ${u.skola.nazev}` : ''}
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <p className="muted" style={{ margin: 0 }}>
-            Náhled je vypnutý, protože aplikace neběží v demo režimu (DEMO_MODE=false).
-          </p>
-        )}
-      </section>
-
       <Faq polozky={FAQ_TYM} />
     </div>
   )
@@ -206,7 +186,7 @@ const FAQ_TYM = [
   },
   {
     otazka: 'Jak vidím, co vidí student nebo učitel?',
-    odpoved: 'V demo režimu u hráče klikněte na „Zobrazit hráče“. Pohled učitele otevřete v kartě „Zobrazit jako učitel“ dole.',
+    odpoved: 'V demo režimu u hráče klikněte na „Zobrazit hráče“. Pohled učitele otevřete v horní nabídce „Zobrazit jako“.',
   },
   {
     otazka: 'Proč tu není žebříček hráčů?',

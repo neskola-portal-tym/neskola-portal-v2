@@ -28,12 +28,10 @@ export default async function HomePage() {
         <div>
           <div className="bar" />
           <h1>Výsledky náborové hry</h1>
-          <p className="lead">Mapa tvých silných stránek z hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.
-          </p>
-          <p className="lead">Žádný žebříček a žádná známka. Jen přehled toho, v čem jsi dobrý/á.
-          </p>
+          <p className="lead">Mapa silných stránek z náborové hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.</p>
+          <p className="lead">Žádný žebříček a žádná známka. Jen přehled toho, v čem jsou žáci dobří.</p>
           <p className="small muted" style={{ margin: '8px 0 0' }}>
-            Pro učitele a tým IT NeŠkoly. Studenti otevřou odkaz z e-mailu.
+            Přihlášení je pro učitele a tým IT NeŠkoly. Studenti otevírají svůj výsledek odkazem z e-mailu.
           </p>
                     
         </div>
@@ -55,15 +53,15 @@ export default async function HomePage() {
       {/* ===== B) KDO JSI: učitel , tým / student ===== */}
       <section className="grid g2">
         <div className="tipbox rohy">
-          <h3>Jsem učitel nebo z týmu</h3>
+          <h3>Učitel nebo tým IT NeŠkoly</h3>
           <p>Přihlaste se e-mailem a heslem.</p>
           <Link className="btn" href="/prihlaseni">
             Přihlásit se
           </Link>
         </div>
         <div className="tipbox rohy">
-          <h3>Jsem student</h3>
-          <p style={{ margin: 0 }}>Svůj výsledek otevřeš osobním odkazem, který ti přišel e-mailem. Heslo nepotřebuješ.</p>
+          <h3>Student</h3>
+          <p style={{ margin: 0 }}>Svůj výsledek otevírá osobním odkazem z e-mailu. Heslo nepotřebuje a přihlašovat se nemusí.</p>
         </div>
       </section>
 
@@ -74,31 +72,31 @@ export default async function HomePage() {
           <li>
             <span className="cislo">1</span>
             <div>
-              <strong>Zahraješ hru</strong>
-              <p className="small muted">Projdeš úkoly náborové hry IT NeŠkoly.</p>
+              <strong>Žák zahraje hru</strong>
+              <p className="small muted">Projde úkoly náborové hry IT NeŠkoly.</p>
             </div>
           </li>
           <li>
             <span className="cislo">2</span>
             <div>
-              <strong>Dostaneš e-mail s odkazem</strong>
-              <p className="small muted">Odkaz je jen tvůj, nikomu ho nepřeposílej.</p>
+              <strong>Dostane e-mail s odkazem</strong>
+              <p className="small muted">Odkaz je jen jeho a nikdo jiný ho nevidí.</p>
             </div>
           </li>
           <li>
             <span className="cislo">3</span>
             <div>
-              <strong>Otevřeš mapu silných stránek</strong>
-              <p className="small muted">Uvidíš, co ti jde, a tipy, jak jít dál.</p>
+              <strong>Otevře mapu silných stránek</strong>
+              <p className="small muted">Uvidí, co mu jde, a dostane tipy, jak jít dál.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      {/* ===== D) SIMULACE: nápověda pro porotu ===== */}
+      {/* ===== D) Ukázková verze: nápověda pro porotu ===== */}
       {DEMO_MODE && (
         <p className="note">
-          <span className="tag">SIMULACE</span> Vyzkoušejte si to: přihlaste se jako tým a v části <strong>Hráči</strong> klikněte u hráče na <strong>Zobrazit</strong>. Uvidíte pohled studenta,
+          Vyzkoušejte si to: přihlaste se jako tým a v části <strong>Hráči</strong> klikněte u hráče na <strong>Zobrazit</strong>. Uvidíte pohled studenta,
           a pod <strong>Zobrazit jako učitel</strong> i pohled učitele.
         </p>
       )}

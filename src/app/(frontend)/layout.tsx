@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import React from 'react'
 import { KONTAKT } from '@/lib/kontakt'
-import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
+import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { Odhlasit } from './components/Odhlasit'
+import { ZobrazitJako } from './components/ZobrazitJako'
 import './styles.css'
 
 export const metadata = {
@@ -15,6 +16,14 @@ export const metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await aktualniUzivatel()
   const domov = user?.role === 'tym' ? '/tym' : user?.role === 'ucitel' ? '/ucitel' : '/'
+
+  // Učitelé pro nabídku „Zobrazit jako“ (jen tým v demo režimu)
+  let ucitele: Array<{ id: number | string; email: string; skola?: string }> = []
+  if (DEMO_MODE && user?.role === 'tym') {
+    const payload = await ziskejPayload()
+    const r = await payload.find({ collection: 'uzivatele', where: { role: { equals: 'ucitel' } }, depth: 1, pagination: false, user, overrideAccess: false })
+    ucitele = r.docs.map((u) => ({ id: u.id, email: u.email, skola: typeof u.skola === 'object' && u.skola ? u.skola.nazev : undefined }))
+  }
 
   return (
     <html lang="cs">
@@ -55,6 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       <Link href="/tym#tridy">Třídy</Link>
                       <Link href="/tym#kompetence">Kompetence</Link>
                       <Link href="/knihovna">Knihovna</Link>
+                      {DEMO_MODE && <ZobrazitJako ucitele={ucitele} />}
                     </>
                   )}
                   <a href="#kontakt">Nevíš si rady?</a>

@@ -26,14 +26,34 @@ export default function NotFound() {
     const body = document.body
     const originalBackgroundColor = body.style.backgroundColor
     const originalColorScheme = body.style.colorScheme
+    const originalTitle = document.title
 
     document.title = 'Stránka nenalezena | IT NeŠkola'
+
+    const existingIcon = document.querySelector<HTMLLinkElement>("link[rel='icon']")
+    const createdIcon = !existingIcon
+    const icon = existingIcon ?? document.createElement('link')
+    if (createdIcon) {
+      icon.rel = 'icon'
+      document.head.appendChild(icon)
+    }
+    const originalIconHref = existingIcon?.getAttribute('href')
+    icon.href = '/symbol-itneskola.svg'
+
     body.style.colorScheme = 'light dark'
     body.style.backgroundColor = 'var(--bg, light-dark(#ffffff, #1c1c1c))'
 
     return () => {
+      document.title = originalTitle
       body.style.backgroundColor = originalBackgroundColor
       body.style.colorScheme = originalColorScheme
+      if (createdIcon) {
+        icon.remove()
+      } else if (originalIconHref) {
+        icon.setAttribute('href', originalIconHref)
+      } else {
+        icon.removeAttribute('href')
+      }
     }
   }, [])
 
@@ -277,7 +297,7 @@ export default function NotFound() {
       <style>{`
       .tty-titlebar {
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: 1fr;
         align-items: center;
         gap: 8px;
         min-height: 36px;
@@ -287,8 +307,9 @@ export default function NotFound() {
         color: #9ca3af;
         font-size: 11.5px;
       }
-      .tty-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .tty-status { justify-self: end; }
+      .tty-title { display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; }
+      .tty-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tty-title-logo { height: 18px; width: auto; flex: none; }
       .tty-user { color: #4ade80; }
       .tty-path { color: #60a5fa; }
       .tty-command { color: #f3f4f6; }
@@ -310,7 +331,7 @@ export default function NotFound() {
       .tty-input:focus-visible { outline: none; }
       .tty-prompt { display: inline; flex: none; margin: 0; font-weight: 400; }
       @media (max-width: 480px) {
-        .tty-titlebar { grid-template-columns: minmax(0, 1fr) auto; }
+        .tty-titlebar { grid-template-columns: 1fr; }
       }
       .tty-action {
         display: inline-flex;
@@ -369,8 +390,13 @@ export default function NotFound() {
         }}
       >
         <div className="tty-titlebar">
-          <span className="tty-title">Terminal - student@neskola:{pathname}</span>
-          <span className="tty-status">pts/0</span>
+          <span className="tty-title">
+            <picture>
+              <source srcSet="/logo-itneskola-negativ.svg" media="(prefers-color-scheme: dark)" />
+              <img className="tty-title-logo" src="/logo-itneskola.svg" alt="" aria-hidden="true" />
+            </picture>
+            <span className="tty-title-text">Terminal - it@neskola:{pathname}</span>
+          </span>
         </div>
 
         <div style={{ padding: '12px 14px' }}>
@@ -378,7 +404,7 @@ export default function NotFound() {
             Linux neskola-tty1 6.8.0-neskola #404-SMP x86_64 GNU/Linux
           </div>
           <div style={{ marginBottom: 4 }}>
-            <span className="tty-user">student@neskola</span>:
+            <span className="tty-user">it@neskola</span>:
             <span className="tty-path">{pathname}</span>
             <span> $ </span>
             <span className="tty-command">stat "{pathname}"</span>
@@ -398,7 +424,7 @@ export default function NotFound() {
                 {commandOutput.map(({ command, output }, index) => (
                   <div key={`${index}-${command}`}>
                     <div>
-                      <span className="tty-user">student@neskola</span>:
+                      <span className="tty-user">it@neskola</span>:
                       <span className="tty-path">{pathname}</span>
                       <span> $ </span>
                       <span className="tty-command">{command}</span>
@@ -410,7 +436,7 @@ export default function NotFound() {
 
               <form onSubmit={handleCommandSubmit} className="tty-input-row">
                 <label className="tty-prompt" htmlFor="tty-command">
-                  <span className="tty-user">student@neskola</span>:
+                  <span className="tty-user">it@neskola</span>:
                   <span className="tty-path">{pathname}</span>
                   <span> $</span>
                 </label>

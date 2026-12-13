@@ -23,6 +23,7 @@ import { Pruhy } from '../../components/Pruhy'
 import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
+import { Faq } from '../../components/Faq'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -94,7 +95,7 @@ export default async function StudentPage({
 
   return (
     <div className="stack" style={{ maxWidth: 760, marginInline: 'auto' }}>
-      {/* Žlutý pruh SIMULACE: jen když tým otevře náhled „Zobrazit jako“ */}
+      {/* Odkaz zpět: jen když tým otevře náhled „Zobrazit hráče“ */}
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
       {/* ===== A) HERO ===== */}
@@ -274,7 +275,6 @@ export default async function StudentPage({
               <a className="btn" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
                 Zlepši se s IT NeŠkolou
               </a>
-              {DEMO_MODE && <span className="tag">SIMULACE</span>}
             </p>
           )}
         </aside>
@@ -356,16 +356,19 @@ export default async function StudentPage({
             <a className="btn light big" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
               Chci na bootcamp IT NeŠkoly
             </a>
-            {DEMO_MODE && <span className="tag">SIMULACE</span>}
           </p>
-        ) : (
-          DEMO_MODE && (
-            <p className="small" style={{ margin: 0 }}>
-              <span className="tag">SIMULACE</span> Tlačítko „Chci na bootcamp“ se ukáže, až tým doplní odkaz v /admin → Další kroky.
-            </p>
-          )
-        )}
+        ) : null}
       </section>
+
+      <Faq
+        polozky={[
+          { otazka: 'Co znamenají procenta a pásma?', odpoved: 'Skóre je od 0 do 100 %. Pásmo (třeba „Silná stránka“) je jen pojmenování, kde se výsledek nachází. Není to známka a není to pořadí.' },
+          { otazka: 'Vidí můj výsledek ještě někdo?', odpoved: 'Ty ho vidíš přes svůj osobní odkaz. Učitel vidí jen souhrn celé třídy, nikdy ne tvé jméno ani tvůj výsledek. Proto odkaz nikomu nepřeposílej.' },
+          { otazka: 'Odkaz mi nefunguje nebo jsem ho ztratil/a.', odpoved: <>Napiš týmu IT NeŠkoly přes <a href="#kontakt">kontakt v patičce</a>. Vydáme ti nový odkaz.</> },
+          { otazka: 'Můžu hru dohrát, když jsem skončil/a v půlce?', odpoved: 'Ano. Otevři hru znovu a pokračuj tam, kde jsi skončil/a. Výsledek se pak doplní.' },
+          { otazka: 'Co dál, když mě to bavilo?', odpoved: 'Podívej se na IT NeŠkolu. Dole na stránce je tlačítko, které tě tam dovede, a tipy na tento týden najdeš výše.' },
+        ]}
+      />
     </div>
   )
 }

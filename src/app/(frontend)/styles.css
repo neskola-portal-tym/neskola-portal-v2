@@ -381,3 +381,65 @@ h2{margin-bottom:.6em}
 .chip:hover{transform:translateY(-2px)}
 }
 
+
+/* ===== Doplňky 7: kruhy všude, odhalení při scrollu, nedohráno, patička, zelené otevřené nadpisy ===== */
+@property --pk{syntax:'<number>';inherits:false;initial-value:0}
+.kruh{--pk:var(--p);background:conic-gradient(var(--c) calc(var(--pk) * 1%),light-dark(#e3e6e0,#3a3a3a) 0)}
+.kruh .in{align-content:center;text-align:center}
+.kruh .in small{display:block;margin-top:4px;font:600 14px/1.1 "IBM Plex Sans",sans-serif;color:var(--mute)}
+.kruh.xl{width:clamp(170px,40vw,220px);height:clamp(170px,40vw,220px)}
+.kruh.xl .in{width:calc(100% - 38px);height:calc(100% - 38px);font-size:clamp(38px,8vw,52px)}
+.kruh.m .in small{display:none}
+.tym-panel .kruh{margin:12px auto 0}
+
+/* další dovednosti: kruh + název + pásmo */
+.dalsi{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.dalsi li{justify-items:center;text-align:center;gap:6px}
+.dalsi li strong{font:700 18px/1.15 "Roboto Condensed",sans-serif}
+.dalsi .kruh{margin:0 auto 4px;box-shadow:none}
+
+/* nedohráno: nahoře a výrazně */
+.nedohrano{display:flex;gap:16px;align-items:flex-start;background:var(--warnbg);border:2px solid var(--warn);border-radius:16px;padding:20px 22px}
+.nedohrano h2{color:var(--warn);margin:0 0 .25em;font-size:clamp(22px,4vw,26px)}
+.nedohrano p{margin:0}
+.nedohrano-ikona{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--warn);color:#fff;font:700 26px/1 "Roboto Condensed",sans-serif}
+
+/* nedohráli u třídy */
+.nedohrali{padding:clamp(20px,3vw,30px);border-radius:20px}
+.nedohrali-hlava{display:flex;gap:18px;align-items:center}
+.nedohrali-n{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--warn);color:#fff;font:700 34px/1 "Roboto Condensed",sans-serif}
+.kroky-karty{list-style:none;counter-reset:krok;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.kroky-karty li{counter-increment:krok;position:relative;background:var(--card);border-radius:14px;padding:16px 16px 16px 58px;display:grid;gap:4px}
+.kroky-karty li::before{content:counter(krok);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#16260c;display:grid;place-items:center;font:700 17px/1 "Roboto Condensed",sans-serif}
+.kroky-karty span{font-size:15px;color:var(--mute)}
+.nedohrali-zprava{background:var(--card);border-radius:14px;padding:16px}
+.nedohrali-zprava label{display:block;margin-bottom:6px}
+
+/* otevřené rozbalovací nadpisy jsou zelené, ne jen po najetí */
+.faq details[open] summary,.doporuceni[open] summary{color:var(--gink)}
+
+/* patička atraktivněji */
+.paticka{position:relative;border-top:6px solid var(--brand);padding:44px 0 20px;overflow:hidden}
+.paticka::after{content:"";position:absolute;right:max(4vw,16px);top:26px;width:44px;height:44px;border:6px solid rgba(255,255,255,.14);border-bottom:0;border-left:0}
+.paticka-stitek{margin:0 0 10px;font:600 14px "IBM Plex Mono","DejaVu Sans Mono",monospace;color:var(--brand);opacity:1}
+.paticka h2{font-size:clamp(28px,4vw,36px)}
+.paticka-akce{margin:22px 0 0}
+.paticka .btn{background:var(--brand);color:#16260c}
+.paticka-kontakty{gap:12px}
+.paticka-kontakty li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 18px;min-width:230px;transition:transform .2s,background .2s}
+@media(hover:hover){.paticka-kontakty li:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}}
+
+/* plynulé odhalení až při scrollu (jen s JavaScriptem a zapnutými animacemi) */
+@media(prefers-reduced-motion:no-preference){
+.stack>*,.dalsi li,.odznaky li,.kruh,.kpi.card{animation:none}
+.js-odhal .stack>*,.js-odhal .dalsi li,.js-odhal .odznaky li{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js-odhal .stack>*.vidim,.js-odhal .dalsi li.vidim,.js-odhal .odznaky li.vidim{opacity:1;transform:none}
+.js-odhal .dalsi li:nth-child(2),.js-odhal .odznaky li:nth-child(2){transition-delay:.1s}
+.js-odhal .dalsi li:nth-child(3),.js-odhal .odznaky li:nth-child(3){transition-delay:.2s}
+.js-odhal .dalsi li:nth-child(n+4),.js-odhal .odznaky li:nth-child(n+4){transition-delay:.3s}
+.kruh{transition:--pk 1.3s cubic-bezier(.2,.8,.2,1)}
+.js-odhal .stack>*:not(.vidim) .kruh,.js-odhal li:not(.vidim) .kruh{--pk:0}
+.js-odhal .fill,.js-odhal .pasma-bar span{animation:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.js-odhal .stack>*:not(.vidim) .fill,.js-odhal .stack>*:not(.vidim) .pasma-bar span{transform:scaleX(0)}
+.js-odhal .dalsi li.vidim:hover,.js-odhal .odznaky li.vidim:hover{transform:translateY(-3px);transition:transform .2s,box-shadow .2s}
+}

@@ -24,7 +24,9 @@ import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
 import { Faq } from '../../components/Faq'
+import { Psani } from '../../components/Psani'
 import { Znacka } from '../../components/Znacka'
+import { ZvyrazniVetu } from '../../components/ZvyrazniVetu'
 import { Odznaky } from '../../components/Odznaky'
 import { odznakyHrace } from '@/lib/odznaky'
 
@@ -105,22 +107,24 @@ export default async function StudentPage({
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
       {/* ===== A) HERO ===== */}
-      <section>
+      <section className="hero-sekce">
         <Znacka text="tvoje_mapa" />
         <div className="hero">
           {/* A1) Nadpis a úvodní věta */}
           <div className="hero-text">
             {h.dokonceno && top ? (
               <h1>
-                Ahoj, {h.prezdivka}! Tvoje silná stránka je <span className="hl">{K[top]?.nazev.toLowerCase()}</span>.
+                <Psani text={`Ahoj, ${h.prezdivka}! Tvoje silná stránka je `} hl={K[top]?.nazev.toLowerCase()} konec="." />
               </h1>
             ) : (
               <h1>
-                Ahoj, {h.prezdivka}! Máš hotovo {hotovo} z {UKOLY_KLICE.length} úkolů.
+                <Psani text={`Ahoj, ${h.prezdivka}! Máš hotovo ${hotovo} z ${UKOLY_KLICE.length} úkolů.`} />
               </h1>
             )}
-            <p className="lead">Tohle je mapa tvých silných stránek, ne známka. Čím větší bublina, tím víc ti to jde.</p>
-            <p className="small muted" style={{ margin: '8px 0 0' }}>Odkaz je jen tvůj, nikomu ho nepřeposílej.</p>
+            <p className="lead">
+              Tohle je mapa tvých <strong className="vez">silných stránek</strong>, ne známka. Čím větší bublina, tím <strong className="vez">víc ti to jde</strong>.
+            </p>
+            <p className="small muted" style={{ margin: '12px 0 0' }}>Odkaz je <strong>jen tvůj</strong>, nikomu ho nepřeposílej.</p>
           </div>
           
           {/* A2) Největší bublina = nejsilnější stránka */}
@@ -168,16 +172,24 @@ export default async function StudentPage({
             
             
 
-            <div className="bubbles bubbles-rest" aria-label="Tvoje další kompetence jako bubliny">
-              {serazene.slice(1).map((k, i) => (
-                <div key={k} className={bublinaStyl(h.kompetence[k].skore ?? 0).className} style={{ ...bublinaStyl(h.kompetence[k].skore ?? 0).vars, ['--s' as string]: '104px', animationDelay: `${i * 0.08}s` }}>
-                  <span>
-                    <b>{h.kompetence[k].skore} %</b>
-                    {K[k]?.kratce ?? k}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ul className="dalsi" aria-label="Tvoje další kompetence">
+              {serazene.slice(1).map((k, i) => {
+                const s = h.kompetence[k].skore ?? 0
+                const p = pasmoSkore(s, kroky.pasma)
+                return (
+                  <li key={k} style={{ animationDelay: `${i * 0.08}s` }}>
+                    <div className="dalsi-radek">
+                      <strong>{K[k]?.nazev}</strong>
+                      <b>{s} %</b>
+                    </div>
+                    <div className="track">
+                      <div className={`fill ${p?.barva ?? ''}`} style={{ width: `${s}%` }} />
+                    </div>
+                    {p && <span className="small muted">{p.nazev}</span>}
+                  </li>
+                )
+              })}
+            </ul>
           </>
         )}
 
@@ -243,7 +255,9 @@ export default async function StudentPage({
             {silneKlice.map((k) => (
               <div className="tipbox" key={k}>
                 <h3>{K[k]?.nazev}</h3>
-                <p>{K[k]?.silnaStranka}</p>
+                <p>
+                  <ZvyrazniVetu text={K[k]?.silnaStranka ?? ''} />
+                </p>
                 {K[k]?.obor && (
                   <p className="small" style={{ margin: 0 }}>
                     Hodí se třeba v oboru <strong>{K[k]?.obor}</strong>.
@@ -271,7 +285,9 @@ export default async function StudentPage({
       {h.dokonceno && kRozvoji && kRozvoji !== top && K[kRozvoji] && (
         <aside className="tipbox rohy">
           <h3>Jak se zlepšit: {K[kRozvoji].nazev.toLowerCase()}</h3>
-          <p>{K[kRozvoji].tip}</p>
+          <p>
+            <ZvyrazniVetu text={K[kRozvoji].tip ?? ''} />
+          </p>
           {(K[kRozvoji].kroky ?? []).length > 0 && (
             <ol style={{ margin: '0 0 14px', paddingLeft: '1.2em' }}>
               {(K[kRozvoji].kroky ?? []).slice(0, 3).map((x, i) => (

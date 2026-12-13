@@ -122,7 +122,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betw
 .kruh .in{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 24px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
 .kpi:has(.kruh){text-align:center}
 @media(prefers-reduced-motion:reduce){.kruh{animation:none}}
-.cta .btn.light{background:var(--brand);color:#16260c}.cta ol{text-align:left;display:inline-block;margin:6px auto 14px}
+.cta .btn.light{background:var(--brand);color:#16260c}.cta ol{text-align:left;display:inline-block;margin:6px auto 14px}.cta a:not(.btn){color:#b9e39a}
 /* Velikosti kruhů */
 .kruh.m{width:96px;height:96px}.kruh.m .in{width:72px;height:72px;font-size:21px}
 .kruh.s{width:66px;height:66px;margin:0;box-shadow:none}.kruh.s .in{width:50px;height:50px;font-size:15px}

@@ -7,7 +7,7 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 |---|---|---|---|
 | Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, další krok |
 | Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), tipy k interpretaci |
-| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + hledání hráčů, export souhrnů do CSV, náhled „Zobrazit“ se štítkem SIMULACE a knihovna komponent (vzhled portálu) |
+| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + hledání hráčů, export souhrnů do CSV, náhled „Zobrazit“ a knihovna komponent (vzhled portálu) |
 
 ## Živá ukázka
 
@@ -38,7 +38,7 @@ Pak otevři http://localhost:3000.
 | `DATABASE_URL_UNPOOLED` | stejná adresa bez `-pooler` (pro migrace); může zůstat prázdná |
 | `PAYLOAD_SECRET` | libovolný dlouhý náhodný text |
 | `PUBLIC_URL` | veřejná adresa webu, lokálně `http://localhost:3000` |
-| `DEMO_MODE` | `true` = štítek SIMULACE, náhled „Zobrazit“ u hráče a demo účty na přihlášení; `false` = vypnuto |
+| `DEMO_MODE` | `true` = lišta SIMULACE nahoře, náhled „Zobrazit“ u hráče a demo účty na přihlášení; `false` = vypnuto |
 | `MIN_HRACU_SOUHRN` | od kolika hráčů se ukáže souhrn třídy (výchozí 5) |
 | `DEMO_HESLO` | heslo pro demo účty, které vytvoří `pnpm seed` |
 | `SEED_PREPSAT_TEXTY` | volitelné, `true` = seed přepíše texty upravené v administraci výchozími (jinak je nechá být) |

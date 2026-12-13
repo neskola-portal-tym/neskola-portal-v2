@@ -24,6 +24,7 @@ import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
 import { Faq } from '../../components/Faq'
+import { Znacka } from '../../components/Znacka'
 import { Odznaky } from '../../components/Odznaky'
 import { odznakyHrace } from '@/lib/odznaky'
 
@@ -105,7 +106,7 @@ export default async function StudentPage({
 
       {/* ===== A) HERO ===== */}
       <section>
-        <div className="bar" />
+        <Znacka text="tvoje_mapa" />
         <div className="hero">
           {/* A1) Nadpis a úvodní věta */}
           <div className="hero-text">
@@ -232,7 +233,7 @@ export default async function StudentPage({
       )}
 
       {/* ===== O) ODZNAKY: za vlastní výsledek, nikdy za pořadí ===== */}
-      {h.dokonceno && <Odznaky odznaky={odznaky} hranice={hraniceOdznaku} />}
+      {h.dokonceno && <Odznaky odznaky={odznaky} hranice={hraniceOdznaku} bootcampOdkaz={kroky.bootcampOdkaz} />}
 
       {/* ===== C) TVOJE SILNÉ STRÁNKY: dvě karty (popis, obor, pozice) ===== */}
       {h.dokonceno && silneKlice.length > 0 && (

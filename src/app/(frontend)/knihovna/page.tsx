@@ -10,6 +10,8 @@ import { bublinaStyl } from '../components/bublina'
 import { Akce } from '../components/Akce'
 import { Kruh } from '../components/Kruh'
 import { Pruhy } from '../components/Pruhy'
+import { Psani } from '../components/Psani'
+import { Znacka } from '../components/Znacka'
 
 export const metadata = { title: 'Knihovna komponent | IT NeŠkola' }
 
@@ -57,8 +59,8 @@ export default async function KnihovnaPage() {
   return (
     <div className="stack">
       <div>
-        <div className="bar" />
-        <h1>Knihovna komponent</h1>
+        <Znacka text="ui_knihovna" />
+        <h1><Psani text="Knihovna komponent" /></h1>
         <p className="lead">
           Nástřel společné knihovny: z těchhle kostek skládáme všechny pohledy portálu. Zelený štítek = podle grafického manuálu IT NeŠkoly, žlutý = naše
           vlastní rozhodnutí.

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { KONTAKT } from '@/lib/kontakt'
-import type { Odpadani, Pasmo, SouhrnSkoly, SouhrnTridy } from '@/lib/data'
+import { BARVY_PASEM, type Odpadani, type Pasmo, type SouhrnSkoly, type SouhrnTridy } from '@/lib/data'
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
+import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
 import { Pruhy } from './Pruhy'
 import { Kruh } from './Kruh'
@@ -13,6 +14,8 @@ type Props = {
   prumer: { celkem: number | null; kompetence: Record<KompetenceKlic, number | null> }
   K: Record<KompetenceKlic, Kompetence>
   pasma: Pasmo[]
+  /** Rozložení žáků do pásem (jen od MIN_HRACU_SOUHRN hráčů, jinak null). */
+  rozlozeni?: RozlozeniPasma | null
   /** Odkaz na bootcamp IT NeŠkoly (z /admin → Další kroky); bez něj se tlačítko neukáže. */
   bootcampOdkaz?: string | null
   /** Demo režim: u odkazu se ukáže štítek SIMULACE. */
@@ -51,7 +54,7 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
 }
 
 /** Detail třídy: průměry za třídu proti průměru všech hráčů + tipy k interpretaci. */
-export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, bootcampOdkaz, demo }: Props) {
+export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni, bootcampOdkaz, demo }: Props) {
   if (souhrn.stav !== 'ok') {
     return (
       <div className="stack">
@@ -102,6 +105,9 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, bootcampOd
           <div className="l">průměr všech hráčů</div>
         </div>
       </div>
+
+      {/* Graf pásem: kolik žáků je v jakém pásmu (jen počty, bez jmen) */}
+      {rozlozeni && rozlozeni.some((p) => p.pocet > 0) && <RozlozeniGraf rozlozeni={rozlozeni} />}
 
       <section className="card">
         <h2>V čem je třída silná</h2>
@@ -164,6 +170,36 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, bootcampOd
         )}
       </aside>
     </div>
+  )
+}
+
+/** Pruh rozdělený na pásma: kolik žáků třídy je ve kterém pásmu celkového skóre. Jen počty. */
+function RozlozeniGraf({ rozlozeni }: { rozlozeni: RozlozeniPasma }) {
+  const celkem = rozlozeni.reduce((s, p) => s + p.pocet, 0)
+  const zak = (n: number) => (n === 1 ? 'žák' : n >= 2 && n <= 4 ? 'žáci' : 'žáků')
+  return (
+    <section className="card">
+      <h2>Jak jsou na tom žáci</h2>
+      <p className="muted small">Kolik žáků třídy spadá do kterého pásma celkového skóre. Ukazujeme jen počty, žádná jména.</p>
+      <div className="pasma-bar" role="img" aria-label={rozlozeni.map((p) => `${p.nazev}: ${p.pocet} ${zak(p.pocet)}`).join(', ')}>
+        {rozlozeni
+          .filter((p) => p.pocet > 0)
+          .map((p) => (
+            <span key={p.nazev} style={{ flex: p.pocet, background: BARVY_PASEM[p.barva] }} />
+          ))}
+      </div>
+      <ul className="pasma-legenda">
+        {rozlozeni.map((p) => (
+          <li key={p.nazev}>
+            <i style={{ background: BARVY_PASEM[p.barva] }} />
+            <span>
+              <strong>{p.nazev}:</strong> {p.pocet} {zak(p.pocet)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small" style={{ margin: '10px 0 0' }}>Celkem {celkem} {zak(celkem)}, kteří hru dohráli.</p>
+    </section>
   )
 }
 

@@ -313,4 +313,5 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .odznak-ikona{background:#fff;border:2px solid var(--brand)}
 .odznak-ikona img{display:block}
 
-
+/* ===== Doplňky 4: vedlejší tlačítko se zeleným rámečkem ===== */
+.btn.ghost{border:2px solid var(--brand)}

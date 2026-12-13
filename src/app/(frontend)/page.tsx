@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import type { KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
 import { Radar } from './components/Radar'
+import { Znacka } from './components/Znacka'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,7 +27,7 @@ export default async function HomePage() {
       {/* ===== A) HERO: nadpis, tlačítko přihlášení, ukázková pavučina ===== */}
       <section className="domov-hero">
         <div>
-          <div className="bar" />
+          <Znacka text="vysledky_hry" />
           <h1>Výsledky náborové hry</h1>
           <p className="lead">Mapa silných stránek z náborové hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.</p>
           <p className="lead">Žádný žebříček a žádná známka. Jen přehled toho, v čem jsou žáci dobří.</p>

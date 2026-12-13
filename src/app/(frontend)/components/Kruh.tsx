@@ -2,7 +2,7 @@ import { pasmoSkore } from '@/lib/data'
 import { VYCHOZI_PASMA } from '@/import/texty'
 
 /**
- * Procento v barevném kruhu. Barva kruhu podle pásma (stejné hranice jako u bublin studenta).
+ * Procento v barevném kruhu. Barva kruhu podle pásma (stejné hranice jako štítky pásem).
  * Velikosti: s, m, l, xl. Volitelný popisek se ukáže pod číslem (jen u větších kruhů).
  */
 export function Kruh({ hodnota, velikost = 'l', popisek }: { hodnota: number | null | undefined; velikost?: 's' | 'm' | 'l' | 'xl'; popisek?: string }) {

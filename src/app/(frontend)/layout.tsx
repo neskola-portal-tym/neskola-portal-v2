@@ -91,16 +91,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="paticka" id="kontakt">
             <div className="wrap paticka-grid">
               <div className="paticka-hlavni">
-                <p className="paticka-stitek">&gt; pomoc</p>
                 <h2>Potřebujete pomoct?</h2>
                 <p>Ztratil se odkaz, nefunguje, nebo máte dotaz k výsledku? Napište týmu IT NeŠkoly. Vydáme nový odkaz a vysvětlíme, co čísla znamenají.</p>
-                {KONTAKT.email && (
-                  <p className="paticka-akce">
-                    <a className="btn" href={`mailto:${KONTAKT.email}`}>
-                      Napsat týmu IT NeŠkoly
-                    </a>
-                  </p>
-                )}
               </div>
               {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
                 <ul className="paticka-kontakty">

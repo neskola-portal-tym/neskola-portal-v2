@@ -443,3 +443,64 @@ h2{margin-bottom:.6em}
 .js-odhal .stack>*:not(.vidim) .fill,.js-odhal .stack>*:not(.vidim) .pasma-bar span{transform:scaleX(0)}
 .js-odhal .dalsi li.vidim:hover,.js-odhal .odznaky li.vidim:hover{transform:translateY(-3px);transition:transform .2s,box-shadow .2s}
 }
+
+/* ===== Doplňky 8: živější vzhled, opravy (krok 13. 12.) ===== */
+/* Kruhy: prázdné (šedé) jen dokud se sekce neodhalí. Dřív se chytaly i řádky tříd v přehledu týmu, které se nikdy neodhalí, a zůstaly šedé. */
+@media(prefers-reduced-motion:no-preference){
+.js-odhal li:not(.vidim) .kruh{--pk:var(--p)}
+.js-odhal .dalsi li:not(.vidim) .kruh,.js-odhal .odznaky li:not(.vidim) .kruh{--pk:0}
+}
+
+/* Plocha stránky: světle šedá podle manuálu (#B7B7B7 hodně zesvětlená), karty bílé, ať nejsou bílá na bílé */
+:root{--bg:light-dark(#f3f4f1,#1a1a1a)}
+header.top{background:var(--card)}
+
+/* Úvodní sekce (domov, student, tým): sytá zelená plocha s bílým textem */
+.hero-sekce,.domov-hero,.tym-hero{
+  --ink:#fff;--mute:rgba(255,255,255,.88);--gink:#d4f2b9;--g:#d4f2b9;
+  position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#5a9a33 0%,transparent 55%),light-dark(#3f7a1f,#2f5f17);
+  box-shadow:0 18px 40px light-dark(rgba(47,95,23,.25),rgba(0,0,0,.5))}
+.hero-sekce h1,.domov-hero h1,.tym-hero h1,.hero-sekce h2,.domov-hero h2,.tym-hero h2{color:#fff}
+.hero-sekce .bar::before,.domov-hero .bar::before,.tym-hero .bar::before{border-color:#fff}
+.hero-sekce .bar::after,.domov-hero .bar::after,.tym-hero .bar::after{border-color:#b9e39a}
+.hero-sekce .btn,.domov-hero .btn,.tym-hero .btn{background:#fff;color:#2f5f17}
+.hero-sekce .btn.ghost,.domov-hero .btn.ghost,.tym-hero .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+/* vzor závorek v rohu zelené plochy */
+.hero-sekce::after,.domov-hero::after,.tym-hero::after{content:"";position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;border:22px solid rgba(255,255,255,.08);border-left:0;border-top:0;pointer-events:none}
+/* bílé karty uvnitř zelené plochy mají zase běžné barvy textu */
+.hero-sekce .card,.tym-hero .card,.hero-sekce .dalsi li,.domov-radar,.hero-sekce .kruh,.tym-hero .kruh{
+  --ink:light-dark(#404040,#ececec);--mute:light-dark(#6e6e6e,#b0b0b0);--gink:light-dark(#3f7a1f,#9fd679);--g:light-dark(#3f7a1f,#8fcd68);color:var(--ink)}
+.domov-radar{background:var(--card);border-radius:20px;padding:18px 18px 14px;box-shadow:var(--shadow)}
+.hero-sekce .kruh.xl{box-shadow:0 0 0 8px rgba(255,255,255,.14)}
+
+/* Přehled týmu: místo pruhu číslo „kolik z kolika dohrálo“, barva jako u procent */
+.skupina{grid-template-columns:minmax(0,1fr) auto auto}
+.dohr{display:grid;justify-items:center;gap:2px;min-width:96px;padding:8px 14px;border-radius:14px;background:var(--soft);color:var(--gink)}
+.dohr b{font:700 22px/1 "Roboto Condensed","Arial Narrow",sans-serif}
+.dohr small{font-size:12px;font-weight:600;opacity:.9}
+.dohr.top{background:#2f5f17;color:#fff}
+.dohr.ok{background:light-dark(#e3f0d6,#2a3b20);color:light-dark(#33691a,#9fd679)}
+.dohr.mid{background:light-dark(#fbf0cf,#3a3216);color:light-dark(#7a5b00,#f0d27a)}
+.dohr.dev{background:light-dark(#fde3d2,#3b2515);color:light-dark(#9b4a08,#f0b45c)}
+
+/* Časté otázky: otevřená otázka na bílé kartičce, ať se odpověď dobře čte */
+.faq details{border-radius:12px;transition:background .2s}
+.faq details[open]{background:var(--card);border-top-color:transparent;padding:2px 16px 4px;margin:6px -16px;box-shadow:var(--shadow)}
+.faq details[open]+details{border-top-color:transparent}
+
+/* Patička: víc vzduchu */
+.paticka{padding:56px 0 24px}
+.paticka h2{margin:0 0 14px;line-height:1.15}
+.paticka p{line-height:1.7}
+footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
+.paticka-kontakty{gap:14px}
+.paticka-kontakty li{padding:14px 18px}
+.paticka-dole{margin-top:36px;padding-top:20px}
+
+/* Zpráva pro třídu: bez rámečku, jako měkká kartička */
+.nedohrali-zprava textarea,#pripomenuti{border:0;background:var(--soft);border-radius:12px;padding:14px 16px;font:15px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
+.nedohrali-zprava textarea:focus,#pripomenuti:focus{outline:2px solid var(--brand);outline-offset:2px}
+.nedohrali-hlava{grid-template-columns:1fr}
+
+.prihlaseni-pomoc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}

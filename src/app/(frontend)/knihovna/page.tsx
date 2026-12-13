@@ -6,7 +6,8 @@
 import { redirect } from 'next/navigation'
 import { VYCHOZI_PASMA } from '@/import/texty'
 import { aktualniUzivatel } from '@/lib/server'
-import { bublinaStyl } from '../components/bublina'
+import { Faq } from '../components/Faq'
+import { Radar } from '../components/Radar'
 import { Akce } from '../components/Akce'
 import { Kruh } from '../components/Kruh'
 import { Pruhy } from '../components/Pruhy'
@@ -27,7 +28,9 @@ const BARVY_NASE = [
   { hex: '#e0b43a', nazev: 'Dobrý základ', k: 'pásmo mid (naše, teplá)' },
   { hex: '#e8854a', nazev: 'Prostor k rozvoji', k: 'pásmo dev (naše, teplá)' },
   { hex: '#3f7a1f', nazev: 'Tmavší zelená', k: 'zelený text, aby byl čitelný' },
-  { hex: '#f2f8ee', nazev: 'Jemná zelená plocha', k: 'pozadí doporučení, bublin' },
+  { hex: '#3f7a1f', nazev: 'Sytá zelená plocha', k: 'úvod stránek s bílým textem' },
+  { hex: '#f3f4f1', nazev: 'Světle šedá plocha', k: 'pozadí stránky, ať bílé karty vyniknou' },
+  { hex: '#f2f8ee', nazev: 'Jemná zelená plocha', k: 'pozadí doporučení, častých otázek' },
 ]
 
 function Puvod({ manual }: { manual: boolean }) {
@@ -114,7 +117,7 @@ export default async function KnihovnaPage() {
         <ul className="small">
           <li>Zelený text je o odstín tmavší než zelená značky, jinak by na bílé byl málo čitelný.</li>
           <li>Kruhy a pruhy: barva pomáhá, ale vždy je u ní i číslo a slovo (pásmo). Barvoslepý člověk tak o nic nepřijde.</li>
-          <li>Tmavý režim: světlé závorky, světlejší zelená a tmavý text na sytých bublinách.</li>
+          <li>Tmavý režim: světlé závorky, světlejší zelená a zelená úvodní plocha i v tmavém režimu.</li>
         </ul>
       </section>
 
@@ -192,32 +195,117 @@ export default async function KnihovnaPage() {
         </p>
       </section>
 
-      <section className="card stack">
-        <h2>Bubliny dovedností</h2>
-        <p className="small muted">
-          Pohled studenta: čím větší bublina, tím víc mu to jde. Barva se plynule sytí od šedé (málo) k tmavě zelené (hodně). Od 65 % (pásmo Silná
-          stránka) je zelená sytá a text bílý, aby byl text vždy čitelný. <Puvod manual={false} />
+      <section className="hero-sekce">
+        <Znacka text="zelena_plocha" />
+        <h2 style={{ marginTop: 0 }}>Zelená úvodní plocha</h2>
+        <p className="lead">
+          Úvod každé stránky (domov, student, tým) je na syté zelené. Text je bílý, <strong className="vez">zvýraznění světle zelené</strong>, bílé karty uvnitř
+          mají běžné barvy. <Puvod manual={false} />
         </p>
-        <div className="bubbles">
+        <p style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '14px 0 0' }}>
+          <a className="btn" href="#tlacitka">
+            Hlavní tlačítko na zelené
+          </a>
+          <a className="btn ghost" href="#tlacitka">
+            Vedlejší na zelené
+          </a>
+        </p>
+      </section>
+
+      <section className="card stack">
+        <h2>Další dovednosti (pohled studenta)</h2>
+        <p className="small muted">
+          Nejsilnější dovednost je velký kruh v úvodu, ostatní jsou karty s menším kruhem, názvem a pásmem. Kruh se vyplní podle procent a obarví podle
+          pásma. Nahradily dřívější bubliny. <Puvod manual={false} />
+        </p>
+        <ul className="dalsi" aria-label="Ukázka dalších dovedností">
           {[
-            ['Logika', 84],
-            ['Řešení problémů', 70],
-            ['Zodpovědnost', 61],
-            ['Učení za běhu', 42],
-            ['Analýza', 20],
-          ].map(([n, v], i) => {
-            const b = bublinaStyl(Number(v))
+            ['Zodpovědnost', 72],
+            ['Učení za běhu', 57],
+            ['Řešení problémů', 53],
+            ['Analytické myšlení', 31],
+          ].map(([n, v]) => {
+            const p = VYCHOZI_PASMA.find((x) => Number(v) >= x.odSkore)
             return (
-              <div key={String(n)} className={b.className} style={{ ...b.vars, ['--s' as string]: `${86 + Number(v) * 0.8}px`, animationDelay: `${i * 0.08}s` }}>
-                <span>
-                  <b>{v} %</b>
-                  {n}
-                </span>
+              <li key={String(n)}>
+                <Kruh hodnota={Number(v)} velikost="m" />
+                <strong>{n}</strong>
+                {p && <span className="small muted">{p.nazev}</span>}
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="card stack">
+        <h2>Kolik z kolika dohrálo (přehled týmu)</h2>
+        <p className="small muted">
+          Místo pruhu číslo. Barva jako u procent: tmavě zelená = dohráli všichni nebo skoro všichni, žlutá a oranžová = hodně jich ještě nedohrálo.{' '}
+          <Puvod manual={false} />
+        </p>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          {[
+            [9, 9],
+            [8, 10],
+            [3, 5],
+            [2, 6],
+          ].map(([d, c]) => {
+            const p = VYCHOZI_PASMA.find((x) => Math.round((d / c) * 100) >= x.odSkore)
+            return (
+              <div key={`${d}-${c}`} className={`dohr ${p?.barva ?? ''}`}>
+                <b>
+                  {d} z {c}
+                </b>
+                <small>{d === c ? 'dohráli všichni' : 'dohrálo'}</small>
               </div>
             )
           })}
         </div>
       </section>
+
+      <section className="card stack">
+        <h2>Profil (pavučina)</h2>
+        <p className="small muted">Zelená plocha je výsledek, čárkovaná čára průměr všech hráčů. Jen skóre, žádné pořadí. <Puvod manual={false} /></p>
+        <Radar
+          popis="Ukázka profilu"
+          popisky={{ logicke: 'Logické myšlení', reseni: 'Řešení problémů', zodpovednost: 'Zodpovědnost', uceni: 'Učení za běhu', analyticke: 'Analytické myšlení' }}
+          rady={[
+            { trida: 'prumer', hodnoty: { logicke: 62, reseni: 60, zodpovednost: 63, uceni: 58, analyticke: 57 } },
+            { trida: 'ja', hodnoty: { logicke: 78, reseni: 55, zodpovednost: 66, uceni: 60, analyticke: 40 } },
+          ]}
+        />
+      </section>
+
+      <section className="card stack">
+        <h2>Odznaky</h2>
+        <p className="small muted">Za vlastní výsledek, nikdy za pořadí. Nápad z průzkumu bet ostatních (Nikola). <Puvod manual={false} /></p>
+        <ul className="odznaky">
+          {[
+            ['Logická hlava', 'Logické myšlení máš ve výjimečném pásmu.'],
+            ['Dotaženo do konce', 'Hru jsi dohrál/a až do konce.'],
+          ].map(([n, d]) => (
+            <li key={n}>
+              <span className="odznak-ikona" aria-hidden="true">
+                <img src="/symbol-itneskola.svg" alt="" width={26} height={26} />
+              </span>
+              <span>
+                <strong>{n}</strong>
+                <span className="small muted" style={{ display: 'block' }}>
+                  {d}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Faq
+        nadpis="Časté otázky (ukázka)"
+        polozky={[
+          { otazka: 'Otevřená otázka má bílou kartičku', odpoved: <p>Odpověď se tak dobře čte a je vidět, co je otevřené.</p> },
+          { otazka: 'Zavřená otázka je na zelené ploše', odpoved: <p>Kliknutím na plus se otevře.</p> },
+        ]}
+      />
 
       <section className="card stack">
         <h2>Pruhy se srovnáním</h2>

@@ -59,8 +59,12 @@ export function Formular({ demoUcty }: { demoUcty: Array<{ email: string; popis:
               </button>
             ))}
           </div>
+          <p className="small muted" style={{ margin: '6px 0 0' }}>Klikněte na účet a e-mail se doplní sám.</p>
         </div>
       )}
+      <p className="small muted prihlaseni-pomoc">
+        Něco nefunguje nebo nevíte heslo? <a href="#kontakt">Napište nám</a>, pomůžeme.
+      </p>
     </form>
   )
 }

@@ -4,7 +4,7 @@
  * Žádné pořadí ani percentil: jen skóre, srovnání s průměrem a silné stránky.
  *
  * Pořadí stránky:
- *   A) Hero (nadpis, největší bublina, další dovednosti, tlačítko)
+ *   A) Hero (nadpis, velký kruh, další dovednosti, tlačítko)
  *   B) Upozornění pro ty, kdo hru nedohráli
  *   H) Jak si vedeš celkově (skóre proti průměru, bez pořadí)
  *   C) Tvoje silné stránky (2 karty)
@@ -139,7 +139,7 @@ export default async function StudentPage({
             <p className="small muted" style={{ margin: '12px 0 0' }}>Odkaz je <strong>jen tvůj</strong>, nikomu ho nepřeposílej.</p>
           </div>
           
-          {/* A2) Největší bublina = nejsilnější stránka */}
+          {/* A2) Velký kruh = nejsilnější stránka */}
           {top && (
             <div className="hero-bub">
               <Kruh hodnota={h.kompetence[top].skore} velikost="xl" popisek={K[top]?.kratce ?? top} />
@@ -176,7 +176,7 @@ export default async function StudentPage({
               </p>
             </div>
         
-        {/* A3) Další dovednosti: menší bubliny pod hero */}
+        {/* A3) Další dovednosti: menší kruhy pod úvodem */}
         {serazene.length > 1 && (
           <>
             <h2 className="dalsi-nadpis">Další dovednosti</h2>

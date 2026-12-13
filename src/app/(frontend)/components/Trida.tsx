@@ -240,7 +240,6 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       {nedohralo > 0 && (
         <section className="note nedohrali" aria-labelledby="nedohrali-nadpis">
           <div className="nedohrali-hlava">
-            <span className="nedohrali-n" aria-hidden="true">{nedohralo}</span>
             <div>
               <h3 id="nedohrali-nadpis">Co s žáky, kteří hru nedohráli?</h3>
               <p style={{ margin: 0 }}>

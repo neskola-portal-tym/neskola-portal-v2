@@ -129,11 +129,11 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="grid g2">
         <div className="card" id="tridy">
           <h2>Podle škol a tříd</h2>
-          <p className="small muted">Pruh = kolik hráčů hru dohrálo. Kruh = jejich průměrné skóre.</p>
+          <p className="small muted">Číslo = kolik hráčů hru dohrálo, barva jako u procent (tmavě zelená = všichni). Kruh = jejich průměrné skóre.</p>
           <ul className="skupiny">
             {[...skupiny.entries()]
               .sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs')))
-              .map(([nazev, hs], i) => {
+              .map(([nazev, hs]) => {
                 const d = hs.filter((h) => vysledekHrace.get(h.id)?.dokonceno)
                 const [skola, trida] = nazev.includes(' · ') ? nazev.split(' · ') : ['', nazev]
                 const podil = hs.length ? Math.round((d.length / hs.length) * 100) : 0
@@ -142,12 +142,12 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
                     <div>
                       {skola && <div className="small muted">{skola}</div>}
                       <strong className="sk-nazev">{trida}</strong>
-                      <div className="track sk-track" role="img" aria-label={`Dohrálo ${d.length} z ${hs.length}`}>
-                        <div className="fill" style={{ width: `${podil}%`, background: 'var(--brand)', animationDelay: `${i * 0.07}s` }} />
-                      </div>
-                      <div className="small muted">
-                        dohrálo <strong>{d.length}</strong> z {hs.length}
-                      </div>
+                    </div>
+                    <div className={`dohr ${pasmoSkore(podil, kroky.pasma as Pasmo[])?.barva ?? ''}`} aria-label={`Dohrálo ${d.length} z ${hs.length}`}>
+                      <b>
+                        {d.length} z {hs.length}
+                      </b>
+                      <small>{d.length === hs.length ? 'dohráli všichni' : 'dohrálo'}</small>
                     </div>
                     <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />
                   </li>

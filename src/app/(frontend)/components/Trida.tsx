@@ -5,6 +5,7 @@ import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/h
 import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
 import { Faq } from './Faq'
+import { Znacka } from './Znacka'
 import { Pruhy } from './Pruhy'
 import { Radar } from './Radar'
 import { Kruh } from './Kruh'
@@ -89,7 +90,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
     return (
       <div className="stack">
         <div>
-          <div className="bar" />
+          <Znacka text={`trida_${nazev.toLowerCase().replace(/[^a-z0-9]/g, '')}`} />
           <p className="muted" style={{ margin: 0 }}>{skola}</p>
           <h1>Třída {nazev}</h1>
         </div>
@@ -117,7 +118,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
   return (
     <div className="stack">
       <div>
-        <div className="bar" />
+        <Znacka text={`trida_${nazev.toLowerCase().replace(/[^a-z0-9]/g, '')}`} />
         <p className="muted" style={{ margin: 0 }}>{skola}</p>
         <h1>Třída {nazev}: souhrn výsledků</h1>
       </div>
@@ -133,7 +134,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
           <div className="l">hráčů ze třídy</div>
         </div>
         <div className="card kpi">
-          <div className="n">{souhrn.pocetDohralo} z {souhrn.pocetHracu}</div>
+          <div className="n">{souhrn.pocetDohralo}/{souhrn.pocetHracu}</div>
           <div className="l">hru dohrálo</div>
         </div>
         <div className="card kpi">
@@ -455,7 +456,7 @@ export function PrehledTrid({
   return (
     <div className="stack">
       <div>
-        <div className="bar" />
+        <Znacka text="moje_tridy" />
         <h1>Moje třídy</h1>
         <p className="lead">Souhrny výsledků náborové hry za vaše třídy. Jednotlivé žáky ani pořadí neukazujeme.</p>
       </div>

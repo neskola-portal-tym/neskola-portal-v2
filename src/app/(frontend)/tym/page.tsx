@@ -83,11 +83,10 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
         <aside className="card tym-panel" aria-label="Nábor v kostce">
           <p className="small muted" style={{ margin: 0 }}>Nábor v kostce</p>
-          <div className="tym-panel-n">{podilDohralo} %</div>
-          <p style={{ margin: '0 0 12px' }}>hráčů hru dohrálo ({dohrane.length} z {hraci.length})</p>
-          <div className="track" role="img" aria-label={`Dohrálo ${podilDohralo} %`}>
-            <div className="fill" style={{ width: `${podilDohralo}%`, background: 'var(--brand)' }} />
-          </div>
+          <Kruh hodnota={podilDohralo} velikost="xl" popisek="dohrálo" />
+          <p style={{ margin: '14px 0 14px', textAlign: 'center' }}>
+            hráčů hru dohrálo (<strong>{dohrane.length}</strong> z {hraci.length})
+          </p>
           <ul className="tym-panel-seznam">
             {nedohralo > 0 && (
               <li>

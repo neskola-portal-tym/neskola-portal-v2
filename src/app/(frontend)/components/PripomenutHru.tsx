@@ -27,7 +27,7 @@ export function PripomenutHru({ odkaz }: { odkaz: string }) {
       <label htmlFor="pripomenuti">Zpráva pro celou třídu (můžete upravit)</label>
       <textarea id="pripomenuti" rows={4} value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
       <p style={{ margin: '8px 0 0' }}>
-        <button type="button" className="btn ghost" onClick={zkopirovat}>
+        <button type="button" className="btn" onClick={zkopirovat}>
           {hotovo ? 'Zkopírováno' : 'Zkopírovat zprávu'}
         </button>
       </p>

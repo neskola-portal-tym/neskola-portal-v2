@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Portál výsledků náborové hry IT NeŠkoly</title>
+<link rel="icon" href="/symbol-itneskola.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--g:#2f5f17;--g2:#3f7a1f;--brand:#70b746;--ink:#353535;--mute:#5a5f56;--bg:#f3f4f1;--card:#fbfbf8;--soft:#e6f0dc;--sh:0 14px 40px rgba(40,60,25,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "IBM Plex Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:24px;color:var(--g)}
+p{margin:0 0 .8em}a{color:var(--g2)}
+b,strong{color:var(--g2)}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.krok{display:inline-block;font:700 14px/1 "Roboto Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:var(--soft);border-radius:99px;padding:7px 14px;margin-bottom:14px}
+section{padding:clamp(48px,7vw,88px) 0}
+section:nth-of-type(even){background:linear-gradient(160deg,#f7f9f3,#edf4e5)}
+.hero{background:linear-gradient(120deg,#2f5f17 0%,#3f7a1f 45%,#70b746 100%);color:#fff;padding:clamp(48px,8vw,100px) 0}
+.hero b,.hero strong{color:#d4f2b9}
+.hero .krok{background:#2f5f17;color:#d4f2b9}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.lead{font-size:clamp(19px,2.2vw,23px);color:#e3f0d6}
+.fakta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.fakt{background:#fbfbf8;color:var(--g);border-radius:14px;padding:10px 16px;font-weight:700}
+.fakt span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tlacitka{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:14px;background:#fbfbf8;color:var(--g);font:700 18px/1 "Roboto Condensed",sans-serif;text-decoration:none;box-shadow:var(--sh)}
+.btn.duch{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8);box-shadow:none}
+.qr{background:#fbfbf8;border-radius:24px;padding:24px;text-align:center;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.qr img{margin:0 auto 10px;width:220px}
+.karta{position:relative;background:var(--card);border-radius:22px;padding:26px 28px;box-shadow:var(--sh)}
+.karta::after{content:"";position:absolute;top:18px;right:18px;width:22px;height:22px;border-top:5px solid var(--brand);border-right:5px solid var(--brand)}
+.karta p:last-child{margin:0}
+.m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.m4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stitek{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:4px 12px;background:var(--soft);color:var(--g)}
+.stitek.hl{background:var(--g2);color:#fff}.stitek.nas{background:#fbf0cf;color:#7a5b00}
+.zad{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.zad img{width:100%;height:170px;object-fit:cover;object-position:top;border-bottom:4px solid var(--brand);background:#f3f4f1}
+.zad img.cele{object-fit:contain}
+.zad div{padding:16px 20px}
+.zad h3{margin:6px 0 2px}.zad p{margin:0;color:var(--mute);font-size:16px}
+.ok{display:inline-block;background:#e3f0d6;color:#33691a;font-weight:700;border-radius:99px;padding:3px 12px;font-size:14px}
+.osa{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;text-align:center}
+.fc{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;border:5px solid var(--brand);background:#fbfbf8;display:grid;place-items:center;font:700 28px/1 "Roboto Condensed",sans-serif;color:var(--g)}
+.fc.posl{background:var(--g2);border-color:var(--g2);color:#fff}
+.osa h3{font-size:19px;margin:0}.osa p{font-size:14px;color:var(--mute);margin:0}
+.pohled{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:28px}
+.pohled.obr{direction:rtl}.pohled.obr>*{direction:ltr}
+.snimek{border-radius:20px;box-shadow:0 20px 50px rgba(30,50,20,.18)}
+.telefony{display:flex;gap:22px;justify-content:center}
+.telefon{width:220px;border:10px solid #2b2b2b;border-radius:36px;box-shadow:0 20px 50px rgba(30,50,20,.25)}
+.telefon+.telefon{margin-top:50px}
+.body{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;counter-reset:b}
+.body li{background:var(--card);border-radius:16px;padding:14px 18px 14px 64px;position:relative;box-shadow:0 6px 18px rgba(40,60,25,.07)}
+.body li::before{counter-increment:b;content:counter(b);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#1f3a0e;display:grid;place-items:center;font:700 18px/1 "Roboto Condensed",sans-serif}
+.body li b{display:block;font-family:"Roboto Condensed",sans-serif;font-size:19px}
+.resili{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(40,60,25,.07)}
+.resili div{padding:14px 18px}
+.resili div:first-child{background:#fde3d2}.resili div:last-child{background:#e3f0d6}
+.lbl{display:block;font:700 13px/1.2 "Roboto Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.resili div:first-child .lbl{color:#9b4a08}.resili div:last-child .lbl{color:#33691a}
+.pr{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(40,60,25,.07);margin-bottom:12px}
+.pr>div{padding:16px 22px}
+.pr .l{background:#fde3d2}.pr .r{background:#e3f0d6}
+.pr .s{background:#e3f0d6;display:grid;place-items:center;color:var(--brand);font-size:28px;font-weight:700;padding:0 6px}
+.pr .l .lbl{color:#9b4a08}.pr .r .lbl{color:#33691a}
+.riz{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--card);border-left:7px solid #e8854a;border-radius:16px;padding:16px 22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,60,25,.07)}
+.riz .lbl{color:#c0560f}.riz .t{color:#c0560f;font-weight:600}
+.riz .lbl.z{color:var(--g2)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:700 15px/1.2 "Roboto Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);border-bottom:3px solid var(--brand);padding:0 14px 10px 0}
+td{padding:11px 14px 11px 0;border-bottom:1px solid #e3e5df;color:var(--mute)}
+td b{color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;color:var(--g2);font-weight:600}
+footer{background:linear-gradient(160deg,#353535,#404040 55%,#2f3a29);color:#eee;padding:48px 0}
+footer a{color:#9fd679}
+@media(max-width:860px){.hero-grid,.pohled,.m2,.m3,.m4{grid-template-columns:1fr}.osa{grid-template-columns:repeat(4,1fr)}.pohled.obr{direction:ltr}.riz{grid-template-columns:1fr}.telefon{width:44%}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="krok">Case study · Bootcamp IT NeŠkoly</p>
+      <h1>Výsledky hry, kterým student i učitel rozumí</h1>
+      <p class="lead">Ostrá verze portálu výsledků náborové hry. Ukazuje <b>silné stránky</b>, ne pořadí. Každý vidí jen to, co mu patří, a ví, <b>co dál</b>.</p>
+      <div class="fakta">
+        <div class="fakt">3 role<span>student, učitel, tým</span></div>
+        <div class="fakt">31 testů<span>hlídají pravidla</span></div>
+        <div class="fakt">0 žebříčků<span>žádné pořadí</span></div>
+        <div class="fakt">5+ hráčů<span>na souhrn třídy</span></div>
+      </div>
+      <div class="tlacitka">
+        <a class="btn" href="/">Otevřít portál</a>
+        <a class="btn duch" href="https://github.com/neskola-portal-tym/neskola-portal-v2/blob/main/docs/prezentace.pdf">Prezentace (PDF)</a>
+        <a class="btn duch" href="https://github.com/neskola-portal-tym/neskola-portal-v2">GitHub</a>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="/case-study/qr.png" alt="QR kód na neskola-portal-v2.vercel.app">
+      <h3>Vyzkoušejte na mobilu</h3>
+      <p style="margin:0">neskola-portal-v2.vercel.app<br>heslo k demo účtům je v odevzdání</p>
+    </div>
+  </div>
+</header>
+
+<section id="cilovka">
+  <div class="wrap">
+    <p class="krok">01 · Pro koho</p>
+    <h2>Cílovka: dva hlavní, dva další</h2>
+    <div class="m4">
+      <div class="karta"><p><span class="stitek hl">hlavní</span></p><h3>Žák / student</h3><p>Dohrál hru a chce pochopit výsledek bez známky a vědět, co dál.</p><p><b>📱 mobil · odkaz z e-mailu</b></p></div>
+      <div class="karta"><p><span class="stitek hl">hlavní</span></p><h3>Učitel</h3><p>Chce souhrn třídy a nápad, co s ním ve výuce.</p><p><b>💻 e-mail a heslo</b></p></div>
+      <div class="karta"><p><span class="stitek">další</span></p><h3>Tým IT NeŠkoly</h3><p>Vede nábor: kdo dohrál, komu připomenout hru, texty.</p><p><b>💻 administrace</b></p></div>
+      <div class="karta"><p><span class="stitek">další</span></p><h3>Škola</h3><p>Souhrn celé školy, když je dost hráčů.</p><p><b>💻 u učitele</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zadani">
+  <div class="wrap">
+    <p class="krok">01 · Zadání</p>
+    <h2>Co zadání chtělo a jak to vypadá</h2>
+    <div class="m3">
+      <div class="zad"><img src="/case-study/phone1.jpg" alt="Úvod výsledku studenta na mobilu"><div><span class="ok">✓ splněno</span><h3>Student na mobilu</h3><p>osobní odkaz z e-mailu, bez hesla</p></div></div>
+      <div class="zad"><img class="cele" src="/case-study/pasma.jpg" alt="Pásma třídy jako dlaždice s počty"><div><span class="ok">✓ splněno</span><h3>Učitel jen souhrny</h3><p>počty v pásmech, žádná jména</p></div></div>
+      <div class="zad"><img src="/case-study/phone2.jpg" alt="Další dovednosti v kruzích s pásmy"><div><span class="ok">✓ splněno</span><h3>Žádný žebříček</h3><p>pásma slovy podle vlastního skóre</p></div></div>
+      <div class="zad"><img class="cele" src="/case-study/malo.jpg" alt="Souhrn školy se neukáže"><div><span class="ok">✓ splněno</span><h3>Soukromí</h3><p>malou skupinu ani školu neukážeme</p></div></div>
+      <div class="zad"><img class="cele" src="/case-study/admin.jpg" alt="Administrace Payload"><div><span class="ok">✓ splněno</span><h3>Texty bez programátora</h3><p>vše v administraci</p></div></div>
+      <div class="zad"><img src="/case-study/tym2.jpg" alt="Přehled náboru pro tým"><div><span class="ok">✓ splněno</span><h3>Funkční web</h3><p>přihlášení, databáze, 31 testů</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="postup">
+  <div class="wrap">
+    <p class="krok">02 · Postup</p>
+    <h2>Jak jsme postupovali</h2>
+    <div class="osa">
+      <div><div class="fc">0</div><h3>Zadání</h3><p>pravidla a bety ostatních týmů</p></div>
+      <div><div class="fc">1</div><h3>Texty</h3><p>co a jak portál říká</p></div>
+      <div><div class="fc">2</div><h3>Testy</h3><p>hlídají pravidla</p></div>
+      <div><div class="fc">3</div><h3>Změny</h3><p>úpravy podle zjištění</p></div>
+      <div><div class="fc">4</div><h3>Vzhled</h3><p>design a prezentace</p></div>
+      <div><div class="fc">5</div><h3>Testování</h3><p>mobil i počítač</p></div>
+      <div><div class="fc posl">6</div><h3>Ostrý web</h3><p>živě pro porotu</p></div>
+    </div>
+    <div class="m3" style="margin-top:28px">
+      <div class="karta"><h3>Miro board</h3><p>Fáze a úkoly se jménem: kdo co dělá a v jakém je to stavu.</p></div>
+      <div class="karta"><h3>Průzkum bet</h3><p>Prošli jsme bety ostatních týmů a nápady převzali jako úkoly.</p></div>
+      <div class="karta"><h3>GitHub a Vercel</h3><p>Každá změna jde přes GitHub a sama se objeví na webu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pohledy">
+  <div class="wrap">
+    <p class="krok">04 · Tři pohledy</p>
+    <h2>Student: tvoje mapa silných stránek</h2>
+    <div class="pohled">
+      <div class="telefony"><img class="telefon" src="/case-study/phone1.jpg" alt="Mobil: nejsilnější dovednost 74 %"><img class="telefon" src="/case-study/phone2.jpg" alt="Mobil: další dovednosti"></div>
+      <div>
+        <ol class="body">
+          <li><b>Silná stránka hned v nadpisu</b>„Tvoje silná stránka je logické myšlení.“</li>
+          <li><b>Kruhy podle procent</b>Barva podle pásma. Bez známky a pořadí.</li>
+          <li><b>Co dál</b>Tipy, odznaky, druhé kolo hry a praxe ve firmách.</li>
+        </ol>
+        <div class="resili"><div><span class="lbl">Co jsme řešili</span>Samotné číslo studentovi nic neřekne.</div><div><span class="lbl">Jak jsme to vyřešili</span>Silnou stránku píšeme slovy a ke každé přidáme tip.</div></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px">Učitel: souhrn třídy, ne jména</h2>
+    <div class="pohled obr">
+      <img class="snimek" src="/case-study/trida2.jpg" alt="Souhrn třídy 3.A">
+      <div>
+        <ol class="body">
+          <li><b>Třída v kostce</b>Průměr třídy proti všem hráčům a kolik dohrálo.</li>
+          <li><b>Pásma jako dlaždice</b>Kolik žáků je v jakém pásmu. Tečka = žák, bez jména.</li>
+          <li><b>Co s tím ve výuce</b>Doporučení a hotová zpráva pro žáky, kteří nedohráli.</li>
+        </ol>
+        <div class="resili"><div><span class="lbl">Co jsme řešili</span>Učitel by chtěl vidět konkrétní žáky, ale nesmí.</div><div><span class="lbl">Jak jsme to vyřešili</span>Jen počty v pásmech a zpráva pro celou třídu.</div></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px">Tým IT NeŠkoly: jak jde nábor</h2>
+    <div class="pohled">
+      <img class="snimek" src="/case-study/tym2.jpg" alt="Přehled náboru pro tým">
+      <div>
+        <ol class="body">
+          <li><b>Nábor v kostce</b>Kolik dohrálo, nejsilnější kompetence a prostor k růstu.</li>
+          <li><b>Hru dohrálo 8/10</b>Pod každou třídou, číslo v barvě pásma.</li>
+          <li><b>Akce</b>Najít hráče, nový odkaz, Zobrazit jako (student, třída, škola, učitel), CSV.</li>
+        </ol>
+        <div class="resili"><div><span class="lbl">Co jsme řešili</span>Dlouhý seznam hráčů s odkazy by byl riziko.</div><div><span class="lbl">Jak jsme to vyřešili</span>Hráči se ukážou až po hledání. CSV je bez odkazů.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orientace">
+  <div class="wrap">
+    <p class="krok">03 · Jak se orientovat</p>
+    <h2>Kde co najdete a co když se něco nepovede</h2>
+    <div class="m2" style="align-items:start">
+      <div class="karta">
+        <table>
+          <tr><th>Pohled</th><th>Adresa</th><th>Kdo</th></tr>
+          <tr><td><b>Student</b></td><td><code>/v/&lt;odkaz&gt;</code></td><td>odkaz z e-mailu</td></tr>
+          <tr><td><b>Učitel</b></td><td><code>/ucitel</code></td><td>přihlášení</td></tr>
+          <tr><td><b>Souhrn třídy</b></td><td><code>/ucitel/javorova/3a</code></td><td>jen vlastní třída</td></tr>
+          <tr><td><b>Tým</b></td><td><code>/tym</code></td><td>přihlášení týmu</td></tr>
+          <tr><td><b>Administrace</b></td><td><code>/admin</code></td><td>jen tým</td></tr>
+          <tr><td><b>Neplatný odkaz</b></td><td><code>/v/spatny-odkaz</code></td><td>404</td></tr>
+          <tr><td><b>Cizí třída</b></td><td><code>/ucitel/jina/1a</code></td><td>404</td></tr>
+        </table>
+      </div>
+      <div>
+        <img class="snimek" src="/case-study/e404.jpg" alt="Stránka 404 ve stylu terminálu" style="margin-bottom:18px">
+        <div class="karta"><h3>Proč 404 a ne „zakázáno“</h3><p>Hláška „nemáte přístup“ by prozradila, že třída existuje. 404 nic neprozradí. Naše 404 je navíc hravá: terminál a hra had.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <p class="krok">05 · Design</p>
+    <h2>Podle manuálu IT NeŠkoly, s vlastní knihovnou</h2>
+    <div class="m2" style="align-items:center">
+      <img class="snimek" src="/case-study/knihovna.jpg" alt="Knihovna komponent: logo a barvy">
+      <div style="display:grid;gap:16px">
+        <div class="karta"><p><span class="stitek">podle manuálu</span></p><p>Logo z oficiálních souborů, zelená <code>#70B746</code> a tmavě šedá <code>#404040</code>, závorky ze značky, písmo Roboto Condensed.</p></div>
+        <div class="karta"><p><span class="stitek nas">naše rozhodnutí</span></p><p>Barvy pásem (zelená, žlutá, oranžová), kruhy s procenty, přechody zelené a měkké stíny. Manuál barvy pro hodnocení nemá.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problemy">
+  <div class="wrap">
+    <p class="krok">06 · Problémy a rizika</p>
+    <h2>Co se pokazilo a jak jsme to vyřešili</h2>
+    <div class="pr"><div class="l"><span class="lbl">Problém</span>Kruhy s procenty zůstávaly šedé.</div><div class="s">→</div><div class="r"><span class="lbl">Řešení</span>Animace se spouští jen u karet, které ji opravdu mají.</div></div>
+    <div class="pr"><div class="l"><span class="lbl">Problém</span>Seed přepisoval texty upravené v administraci.</div><div class="s">→</div><div class="r"><span class="lbl">Řešení</span>Texty přepíše jen na výslovný pokyn.</div></div>
+    <div class="pr"><div class="l"><span class="lbl">Problém</span>Kam s hesly, aby nebyla v kódu?</div><div class="s">→</div><div class="r"><span class="lbl">Řešení</span>Jen v GitHub Secrets a <code>.env</code>, do repozitáře nikdy.</div></div>
+    <div class="pr"><div class="l"><span class="lbl">Problém</span>Migrace nabídla smazat data v databázi.</div><div class="s">→</div><div class="r"><span class="lbl">Řešení</span>Odpovídáme N a zkoušíme na kopii databáze.</div></div>
+
+    <h2 style="margin-top:56px">Co by se mohlo stát a jak tomu bráníme</h2>
+    <div class="riz"><div><span class="lbl">Riziko</span><span class="t">Z malé třídy by šlo poznat konkrétního žáka.</span></div><div><span class="lbl z">Jak mu předcházíme</span>Souhrn až od 5 hráčů. Souhrn školy se skryje, když by šlo dopočítat malou třídu.</div></div>
+    <div class="riz"><div><span class="lbl">Riziko</span><span class="t">Student přepošle svůj odkaz.</span></div><div><span class="lbl z">Jak mu předcházíme</span>Odkaz se neindexuje. Tým vydá nový a starý přestane platit.</div></div>
+    <div class="riz"><div><span class="lbl">Riziko</span><span class="t">Výsledek bude působit jako známka.</span></div><div><span class="lbl z">Jak mu předcházíme</span>Pásma slovy a věta „mapa silných stránek, ne známka“.</div></div>
+    <div class="riz"><div><span class="lbl">Riziko</span><span class="t">Hodně hráčů hru nedohraje.</span></div><div><span class="lbl z">Jak mu předcházíme</span>Učitel má hotovou zprávu pro třídu, tým filtr „nedohráli“.</div></div>
+  </div>
+</section>
+
+<section id="beta">
+  <div class="wrap">
+    <p class="krok">06 · Oproti betě</p>
+    <h2>Co jsme vylepšili a přidali</h2>
+    <div class="m2" style="align-items:start">
+      <div class="karta">
+        <table>
+          <tr><th>Beta</th><th>Ostrá verze</th></tr>
+          <tr><td>Statický prototyp, kód 1234</td><td><b>Aplikace s databází a přihlášením</b></td></tr>
+          <tr><td>Přepínač rolí jako simulace</td><td><b>Role podle účtu, student přes odkaz</b></td></tr>
+          <tr><td>Pozice mezi hráči</td><td><b>Žádné pořadí, jen srovnání s průměrem</b></td></tr>
+          <tr><td>Texty v kódu</td><td><b>Texty v administraci</b></td></tr>
+          <tr><td>Bez testů</td><td><b>31 automatických testů</b></td></tr>
+        </table>
+      </div>
+      <div class="m2">
+        <div class="karta"><h3>Odznaky</h3><p>za vlastní výsledek, nápad z průzkumu bet (Nikola)</p></div>
+        <div class="karta"><h3>Profil v pavučině</h3><p>třída nebo student proti průměru</p></div>
+        <div class="karta"><h3>Zobrazit jako</h3><p>student, třída, škola, učitel</p></div>
+        <div class="karta"><h3>Co tě čeká dál</h3><p>druhé kolo hry a praxe ve firmách</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dal">
+  <div class="wrap">
+    <p class="krok">Co dál</p>
+    <h2>Co chceme dál</h2>
+    <div class="m3">
+      <div class="karta"><h3>Druhé kolo hry</h3><p>Znovu otestovat hráče a ukázat, jak se zlepšili. Portál už má sekci „Co tě čeká dál“.</p></div>
+      <div class="karta"><h3>Víc partnerských firem</h3><p>Praxe a projekty pro skutečné firmy, seznam partnerů přímo v portálu.</p></div>
+      <div class="karta"><h3>Skutečná data a test s lidmi</h3><p>Napojit hru, poslat odkazy e-mailem a vyzkoušet se studenty a učiteli.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Tým portálu výsledků</b> · Bootcamp IT NeŠkoly · design a UI knihovna: Nikola Palusková</p>
+    <p style="margin:0">Všechna data v ukázce jsou vymyšlená. <a href="/">Otevřít portál</a> · <a href="https://github.com/neskola-portal-tym/neskola-portal-v2">GitHub</a> · <a href="https://github.com/neskola-portal-tym/neskola-portal-v2/blob/main/docs/prezentace.pdf">Prezentace (PDF)</a></p>
+  </div>
+</footer>
+</body>
+</html>

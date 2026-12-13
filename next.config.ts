@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Case study je statická stránka v public/case-study
+  async rewrites() {
+    return [{ source: '/case-study', destination: '/case-study/index.html' }]
+  },
   images: {
     localPatterns: [
       {

@@ -15,6 +15,13 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 
 Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo předáme v odevzdání.
 
+### Prezentace a case study
+
+| | Zobrazit | Stáhnout |
+|---|---|---|
+| **Case study** (celý postup, problémy, rizika, oproti betě) | [neskola-portal-v2.vercel.app/case-study](https://neskola-portal-v2.vercel.app/case-study) | [public/case-study](public/case-study) |
+| **Prezentace** (18 slidů) | [docs/prezentace.pdf](docs/prezentace.pdf) | [stáhnout PDF](https://github.com/neskola-portal-tym/neskola-portal-v2/raw/main/docs/prezentace.pdf) |
+
 ### Jak to vypadá
 
 | Student na mobilu | Student na počítači |

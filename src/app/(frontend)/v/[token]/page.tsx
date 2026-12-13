@@ -24,6 +24,8 @@ import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
 import { Faq } from '../../components/Faq'
+import { Odznaky } from '../../components/Odznaky'
+import { odznakyHrace } from '@/lib/odznaky'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -79,6 +81,9 @@ export default async function StudentPage({
   const celkemPrumer = typeof prumer.celkem === 'number' ? Math.round(prumer.celkem) : null
   const rozdil = celkemSkore !== null && celkemPrumer !== null ? celkemSkore - celkemPrumer : null
   const pasmoCelkem = pasmoSkore(celkemSkore, kroky.pasma)
+  // Odznaky: hranice = nejvyšší pásmo z administrace (výchozí 85 %)
+  const hraniceOdznaku = kroky.pasma.length ? Math.max(...kroky.pasma.map((p) => p.odSkore)) : 85
+  const odznaky = odznakyHrace({ kompetence: h.kompetence, dokonceno: h.dokonceno, hranice: hraniceOdznaku })
   const registrace = datumCs(h.datumRegistrace)
   const dohrano = datumCs(h.datumDohrani)
   const cas = casCs(h.casHraniMin)
@@ -225,6 +230,9 @@ export default async function StudentPage({
           <p className="muted small" style={{ margin: '10px 0 0' }}>Ukazujeme jen tvé skóre a průměr. Výsledky ostatních nikdo nevidí.</p>
         </section>
       )}
+
+      {/* ===== O) ODZNAKY: za vlastní výsledek, nikdy za pořadí ===== */}
+      {h.dokonceno && <Odznaky odznaky={odznaky} hranice={hraniceOdznaku} />}
 
       {/* ===== C) TVOJE SILNÉ STRÁNKY: dvě karty (popis, obor, pozice) ===== */}
       {h.dokonceno && silneKlice.length > 0 && (

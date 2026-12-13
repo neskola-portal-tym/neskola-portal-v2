@@ -45,6 +45,7 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 
 
 /* ===== Tlačítka a karty ===== */
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;background:var(--gbtn);color:#16260c;border:0;border-radius:10px;font:700 18px "Roboto Condensed",sans-serif;text-decoration:none;cursor:pointer}
 .btn.light{background:#fff;color:#3e6a22}
 .btn.ghost{background:var(--soft);color:var(--gink)}

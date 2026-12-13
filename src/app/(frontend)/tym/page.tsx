@@ -11,6 +11,7 @@ import { HledatHrace, type HracRadek } from '../components/HledatHrace'
 import { Faq } from '../components/Faq'
 import { KopirovatOdkaz } from '../components/KopirovatOdkaz'
 import { Kruh } from '../components/Kruh'
+import { Psani } from '../components/Psani'
 import { Znacka } from '../components/Znacka'
 
 export const dynamic = 'force-dynamic'
@@ -70,8 +71,10 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="tym-hero">
         <div>
           <Znacka text="prehled_naboru" />
-          <h1>Jak si vede nábor</h1>
-          <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
+          <h1><Psani text="Jak si vede nábor" /></h1>
+          <p className="lead">
+              Souhrn všech hráčů. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců.
+            </p>
           <p style={{ margin: '16px 0 0' }}>
             <a className="btn" href="/tym/export">
               Stáhnout tabulku (CSV)

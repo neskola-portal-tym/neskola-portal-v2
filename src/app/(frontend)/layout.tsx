@@ -3,6 +3,7 @@ import React from 'react'
 import { KONTAKT } from '@/lib/kontakt'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { Odhlasit } from './components/Odhlasit'
+import { Odhalit } from './components/Odhalit'
 import { ZobrazitJako } from './components/ZobrazitJako'
 import './styles.css'
 
@@ -26,13 +27,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang="cs">
+    <html lang="cs" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Roboto+Condensed:wght@400;700&display=swap"
         />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-odhal')" }} />
       </head>
       {/* suppressHydrationWarning: rozšíření prohlížeče (např. ColorZilla) přidávají do <body> atributy */}
       <body suppressHydrationWarning>
@@ -88,9 +90,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* Šedý blok s kontaktem: kdyby byly potíže s odkazem nebo výsledkem */}
           <div className="paticka" id="kontakt">
             <div className="wrap paticka-grid">
-              <div>
+              <div className="paticka-hlavni">
+                <p className="paticka-stitek">&gt; pomoc</p>
                 <h2>Potřebujete pomoct?</h2>
                 <p>Ztratil se odkaz, nefunguje, nebo máte dotaz k výsledku? Napište týmu IT NeŠkoly. Vydáme nový odkaz a vysvětlíme, co čísla znamenají.</p>
+                {KONTAKT.email && (
+                  <p className="paticka-akce">
+                    <a className="btn" href={`mailto:${KONTAKT.email}`}>
+                      Napsat týmu IT NeŠkoly
+                    </a>
+                  </p>
+                )}
               </div>
               {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
                 <ul className="paticka-kontakty">
@@ -123,6 +133,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </div>
         </footer>
+              <Odhalit />
       </body>
     </html>
   )

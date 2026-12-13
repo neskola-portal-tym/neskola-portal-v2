@@ -57,12 +57,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       <Link href="/knihovna">Knihovna</Link>
                     </>
                   )}
+                  <a href="#kontakt">Nevíš si rady?</a>
                   <Odhlasit />
                 </>
               ) : (
-                <Link href="/prihlaseni" className="btn nav-btn">
-                  Přihlásit se
-                </Link>
+                <>
+                  <a href="#kontakt">Nevíte si rady?</a>
+                  <Link href="/prihlaseni" className="btn nav-btn">
+                    Přihlásit se
+                  </Link>
+                </>
               )}
             </nav>
           </div>

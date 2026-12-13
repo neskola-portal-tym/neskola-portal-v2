@@ -365,7 +365,7 @@ export default async function StudentPage({
           { otazka: 'Co znamenají procenta a pásma?', odpoved: 'Skóre je od 0 do 100 %. Pásmo (třeba „Silná stránka“) je jen pojmenování, kde se výsledek nachází. Není to známka a není to pořadí.' },
           { otazka: 'Vidí můj výsledek ještě někdo?', odpoved: 'Ty ho vidíš přes svůj osobní odkaz. Učitel vidí jen souhrn celé třídy, nikdy ne tvé jméno ani tvůj výsledek. Proto odkaz nikomu nepřeposílej.' },
           { otazka: 'Odkaz mi nefunguje nebo jsem ho ztratil/a.', odpoved: <>Napiš týmu IT NeŠkoly přes <a href="#kontakt">kontakt v patičce</a>. Vydáme ti nový odkaz.</> },
-          { otazka: 'Můžu hru dohrát, když jsem skončil/a v půlce?', odpoved: 'Ano. Otevři hru znovu a pokračuj tam, kde jsi skončil/a. Výsledek se pak doplní.' },
+          { otazka: 'Můžu hru dohrát, když jsem skončil/a v půlce?', odpoved: 'Ano. Dohraj ji přes odkaz na hru, který jsi dostal/a od školy. Po dohrání se tvůj výsledek doplní. Kdyby to nešlo, napiš nám přes kontakt v patičce.' },
           { otazka: 'Co dál, když mě to bavilo?', odpoved: 'Podívej se na IT NeŠkolu. Dole na stránce je tlačítko, které tě tam dovede, a tipy na tento týden najdeš výše.' },
         ]}
       />

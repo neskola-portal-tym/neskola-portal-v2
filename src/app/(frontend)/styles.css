@@ -252,3 +252,23 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .paticka a{color:#b9e39a;font-weight:600}
 .paticka-dole{grid-template-columns:minmax(0,1fr) auto;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;color:var(--brand-lt)}
 @media(max-width:700px){.paticka-grid,.paticka-dole{grid-template-columns:1fr}}
+
+
+/* ===== Doplňky: FAQ, filtr hráčů, panel týmu, rozbalení doporučení ===== */
+
+.faq details{border-top:1px solid var(--line);padding:2px 0}.faq details:first-of-type{margin-top:6px}
+.faq summary{cursor:pointer;padding:12px 28px 12px 0;font-weight:600;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:8px;font:700 22px "Roboto Condensed",sans-serif;color:var(--gink)}
+.faq details[open] summary::after{content:"\2212"}
+.faq-odpoved{padding:0 0 14px;color:var(--mute)}.faq-odpoved p{margin:0}
+.filtr-hracu{background:light-dark(#e6f3da,#27341f);border-color:var(--brand)}
+.filtr-hracu input,.filtr-hracu select{background:var(--card)}
+.tym-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px 40px;align-items:center}
+.tym-panel-n{font:700 clamp(44px,6vw,64px)/1 "Roboto Condensed",sans-serif;color:var(--gink);margin:4px 0}
+.tym-panel .track{margin-bottom:12px}
+.tym-panel-seznam{margin:0;padding-left:1.2em;font-size:15px}.tym-panel-seznam li{margin:6px 0}
+@media(max-width:800px){.tym-hero{grid-template-columns:1fr}}
+.doporuceni .dop-zabalit{display:none}
+.doporuceni[open] .dop-zabalit{display:inline;visibility:visible}
+.doporuceni[open] .dop-rozbalit{display:none}

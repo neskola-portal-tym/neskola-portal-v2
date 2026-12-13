@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { KONTAKT } from '@/lib/kontakt'
 import type { Odpadani, Pasmo, SouhrnSkoly, SouhrnTridy } from '@/lib/data'
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
 import type { Kompetence } from '@/payload-types'
@@ -130,19 +131,35 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, bootcampOd
 
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
-      {/* Zelená výzva: co dál se třídou (odkaz na IT NeŠkolu z /admin → Další kroky) */}
-      <aside className="tipbox rohy" id="co-dal">
-        <h3>Co dál se třídou?</h3>
+      {/* Šedá výzva: co dál se třídou + kontakt na IT NeŠkolu (odkaz z /admin → Další kroky) */}
+      <aside className="cta" id="co-dal">
+        <h2>Co dál se třídou?</h2>
         <p>
           Žáky, které hra zaujala, můžete nasměrovat dál. Ukažte jim na třídnické hodině, co se učí na bootcampu IT NeŠkoly, a zeptejte se, co by je bavilo
           zkusit.
         </p>
         {bootcampOdkaz && (
-          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', margin: 0 }}>
-            <a className="btn" href={bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'center', margin: 0 }}>
+            <a className="btn light" href={bootcampOdkaz} target="_blank" rel="noopener noreferrer">
               Podívat se na IT NeŠkolu
             </a>
             {demo && <span className="tag">SIMULACE</span>}
+          </p>
+        )}
+        {(KONTAKT.email || KONTAKT.telefon) && (
+          <p className="small" style={{ margin: '18px 0 0' }}>
+            Máte problém nebo dotaz k výsledkům třídy? Napište nám
+            {KONTAKT.email && (
+              <>
+                {' '}na <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
+              </>
+            )}
+            {KONTAKT.telefon && (
+              <>
+                {' '}nebo zavolejte na <a href={`tel:${KONTAKT.telefon.replace(/\s/g, '')}`}>{KONTAKT.telefon}</a>
+              </>
+            )}
+            .
           </p>
         )}
       </aside>

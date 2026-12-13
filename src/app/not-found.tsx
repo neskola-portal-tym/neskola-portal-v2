@@ -13,8 +13,8 @@ const TICK_MS = 140
 
 const INITIAL_SNAKE: Point[] = [
   { x: 6, y: 6 },
-{ x: 5, y: 6 },
-{ x: 4, y: 6 },
+  { x: 5, y: 6 },
+  { x: 4, y: 6 },
 ]
 const INITIAL_FOOD: Point = { x: 15, y: 6 }
 
@@ -22,12 +22,31 @@ export default function NotFound() {
   const pathname = usePathname() || '/unknown'
   const router = useRouter()
 
+  useEffect(() => {
+    const body = document.body
+    const originalBackgroundColor = body.style.backgroundColor
+    const originalColorScheme = body.style.colorScheme
+
+    document.title = 'Stránka nenalezena | IT NeŠkola'
+    body.style.colorScheme = 'light dark'
+    body.style.backgroundColor = 'var(--bg, light-dark(#ffffff, #1c1c1c))'
+
+    return () => {
+      body.style.backgroundColor = originalBackgroundColor
+      body.style.colorScheme = originalColorScheme
+    }
+  }, [])
+
   const [snakeMode, setSnakeMode] = useState(false)
   const [snakeState, setSnakeState] = useState<'RUNNING' | 'DEAD'>('RUNNING')
   const [snake, setSnake] = useState<Point[]>(INITIAL_SNAKE)
   const [food, setFood] = useState<Point>(INITIAL_FOOD)
   const [score, setScore] = useState(0)
   const [best, setBest] = useState(0)
+  const [commandInput, setCommandInput] = useState('')
+  const [commandHistory, setCommandHistory] = useState<string[]>([])
+  const [historyIndex, setHistoryIndex] = useState(-1)
+  const [commandOutput, setCommandOutput] = useState<Array<{ command: string; output: string }>>([])
 
   const dirRef = useRef<Direction>('RIGHT')
   const nextDirRef = useRef<Direction>('RIGHT')
@@ -38,7 +57,7 @@ export default function NotFound() {
     do {
       candidate = {
         x: Math.floor(Math.random() * COLS),
-                                y: Math.floor(Math.random() * ROWS),
+        y: Math.floor(Math.random() * ROWS),
       }
     } while (currentSnake.some((p) => p.x === candidate.x && p.y === candidate.y))
     return candidate
@@ -71,6 +90,57 @@ export default function NotFound() {
     }
   }
 
+  const handleCommandSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const command = commandInput.trim()
+    if (!command) return
+
+    setCommandInput('')
+    setCommandHistory((history) => [...history, command])
+    setHistoryIndex(-1)
+
+    const normalizedCommand = command.toLowerCase()
+    if (normalizedCommand === 'clear') {
+      setCommandOutput([])
+      return
+    }
+
+    let output: string
+    if (normalizedCommand === 'help') {
+      output = 'Příkazy: help, pwd, clear, ./snake, cd /, cd ..'
+    } else if (normalizedCommand === 'pwd') {
+      output = pathname
+    } else if (normalizedCommand === './snake') {
+      output = 'Spouštím textového hada...'
+      startSnake()
+    } else if (normalizedCommand === 'cd /') {
+      output = 'Přecházím na úvod...'
+      router.push('/')
+    } else if (normalizedCommand === 'cd ..') {
+      output = 'Vracím se zpět...'
+      handleGoBack()
+    } else {
+      output = `bash: ${command}: příkaz nenalezen. Zadej help pro nápovědu.`
+    }
+
+    setCommandOutput((entries) => [...entries, { command, output }])
+  }
+
+  const handleCommandKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (commandHistory.length === 0) return
+      const nextIndex = historyIndex < 0 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1)
+      setHistoryIndex(nextIndex)
+      setCommandInput(commandHistory[nextIndex] ?? '')
+    } else if (e.key === 'ArrowDown' && historyIndex >= 0) {
+      e.preventDefault()
+      const nextIndex = historyIndex + 1
+      setHistoryIndex(nextIndex >= commandHistory.length ? -1 : nextIndex)
+      setCommandInput(commandHistory[nextIndex] ?? '')
+    }
+  }
+
   const steerSnake = useCallback((newDir: Direction) => {
     const cur = dirRef.current
     if (
@@ -87,79 +157,79 @@ export default function NotFound() {
   useEffect(() => {
     if (!snakeMode || snakeState !== 'RUNNING') return
 
-      const timer = setInterval(() => {
-        setSnake((prev) => {
-          const activeDir = nextDirRef.current
-          dirRef.current = activeDir
-          const head = prev[0]
+    const timer = setInterval(() => {
+      setSnake((prev) => {
+        const activeDir = nextDirRef.current
+        dirRef.current = activeDir
+        const head = prev[0]
 
-          const rawX = head.x + (activeDir === 'RIGHT' ? 1 : activeDir === 'LEFT' ? -1 : 0)
-          const rawY = head.y + (activeDir === 'DOWN' ? 1 : activeDir === 'UP' ? -1 : 0)
+        const rawX = head.x + (activeDir === 'RIGHT' ? 1 : activeDir === 'LEFT' ? -1 : 0)
+        const rawY = head.y + (activeDir === 'DOWN' ? 1 : activeDir === 'UP' ? -1 : 0)
 
-          const nextHead: Point = {
-            x: (rawX + COLS) % COLS,
-                 y: (rawY + ROWS) % ROWS,
-          }
+        const nextHead: Point = {
+          x: (rawX + COLS) % COLS,
+          y: (rawY + ROWS) % ROWS,
+        }
 
-          const hitSelf = prev.some((seg) => seg.x === nextHead.x && seg.y === nextHead.y)
+        const hitSelf = prev.some((seg) => seg.x === nextHead.x && seg.y === nextHead.y)
 
-          if (hitSelf) {
-            setSnakeState('DEAD')
-            return prev
-          }
+        if (hitSelf) {
+          setSnakeState('DEAD')
+          return prev
+        }
 
-          const ate = nextHead.x === food.x && nextHead.y === food.y
-          const nextSnake = [nextHead, ...prev]
-          if (ate) {
-            setScore((s) => {
-              const nextScore = s + 1
-              setBest((b) => Math.max(b, nextScore))
-              return nextScore
-            })
-            setFood(spawnFood(nextSnake))
-          } else {
-            nextSnake.pop()
-          }
-          return nextSnake
-        })
-      }, TICK_MS)
+        const ate = nextHead.x === food.x && nextHead.y === food.y
+        const nextSnake = [nextHead, ...prev]
+        if (ate) {
+          setScore((s) => {
+            const nextScore = s + 1
+            setBest((b) => Math.max(b, nextScore))
+            return nextScore
+          })
+          setFood(spawnFood(nextSnake))
+        } else {
+          nextSnake.pop()
+        }
+        return nextSnake
+      })
+    }, TICK_MS)
 
-      return () => clearInterval(timer)
+    return () => clearInterval(timer)
   }, [snakeMode, snakeState, food, spawnFood])
 
   useEffect(() => {
     if (!snakeMode) return
 
-      const onKeyDown = (e: KeyboardEvent) => {
-        const k = e.key.toLowerCase()
-        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
-          e.preventDefault()
-        }
-
-        if (k === 'q' || k === 'escape') {
-          stopSnake()
-          return
-        }
-
-        if (snakeState === 'DEAD' && (k === 'enter' || k === 'r' || k === ' ')) {
-          startSnake()
-          return
-        }
-
-        if (k === 'arrowup' || k === 'w') steerSnake('UP')
-          else if (k === 'arrowdown' || k === 's') steerSnake('DOWN')
-            else if (k === 'arrowleft' || k === 'a') steerSnake('LEFT')
-              else if (k === 'arrowright' || k === 'd') steerSnake('RIGHT')
+    const onKeyDown = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase()
+      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+        e.preventDefault()
       }
 
-      window.addEventListener('keydown', onKeyDown)
-      return () => window.removeEventListener('keydown', onKeyDown)
+      if (k === 'q' || k === 'escape') {
+        stopSnake()
+        return
+      }
+
+      if (snakeState === 'DEAD' && (k === 'enter' || k === 'r' || k === ' ')) {
+        startSnake()
+        return
+      }
+
+      if (k === 'arrowup' || k === 'w') steerSnake('UP')
+      else if (k === 'arrowdown' || k === 's') steerSnake('DOWN')
+      else if (k === 'arrowleft' || k === 'a') steerSnake('LEFT')
+      else if (k === 'arrowright' || k === 'd') steerSnake('RIGHT')
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [snakeMode, snakeState, steerSnake])
 
   const handleBoardTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     const t = e.touches[0]
     if (!t) return
-      touchStartRef.current = { x: t.clientX, y: t.clientY }
+    touchStartRef.current = { x: t.clientX, y: t.clientY }
   }
 
   const handleBoardTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -168,15 +238,15 @@ export default function NotFound() {
     touchStartRef.current = null
     if (!start || !t) return
 
-      const dx = t.clientX - start.x
-      const dy = t.clientY - start.y
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return
 
-        if (Math.abs(dx) > Math.abs(dy)) {
-          steerSnake(dx > 0 ? 'RIGHT' : 'LEFT')
-        } else {
-          steerSnake(dy > 0 ? 'DOWN' : 'UP')
-        }
+    if (Math.abs(dx) > Math.abs(dy)) {
+      steerSnake(dx > 0 ? 'RIGHT' : 'LEFT')
+    } else {
+      steerSnake(dy > 0 ? 'DOWN' : 'UP')
+    }
   }
 
   const renderAsciiBoard = () => {
@@ -204,19 +274,43 @@ export default function NotFound() {
 
   return (
     <div style={{ maxWidth: 760, margin: '12px auto', padding: '0 4px' }}>
-    <style>{`
-      @keyframes ttyBlink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
+      <style>{`
+      .tty-titlebar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 6px 12px;
+        background: #1a1a1a;
+        border-bottom: 1px solid #2a2a2a;
+        color: #9ca3af;
+        font-size: 11.5px;
       }
-      .tty-cursor {
-        display: inline-block;
-        width: 0.56em;
-        height: 1.05em;
-        background: #e5e7eb;
-        vertical-align: -0.15em;
-        margin-left: 4px;
-        animation: ttyBlink 1s step-end infinite;
+      .tty-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tty-status { justify-self: end; }
+      .tty-user { color: #4ade80; }
+      .tty-path { color: #60a5fa; }
+      .tty-command { color: #f3f4f6; }
+      .tty-error { color: #f87171; }
+      .tty-history { margin-bottom: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .tty-input-row { display: flex; align-items: center; gap: 6px; }
+      .tty-input {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        margin: 0;
+        background: transparent;
+        color: #ffffff;
+        font: inherit;
+        outline: none;
+        caret-color: #ffffff;
+      }
+      .tty-input:focus-visible { outline: none; }
+      .tty-prompt { display: inline; flex: none; margin: 0; font-weight: 400; }
+      @media (max-width: 480px) {
+        .tty-titlebar { grid-template-columns: minmax(0, 1fr) auto; }
       }
       .tty-action {
         display: inline-flex;
@@ -261,181 +355,200 @@ export default function NotFound() {
       `}</style>
 
       <div
-      style={{
-        backgroundColor: '#0c0c0c',
-        color: '#cccccc',
-        fontFamily:
-        '"DejaVu Sans Mono", "Liberation Mono", Menlo, Monaco, Consolas, "Courier New", monospace',
-        fontSize: 'clamp(12px, 3vw, 13.5px)',
+        style={{
+          backgroundColor: '#0c0c0c',
+          color: '#cccccc',
+          fontFamily:
+            '"DejaVu Sans Mono", "Liberation Mono", Menlo, Monaco, Consolas, "Courier New", monospace',
+          fontSize: 'clamp(12px, 3vw, 13.5px)',
           lineHeight: 1.5,
           borderRadius: 6,
           border: '1px solid #2a2a2a',
           boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55)',
           overflow: 'hidden',
-      }}
+        }}
       >
-      <div
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        gap: 8,
-        padding: '6px 12px',
-        backgroundColor: '#1a1a1a',
-        borderBottom: '1px solid #2a2a2a',
-        fontSize: 11.5,
-        color: '#9ca3af',
-      }}
-      >
-      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-      student@neskola:{pathname}
-      </span>
-      <span style={{ flexShrink: 0 }}>pts/0</span>
-      </div>
-
-      <div style={{ padding: '12px 14px' }}>
-      <div style={{ color: '#9ca3af', marginBottom: 4 }}>
-      Linux neskola-tty1 6.8.0-neskola #404-SMP x86_64 GNU/Linux
-      </div>
-      <div style={{ color: '#f3f4f6', marginBottom: 4 }}>
-      {`student@neskola:${pathname}$ stat "${pathname}"`}
-      </div>
-      <div style={{ color: '#f87171', marginBottom: 10 }}>
-      {`stat: cannot statx '${pathname}': No such file or directory (ENOENT / 404)`}
-      </div>
-
-      {!snakeMode ? (
-        <div style={{ marginTop: 8 }}>
-        <div style={{ color: '#cccccc', marginBottom: 10 }}>
-        Tahle stránka v systému není. Můžeš se vrátit na úvod nebo si zkrátit chvíli v textovém hadovi:
+        <div className="tty-titlebar">
+          <span className="tty-title">Terminal - student@neskola:{pathname}</span>
+          <span className="tty-status">pts/0</span>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <button type="button" className="tty-action" onClick={startSnake}>
-        ./snake
-        </button>
-        <Link href="/" className="tty-action">
-        cd / (Úvod)
-        </Link>
-        <button type="button" className="tty-action" onClick={handleGoBack}>
-        cd .. (Zpět)
-        </button>
-        </div>
+        <div style={{ padding: '12px 14px' }}>
+          <div style={{ color: '#9ca3af', marginBottom: 4 }}>
+            Linux neskola-tty1 6.8.0-neskola #404-SMP x86_64 GNU/Linux
+          </div>
+          <div style={{ marginBottom: 4 }}>
+            <span className="tty-user">student@neskola</span>:
+            <span className="tty-path">{pathname}</span>
+            <span> $ </span>
+            <span className="tty-command">stat "{pathname}"</span>
+          </div>
+          <div className="tty-error" style={{ marginBottom: 10 }}>
+            {`stat: cannot statx '${pathname}': No such file or directory (ENOENT / 404)`}
+          </div>
 
-        <div style={{ marginTop: 12, color: '#9ca3af', fontSize: 12 }}>
-        <span>{`student@neskola:${pathname}$`}</span>
-        <span className="tty-cursor" aria-hidden="true" />
-        </div>
-        </div>
-      ) : (
-        <div
-        onTouchStart={handleBoardTouchStart}
-        onTouchEnd={handleBoardTouchEnd}
-        style={{
-          marginTop: 6,
-          touchAction: 'none',
-        }}
-        >
-        <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 8,
-          fontSize: 12,
-          color: '#d1d5db',
-          marginBottom: 4,
-        }}
-        >
-        <span>{`score=${score}  best=${best}  (@=head #=body *=food)`}</span>
-        {snakeState === 'DEAD' && (
-          <span style={{ color: '#f87171', fontWeight: 700 }}>[SELF_COLLISION]</span>
-        )}
-        </div>
+          {!snakeMode ? (
+            <div style={{ marginTop: 8 }}>
+              <div style={{ color: '#cccccc', marginBottom: 10 }}>
+                Tahle stránka v systému není. Můžeš se vrátit na úvod nebo si zkrátit chvíli v
+                textovém hadovi:
+              </div>
 
-        <pre
-        style={{
-          margin: '4px 0 10px',
-          fontFamily: 'inherit',
-          fontSize: 'clamp(10px, 2.75vw, 13.5px)',
-           lineHeight: 1.15,
-           color: snakeState === 'DEAD' ? '#fca5a5' : '#e5e7eb',
-           overflowX: 'hidden',
-        }}
-        >
-        {renderAsciiBoard()}
-        </pre>
+              <div className="tty-history" aria-live="polite">
+                {commandOutput.map(({ command, output }, index) => (
+                  <div key={`${index}-${command}`}>
+                    <div>
+                      <span className="tty-user">student@neskola</span>:
+                      <span className="tty-path">{pathname}</span>
+                      <span> $ </span>
+                      <span className="tty-command">{command}</span>
+                    </div>
+                    <div>{output}</div>
+                  </div>
+                ))}
+              </div>
 
-        <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 52px)',
-           gap: 6,
-           justifyContent: 'center',
-           margin: '8px 0 12px',
-        }}
-        >
-        <div />
-        <button
-        type="button"
-        className="tty-dpad-btn"
-        onClick={() => steerSnake('UP')}
-        aria-label="Nahoru"
-        >
-        ↑
-        </button>
-        <div />
-        <button
-        type="button"
-        className="tty-dpad-btn"
-        onClick={() => steerSnake('LEFT')}
-        aria-label="Doleva"
-        >
-        ←
-        </button>
-        <button
-        type="button"
-        className="tty-dpad-btn"
-        onClick={() => steerSnake('DOWN')}
-        aria-label="Dolů"
-        >
-        ↓
-        </button>
-        <button
-        type="button"
-        className="tty-dpad-btn"
-        onClick={() => steerSnake('RIGHT')}
-        aria-label="Doprava"
-        >
-        →
-        </button>
-        </div>
+              <form onSubmit={handleCommandSubmit} className="tty-input-row">
+                <label className="tty-prompt" htmlFor="tty-command">
+                  <span className="tty-user">student@neskola</span>:
+                  <span className="tty-path">{pathname}</span>
+                  <span> $</span>
+                </label>
+                <input
+                  id="tty-command"
+                  className="tty-input"
+                  aria-label="Příkaz"
+                  autoFocus
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={commandInput}
+                  onChange={(e) => setCommandInput(e.target.value)}
+                  onKeyDown={handleCommandKeyDown}
+                />
+              </form>
 
-        <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 8,
-          paddingTop: 8,
-          borderTop: '1px solid #222222',
-        }}
-        >
-        {snakeState === 'DEAD' && (
-          <button type="button" className="tty-action" onClick={startSnake}>
-          Hrát znovu
-          </button>
-        )}
-        <button type="button" className="tty-action" onClick={stopSnake}>
-        Ukončit hada
-        </button>
-        <Link href="/" className="tty-action">
-        cd / (Úvod)
-        </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                <button type="button" className="tty-action" onClick={startSnake}>
+                  ./snake
+                </button>
+                <Link href="/" className="tty-action">
+                  cd / (Úvod)
+                </Link>
+                <button type="button" className="tty-action" onClick={handleGoBack}>
+                  cd .. (Zpět)
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div
+              onTouchStart={handleBoardTouchStart}
+              onTouchEnd={handleBoardTouchEnd}
+              style={{
+                marginTop: 6,
+                touchAction: 'none',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  fontSize: 12,
+                  color: '#d1d5db',
+                  marginBottom: 4,
+                }}
+              >
+                <span>{`score=${score}  best=${best}  (@=head #=body *=food)`}</span>
+                {snakeState === 'DEAD' && (
+                  <span style={{ color: '#f87171', fontWeight: 700 }}>[SELF_COLLISION]</span>
+                )}
+              </div>
+
+              <pre
+                style={{
+                  width: 'fit-content',
+                  margin: '4px auto 10px',
+                  fontFamily: 'inherit',
+                  fontSize: 'clamp(10px, 2.75vw, 13.5px)',
+                  lineHeight: 1.15,
+                  color: snakeState === 'DEAD' ? '#fca5a5' : '#e5e7eb',
+                  overflowX: 'hidden',
+                }}
+              >
+                {renderAsciiBoard()}
+              </pre>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 52px)',
+                  gap: 6,
+                  justifyContent: 'center',
+                  margin: '8px 0 12px',
+                }}
+              >
+                <div />
+                <button
+                  type="button"
+                  className="tty-dpad-btn"
+                  onClick={() => steerSnake('UP')}
+                  aria-label="Nahoru"
+                >
+                  ↑
+                </button>
+                <div />
+                <button
+                  type="button"
+                  className="tty-dpad-btn"
+                  onClick={() => steerSnake('LEFT')}
+                  aria-label="Doleva"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  className="tty-dpad-btn"
+                  onClick={() => steerSnake('DOWN')}
+                  aria-label="Dolů"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className="tty-dpad-btn"
+                  onClick={() => steerSnake('RIGHT')}
+                  aria-label="Doprava"
+                >
+                  →
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  paddingTop: 8,
+                  borderTop: '1px solid #222222',
+                }}
+              >
+                {snakeState === 'DEAD' && (
+                  <button type="button" className="tty-action" onClick={startSnake}>
+                    Hrát znovu
+                  </button>
+                )}
+                <button type="button" className="tty-action" onClick={stopSnake}>
+                  Ukončit hada
+                </button>
+                <Link href="/" className="tty-action">
+                  cd / (Úvod)
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
-        </div>
-      )}
       </div>
-      </div>
-      </div>
+    </div>
   )
 }

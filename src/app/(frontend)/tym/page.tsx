@@ -73,37 +73,37 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           <Znacka text="prehled_naboru" />
           <h1><Psani text="Jak si vede nábor" /></h1>
           <p className="lead">
-              Souhrn všech hráčů. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců.
-            </p>
-          <p style={{ margin: '16px 0 0' }}>
+            Souhrn všech hráčů. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců.
+          </p>
+          <ul className="tym-postrehy">
+            {nedohralo > 0 && (
+              <li>
+                <b>{nedohralo} hráčů</b> ještě nedohrálo. Připomenout jim hru je nejrychlejší cesta k více dohraným.
+              </li>
+            )}
+            {nejsilnejsi && (
+              <li>
+                Nejsilnější kompetence: <b>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</b> ({kompetenceVsech[nejsilnejsi]} %)
+              </li>
+            )}
+            {nejslabsi && (
+              <li>
+                Největší prostor k růstu: <b>{K[nejslabsi]?.nazev ?? nejslabsi}</b> ({kompetenceVsech[nejslabsi]} %)
+              </li>
+            )}
+          </ul>
+          <p style={{ margin: '20px 0 0' }}>
             <a className="btn" href="/tym/export">
               Stáhnout tabulku (CSV)
             </a>
           </p>
         </div>
         <aside className="card tym-panel" aria-label="Nábor v kostce">
-          <p className="small muted" style={{ margin: 0 }}>Nábor v kostce</p>
+          <p className="tym-panel-nadpis">Nábor v kostce</p>
           <Kruh hodnota={podilDohralo} velikost="xl" popisek="dohrálo" />
-          <p style={{ margin: '14px 0 14px', textAlign: 'center' }}>
-            hráčů hru dohrálo (<strong>{dohrane.length}</strong> z {hraci.length})
+          <p className="tym-panel-pocet">
+            <strong>{dohrane.length}</strong> z {hraci.length} hráčů hru dohrálo
           </p>
-          <ul className="tym-panel-seznam">
-            {nedohralo > 0 && (
-              <li>
-                <strong>{nedohralo}</strong> hráčů ještě nedohrálo. Připomenout jim hru je nejrychlejší cesta, jak zvýšit počet dohraných.
-              </li>
-            )}
-            {nejsilnejsi && (
-              <li>
-                Nejsilnější kompetence hráčů: <strong>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</strong> ({kompetenceVsech[nejsilnejsi]} %)
-              </li>
-            )}
-            {nejslabsi && (
-              <li>
-                Největší prostor k růstu: <strong>{K[nejslabsi]?.nazev ?? nejslabsi}</strong> ({kompetenceVsech[nejslabsi]} %)
-              </li>
-            )}
-          </ul>
         </aside>
       </section>
 

@@ -531,3 +531,13 @@ footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
 .domov-hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 64px}
 @media(max-width:860px){.domov-hero{grid-template-columns:1fr}}
 .domov-hero::after{display:none}
+/* Doplňky 11: přechod jako na webu IT NeŠkoly, hutnější úvod týmu */
+.hero-sekce,.domov-hero,.tym-hero{background:linear-gradient(120deg,light-dark(#2f5f17,#1f3f0f) 0%,light-dark(#3f7a1f,#2f5f17) 45%,light-dark(#70b746,#3f7a1f) 100%)}
+.tym-hero{grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:stretch}
+.tym-postrehy{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.tym-postrehy li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;line-height:1.45}
+.tym-postrehy b{color:#d4f2b9}
+.tym-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.tym-panel-nadpis{margin:0;font:700 14px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gink)}
+.tym-panel-pocet{margin:0;color:var(--mute)}
+.hero-sekce .card strong,.tym-hero .card strong,.hero-sekce .dalsi li strong,.domov-radar strong,.vstup-karta strong{color:light-dark(#3f7a1f,#9fd679)}

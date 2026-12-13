@@ -29,6 +29,8 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 .nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font:600 16px "Roboto Condensed",sans-serif}
 .nav a,.nav button{color:var(--ink);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:8px 0}
 .bar{position:relative;width:56px;height:26px;margin-bottom:14px}.bar::before,.bar::after{content:"";position:absolute;width:18px;height:18px;border:6px solid light-dark(#404040,#B7B7B7)}.bar::before{left:0;top:0;border-right:0;border-bottom:0}.bar::after{right:0;bottom:0;border-left:0;border-top:0;border-color:var(--brand)}
+.pasma-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:14px 0 12px;background:#e6e6e6}.pasma-bar span{display:block;min-width:4px}.pasma-legenda{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pasma-legenda li{display:flex;align-items:center;gap:10px}.pasma-legenda i{width:14px;height:14px;border-radius:3px;flex:none}
+
 /* ===== Tlačítka a karty ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;background:var(--gbtn);color:#16260c;border:0;border-radius:10px;font:700 18px "Roboto Condensed",sans-serif;text-decoration:none;cursor:pointer}
 .btn.light{background:#fff;color:#3e6a22}

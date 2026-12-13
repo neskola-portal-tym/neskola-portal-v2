@@ -5,8 +5,8 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 
 | Kdo | Kde | Přístup | Vidí |
 |---|---|---|---|
-| Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, další krok |
-| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), tipy k interpretaci |
+| Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, odznaky, tipy a další krok |
+| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), graf pásem, profil třídy, doporučení, zpráva pro třídu, FAQ |
 | Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + hledání hráčů, export souhrnů do CSV, náhled „Zobrazit“ a knihovna komponent (vzhled portálu) |
 
 ## Živá ukázka
@@ -54,7 +54,7 @@ Vytvoří je `pnpm seed`. Heslo je hodnota `DEMO_HESLO` z `.env`.
 | `ucitel.javorova@demo.test` | učitel | SŠ Javorová: 3.A a 4.B (4.B má jen 4 hráče → „málo dat“) |
 | `ucitel.ulesa@demo.test` | učitel | Gymnázium U Lesa: 2.C |
 
-Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít hráče“) a klikni na **Zobrazit**. Pohled učitele je v části **Zobrazit jako učitel**.
+Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít hráče“) a klikni na **Zobrazit hráče**. Pohled učitele otevřeš v horní navigaci v nabídce **Zobrazit jako**.
 
 ## Příkazy
 
@@ -64,7 +64,27 @@ Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít
 | `pnpm build` / `pnpm start` | produkční build a spuštění |
 | `pnpm migrate` | použije migrace ze `src/migrations` na databázi |
 | `pnpm seed` | fiktivní data (42 hráčů, 2 školy, 4 třídy, veřejnost), texty, pásma, demo účty; jde spustit opakovaně |
-| `pnpm test` | testy oprávnění, tokenu, souhrnů a endpointu (Vitest, proti databázi) |
+| `pnpm test` | testy oprávnění, tokenu, souhrnů, rozložení pásem, odznaků a endpointu (Vitest, 31 testů v 6 souborech, proti databázi) |
+
+## Ochrana soukromí (pravidla ze zadání)
+
+- Učitel nevidí jména ani výsledky jednotlivých žáků, jen souhrny třídy od 5 hráčů (`MIN_HRACU_SOUHRN`). Pod prahem je „Málo dat“ bez jediného čísla.
+- Souhrn celé školy se neukáže, pokud by se z rozdílu školy a tříd dalo dopočítat výsledky malé třídy.
+- Graf pásem u třídy ukazuje jen počty žáků v pásmech. Nikdy jména, ID ani pořadí.
+- Žádný žebříček: pásma i odznaky se dávají podle vlastního skóre, ne podle srovnání s ostatními.
+- Stránka studenta je dostupná jen přes tajný token v odkazu, neindexuje se a neposílá odkaz dál v hlavičce Referer.
+
+## Co se děje, když hráč nedohraje (bonus)
+
+Cíl: aby hru dohrálo co nejvíc hráčů a přihlásili se na bootcamp, **aniž by se porušilo soukromí**.
+
+- **Student, který nedohrál:** dostane místo výsledku upozornění, co mu ještě chybí, a výzvu hru dohrát.
+- **Učitel:** vidí jen počet nedohraných žáků, ne kdo to je. U třídy najde hotovou zprávu pro celou třídu, kterou jedním kliknutím zkopíruje a pošle (odkaz na hru se nastaví v `src/lib/kontakt.ts`, `HRA_ODKAZ`).
+- **Tým:** v kartě „Najít hráče“ vyfiltruje stav „Hru nedohráli“ a u hráče vydá **Nový odkaz**, který pošle škole. V souhrnu „Podle škol a tříd“ vidí, kde je nedohraných nejvíc.
+
+## Odznaky
+
+Student, který hru dohrál, dostane odznaky za vlastní výsledek: pět odznaků za kompetence (skóre aspoň v nejvyšším pásmu, výchozí 85 %) a odznak „Dotaženo do konce“. Student si může zkopírovat shrnutí a použít ho při přihlášce na bootcamp. Pravidla jsou v `src/lib/odznaky.ts` a mají test.
 
 ## Endpointy souhrnů
 

@@ -36,7 +36,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
       <div className="grid g3">
         <div>
           <label htmlFor="hledat">Přezdívka</label>
-          <input id="hledat" type="search" value={dotaz} onChange={(e) => setDotaz(e.target.value)} placeholder="začni psát…" autoComplete="off" />
+          <input id="hledat" type="search" value={dotaz} onChange={(e) => setDotaz(e.target.value)} placeholder="začněte psát…" autoComplete="off" />
         </div>
         <div>
           <label htmlFor="f-skupina">Škola a třída</label>
@@ -61,7 +61,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
 
       {!filtrovano ? (
         <p className="small muted" style={{ margin: '0 0 4px' }}>
-          Začni psát přezdívku, nebo vyber školu a třídu či stav. Hráči se ukážou až potom.
+          Začněte psát přezdívku, nebo vyberte školu a třídu či stav. Hráči se ukážou až potom.
         </p>
       ) : (
         <>
@@ -112,7 +112,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
           )}
           {nalezeni.length > MAX && (
             <p className="small muted" style={{ margin: '10px 0 0' }}>
-              Ukazuji prvních {MAX}. Dalších {nalezeni.length - MAX} najdeš zpřesněním hledání.
+              Ukazuji prvních {MAX}. Dalších {nalezeni.length - MAX} najdete zpřesněním hledání.
             </p>
           )}
         </>

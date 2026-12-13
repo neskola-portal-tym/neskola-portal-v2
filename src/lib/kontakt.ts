@@ -8,3 +8,9 @@ export const KONTAKT = {
   telefon: '',
   web: 'https://itneskola.cz/',
 }
+
+/**
+ * Odkaz na náborovou hru, který učitel pošle třídě jako připomenutí.
+ * Prázdná hodnota = ve zprávě pro třídu se odkaz neukáže (učitel si ho doplní sám).
+ */
+export const HRA_ODKAZ = ''

@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
+import { Znacka } from '../components/Znacka'
 import { Formular } from './Formular'
 
 export const dynamic = 'force-dynamic'
@@ -16,7 +17,7 @@ export default async function PrihlaseniPage() {
 
   return (
     <div className="card login">
-      <div className="bar" />
+      <Znacka text="prihlaseni" />
       <h1>Přihlášení pro učitele a tým</h1>
       <p className="muted">Studenti se nepřihlašují. Svůj výsledek otevřou osobním odkazem z e-mailu.</p>
       <Formular demoUcty={DEMO_MODE ? DEMO_UCTY : []} />

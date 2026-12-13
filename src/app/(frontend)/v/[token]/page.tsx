@@ -13,7 +13,6 @@
  *   G) Podrobný přehled (pavučina, srovnání s průměrem, cesta hrou)
  *   F) Šedá výzva IT NeŠkoly: úplně dole
  */
-import { bublinaStyl } from '../../components/bublina'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { nactiDalsiKroky, nactiHraceDleTokenu, nactiKompetence, nactiPrumerVsech, pasmoSkore, pasmoUkolu } from '@/lib/data'
@@ -24,11 +23,13 @@ import { Radar } from '../../components/Radar'
 import { Simulace } from '../../components/Simulace'
 import { Akce, type Krok } from '../../components/Akce'
 import { Faq } from '../../components/Faq'
+import { Kruh } from '../../components/Kruh'
 import { Psani } from '../../components/Psani'
 import { Znacka } from '../../components/Znacka'
 import { ZvyrazniVetu } from '../../components/ZvyrazniVetu'
 import { Odznaky } from '../../components/Odznaky'
 import { odznakyHrace } from '@/lib/odznaky'
+import { HRA_ODKAZ } from '@/lib/kontakt'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -106,6 +107,17 @@ export default async function StudentPage({
       {/* Odkaz zpět: jen když tým otevře náhled „Zobrazit hráče“ */}
       {simulace && <Simulace kdo={`student ${h.prezdivka}`} />}
 
+      {/* ===== B) NEDOHRÁNO: upozornění úplně nahoře, aby bylo hned vidět ===== */}
+      {!h.dokonceno && (
+        <aside className="nedohrano" role="status">
+          <span className="nedohrano-ikona" aria-hidden="true">!</span>
+          <div>
+            <h2>Hru jsi ještě nedohrál(a)</h2>
+            <p>{kroky.textNedohrano}</p>
+          </div>
+        </aside>
+      )}
+
       {/* ===== A) HERO ===== */}
       <section className="hero-sekce">
         <Znacka text="tvoje_mapa" />
@@ -122,7 +134,7 @@ export default async function StudentPage({
               </h1>
             )}
             <p className="lead">
-              Tohle je mapa tvých <strong className="vez">silných stránek</strong>, ne známka. Čím větší bublina, tím <strong className="vez">víc ti to jde</strong>.
+              Tohle je mapa tvých <strong className="vez">silných stránek</strong>, ne známka. Čím víc procent v kruhu, tím líp ti to jde.
             </p>
             <p className="small muted" style={{ margin: '12px 0 0' }}>Odkaz je <strong>jen tvůj</strong>, nikomu ho nepřeposílej.</p>
           </div>
@@ -130,15 +142,7 @@ export default async function StudentPage({
           {/* A2) Největší bublina = nejsilnější stránka */}
           {top && (
             <div className="hero-bub">
-              <div
-                className={bublinaStyl(h.kompetence[top].skore ?? 0).className}
-                style={{ ...bublinaStyl(h.kompetence[top].skore ?? 0).vars, ['--s' as string]: 'clamp(150px, 38vw, 210px)' }}
-              >
-                <span>
-                  <b>{h.kompetence[top].skore} %</b>
-                  {K[top]?.kratce ?? top}
-                </span>
-              </div>
+              <Kruh hodnota={h.kompetence[top].skore} velikost="xl" popisek={K[top]?.kratce ?? top} />
             </div>
           )}
         </div>
@@ -150,9 +154,17 @@ export default async function StudentPage({
                   <a className="btn big" href={bootcamp} target="_blank" rel="noopener noreferrer">
                     Nevíš, co dál?
                   </a>
-                ) : (
+                ) : h.dokonceno ? (
                   <a className="btn big" href="#co-dal">
-                    {h.dokonceno ? 'Nevíš, co dál?' : 'Dohraj hru'}
+                    Nevíš, co dál?
+                  </a>
+                ) : HRA_ODKAZ ? (
+                  <a className="btn big" href={HRA_ODKAZ} target="_blank" rel="noopener noreferrer">
+                    Dohraj hru
+                  </a>
+                ) : (
+                  <a className="btn big" href="#faq">
+                    Jak hru dohrát?
                   </a>
                 )}
               
@@ -178,13 +190,8 @@ export default async function StudentPage({
                 const p = pasmoSkore(s, kroky.pasma)
                 return (
                   <li key={k} style={{ animationDelay: `${i * 0.08}s` }}>
-                    <div className="dalsi-radek">
-                      <strong>{K[k]?.nazev}</strong>
-                      <b>{s} %</b>
-                    </div>
-                    <div className="track">
-                      <div className={`fill ${p?.barva ?? ''}`} style={{ width: `${s}%` }} />
-                    </div>
+                    <Kruh hodnota={s} velikost="m" />
+                    <strong>{K[k]?.nazev}</strong>
                     {p && <span className="small muted">{p.nazev}</span>}
                   </li>
                 )
@@ -195,14 +202,6 @@ export default async function StudentPage({
 
        
       </section>
-
-      {/* ===== B) NEDOHRÁNO: upozornění ===== */}
-      {!h.dokonceno && (
-        <div className="tipbox warm">
-          <h3>Hru jsi ještě nedohrál(a)</h3>
-          <p style={{ margin: 0 }}>{kroky.textNedohrano}</p>
-        </div>
-      )}
 
       {/* ===== H) JAK SI VEDEŠ CELKOVĚ: skóre proti průměru, bez pořadí ===== */}
       {h.dokonceno && celkemSkore !== null && (
@@ -366,24 +365,34 @@ export default async function StudentPage({
       </section>
 
       {/* ===== F) ŠEDÁ VÝZVA IT NEŠKOLY: tmavý blok, úplně dole, odkaz z /admin → Další kroky ===== */}
-      <section className="cta" id="co-dal">
-        <h2>{h.dokonceno ? 'Baví tě to? Udělej další krok' : 'Dohraj hru a uvidíš celý obrázek'}</h2>
-        <p>{h.dokonceno ? kroky.textDohrano : kroky.textNedohrano}</p>
-        {h.dokonceno && (
+      {h.dokonceno ? (
+        <section className="cta" id="co-dal">
+          <h2>Baví tě to? Udělej další krok</h2>
+          <p>{kroky.textDohrano}</p>
           <ol className="cta-kroky">
             <li>Projdi si, co se na IT NeŠkole učí.</li>
             <li>Přihlas se na bootcamp a vyzkoušej si to naživo.</li>
             <li>Vezmi s sebou svůj výsledek: ukaž, v čem jsi dobrý/á.</li>
           </ol>
-        )}
-        {kroky.bootcampOdkaz ? (
-          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'center', margin: 0 }}>
-            <a className="btn light big" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
-              Chci na bootcamp IT NeŠkoly
+          {kroky.bootcampOdkaz ? (
+            <p style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'center', margin: 0 }}>
+              <a className="btn light big" href={kroky.bootcampOdkaz} target="_blank" rel="noopener noreferrer">
+                Chci na bootcamp IT NeŠkoly
+              </a>
+            </p>
+          ) : null}
+        </section>
+      ) : HRA_ODKAZ ? (
+        <section className="cta" id="co-dal">
+          <h2>Zbývá už jen dohrát hru</h2>
+          <p>Po dohrání se tady doplní všechny tvoje silné stránky, tipy i odznaky.</p>
+          <p style={{ margin: 0 }}>
+            <a className="btn light big" href={HRA_ODKAZ} target="_blank" rel="noopener noreferrer">
+              Dohrát hru
             </a>
           </p>
-        ) : null}
-      </section>
+        </section>
+      ) : null}
 
       <Faq
         polozky={[

@@ -7,7 +7,7 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 |---|---|---|---|
 | Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, další krok |
 | Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), tipy k interpretaci |
-| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + náhled „Zobrazit jako“ se štítkem SIMULACE a knihovna komponent (vzhled portálu) |
+| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + hledání hráčů, export souhrnů do CSV, náhled „Zobrazit“ se štítkem SIMULACE a knihovna komponent (vzhled portálu) |
 
 ## Živá ukázka
 
@@ -18,7 +18,7 @@ Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo před�
 ## Spuštění od nuly (5 příkazů)
 
 Potřebuješ Node 22 nebo 24, pnpm a databázi Postgres (např. zdarma na neon.tech).
-Nejdřív zkopíruj `.env.example` jako `.env` a vyplň hodnoty (viz níže).
+Nejdřív zkopíruj `.env.example` jako `.env` a vyplň hodnoty (viz níže). Soubor `.env` je v `.gitignore` a do gitu nepatří.
 
 ```bash
 pnpm install
@@ -38,7 +38,7 @@ Pak otevři http://localhost:3000.
 | `DATABASE_URL_UNPOOLED` | stejná adresa bez `-pooler` (pro migrace); může zůstat prázdná |
 | `PAYLOAD_SECRET` | libovolný dlouhý náhodný text |
 | `PUBLIC_URL` | veřejná adresa webu, lokálně `http://localhost:3000` |
-| `DEMO_MODE` | `true` = štítek DEMO, náhled „Zobrazit jako“ a demo účty na přihlášení; `false` = vypnuto |
+| `DEMO_MODE` | `true` = štítek SIMULACE, náhled „Zobrazit“ u hráče a demo účty na přihlášení; `false` = vypnuto |
 | `MIN_HRACU_SOUHRN` | od kolika hráčů se ukáže souhrn třídy (výchozí 5) |
 | `DEMO_HESLO` | heslo pro demo účty, které vytvoří `pnpm seed` |
 | `SEED_PREPSAT_TEXTY` | volitelné, `true` = seed přepíše texty upravené v administraci výchozími (jinak je nechá být) |
@@ -54,7 +54,7 @@ Vytvoří je `pnpm seed`. Heslo je hodnota `DEMO_HESLO` z `.env`.
 | `ucitel.javorova@demo.test` | učitel | SŠ Javorová: 3.A a 4.B (4.B má jen 4 hráče → „málo dat“) |
 | `ucitel.ulesa@demo.test` | učitel | Gymnázium U Lesa: 2.C |
 
-Pohled studenta: přihlas se jako tým a v části **Zobrazit jako** vyber hráče.
+Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít hráče“) a klikni na **Zobrazit**. Pohled učitele je v části **Zobrazit jako učitel**.
 
 ## Příkazy
 
@@ -88,13 +88,15 @@ Pohled studenta: přihlas se jako tým a v části **Zobrazit jako** vyber hrá�
 | Učitel | `/ucitel` (přehled) a `/ucitel/<skola>/<trida>`, např. `/ucitel/javorova/3a` |
 | Tým | `/tym`, správa obsahu `/admin` |
 
-Nový odkaz pro studenta vydá tým na stránce `/tym` (sekce „Nový odkaz pro studenta“). Starý odkaz tím přestane platit.
+Nový odkaz pro studenta vydá tým na stránce `/tym`: v kartě „Najít hráče“ klikni u hráče na **Nový odkaz**. Starý odkaz tím přestane platit. Tabulku souhrnů po školách a třídách (bez osobních odkazů) stáhneš tlačítkem **Stáhnout tabulku (CSV)**.
 
 ## Nasazení (Vercel nebo Railway)
 
 1. Nahraj repozitář na GitHub a založ projekt na Vercelu nebo Railway.
 2. Nastav proměnné `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `PAYLOAD_SECRET`, `PUBLIC_URL`, `DEMO_MODE=true`, `MIN_HRACU_SOUHRN=5`.
-3. Na databázi jednou spusť `pnpm migrate` a `pnpm seed` (lokálně s produkční `DATABASE_URL`).
+3. Na databázi jednou spusť `pnpm migrate` a `pnpm seed` (lokálně s produkční `DATABASE_URL` v `.env`).
+
+**Pozor na živé databázi:** nespouštěj seed s `SEED_PREPSAT_TEXTY=true` ani `SEED_RESET_HESLA=true`. Přepsaly by texty upravené v administraci a změněná hesla. Obyčejné `pnpm seed` je bezpečné.
 
 ## Jak je to postavené
 

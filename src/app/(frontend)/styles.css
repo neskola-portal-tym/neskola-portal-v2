@@ -505,3 +505,29 @@ footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
 
 .prihlaseni-pomoc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .tym-hero::after{display:none}
+/* Doplňky 9: kolik z kolika dohrálo jako věta pod třídou */
+.skupina{grid-template-columns:minmax(0,1fr) auto}
+.dohr-radek{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.dohr-n{font:700 19px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink);margin-left:2px}
+.dohr-n.top{color:light-dark(#2f5f17,#b9e39a)}
+.dohr-n.ok{color:light-dark(#3f7a1f,#9fd679)}
+.dohr-n.mid{color:light-dark(#7a5b00,#f0d27a)}
+.dohr-n.dev{color:light-dark(#9b4a08,#f0b45c)}
+/* Doplňky 10: vstup (přihlášení / student) přímo v zelené úvodní ploše */
+.domov-hero{align-items:center}
+.vstup{display:grid;gap:16px}
+.vstup-karta{position:relative;background:light-dark(#fbfbf8,#222);color:light-dark(#353535,#eee);border-radius:20px;padding:24px 28px;box-shadow:0 18px 44px rgba(20,40,10,.28)}
+.vstup-karta::after{content:"";position:absolute;top:16px;right:16px;width:20px;height:20px;border-top:5px solid #70b746;border-right:5px solid #70b746}
+.domov-hero .vstup-karta h2{color:light-dark(#2f5f17,#b9e39a);font-size:clamp(24px,2.6vw,30px);margin:0 0 6px}
+.vstup-karta p{margin:0 0 14px;color:light-dark(#555,#ccc)}
+.vstup-kdo{font:700 13px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#3f7a1f,#9fd679)!important;margin:0 0 8px!important}
+.domov-hero .btn.vstup-btn{display:flex;justify-content:center;width:100%;min-height:56px;font-size:20px;background:#70b746;color:#1f3a0e;border:0}
+.domov-hero .btn.vstup-btn:hover{background:#5fa236}
+.vstup-karta.student{padding:20px 28px}
+.vstup-karta.student p:last-child{margin:0}
+.domov-ukazka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:center}
+.domov-ukazka .domov-radar{background:none;box-shadow:none;padding:0}
+@media(max-width:760px){.domov-ukazka{grid-template-columns:1fr}}
+.domov-hero{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 64px}
+@media(max-width:860px){.domov-hero{grid-template-columns:1fr}}
+.domov-hero::after{display:none}

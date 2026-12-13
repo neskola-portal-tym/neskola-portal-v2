@@ -25,21 +25,39 @@ export default async function HomePage() {
 
   return (
     <div className="stack domov">
-      {/* ===== A) HERO: nadpis, tlačítko přihlášení, ukázková pavučina ===== */}
+      {/* ===== A) HERO: nadpis a hlavně vstup (učitel/tým, student) ===== */}
       <section className="domov-hero">
         <div>
           <Znacka text="vysledky_hry" />
           <h1><Psani text="Výsledky náborové hry" /></h1>
           <p className="lead">
-            Mapa <strong className="vez">silných stránek</strong> z náborové hry IT NeŠkoly. Ukazujeme, <strong className="vez">co komu jde</strong>, ne kdo je nejlepší.
+            Mapa <strong className="vez">silných stránek</strong> z náborové hry IT NeŠkoly. Ukazujeme, <strong className="vez">co komu jde</strong>, ne kdo je
+            nejlepší. <strong className="vez">Žádný žebříček</strong> a žádná známka.
           </p>
-          <p className="lead">
-            <strong className="vez">Žádný žebříček</strong> a žádná známka. Jen přehled toho, v čem jsou žáci dobří.
-          </p>
-          <p className="small muted" style={{ margin: '8px 0 0' }}>
-            Přihlášení je pro učitele a tým IT NeŠkoly. Studenti otevírají svůj výsledek odkazem z e-mailu.
-          </p>
-                    
+        </div>
+        <div className="vstup" aria-label="Kam chcete jít">
+          <div className="vstup-karta">
+            <p className="vstup-kdo">Učitel nebo tým IT NeŠkoly</p>
+            <h2>Přihlaste se k výsledkům</h2>
+            <p>E-mailem a heslem. Uvidíte souhrny svých tříd, tým celý nábor.</p>
+            <Link className="btn vstup-btn" href="/prihlaseni">
+              Přihlásit se →
+            </Link>
+          </div>
+          <div className="vstup-karta student">
+            <p className="vstup-kdo">Student</p>
+            <h2>Výsledek máš v e-mailu</h2>
+            <p>Otevři osobní odkaz z e-mailu. Heslo nepotřebuješ a přihlašovat se nemusíš.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== B) CO PORTÁL UKAZUJE: ukázková pavučina ===== */}
+      <section className="card domov-ukazka">
+        <div>
+          <h2>Co portál ukazuje</h2>
+          <p>Každý student uvidí svou mapu silných stránek: v čem je dobrý a jak si vede proti průměru všech hráčů. Učitel vidí totéž za celou třídu, bez jmen.</p>
+          <p className="small muted" style={{ margin: 0 }}>Zelená plocha = výsledek, čárkovaná čára = průměr všech hráčů. Ukázka, nejsou to skutečná data.</p>
         </div>
         <div className="domov-radar">
           <Radar
@@ -50,24 +68,6 @@ export default async function HomePage() {
               { trida: 'ja', hodnoty: UKAZKA_JA },
             ]}
           />
-          <p className="small muted" style={{ textAlign: 'center', margin: 0 }}>
-            Ukázka mapy silných stránek, nejsou to skutečná data.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== B) KDO JSI: učitel , tým / student ===== */}
-      <section className="grid g2">
-        <div className="tipbox rohy">
-          <h3>Učitel nebo tým IT NeŠkoly</h3>
-          <p>Přihlaste se e-mailem a heslem.</p>
-          <Link className="btn" href="/prihlaseni">
-            Přihlásit se
-          </Link>
-        </div>
-        <div className="tipbox rohy">
-          <h3>Student</h3>
-          <p style={{ margin: 0 }}>Svůj výsledek otevírá osobním odkazem z e-mailu. Heslo nepotřebuje a přihlašovat se nemusí.</p>
         </div>
       </section>
 

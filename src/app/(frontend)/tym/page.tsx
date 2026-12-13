@@ -129,7 +129,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="grid g2">
         <div className="card" id="tridy">
           <h2>Podle škol a tříd</h2>
-          <p className="small muted">Číslo = kolik hráčů hru dohrálo, barva jako u procent (tmavě zelená = všichni). Kruh = jejich průměrné skóre.</p>
+          <p className="small muted">Pod třídou je, kolik hráčů z kolika hru dohrálo (barva jako u procent). Kruh = průměrné skóre těch, kdo dohráli.</p>
           <ul className="skupiny">
             {[...skupiny.entries()]
               .sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs')))
@@ -142,12 +142,12 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
                     <div>
                       {skola && <div className="small muted">{skola}</div>}
                       <strong className="sk-nazev">{trida}</strong>
-                    </div>
-                    <div className={`dohr ${pasmoSkore(podil, kroky.pasma as Pasmo[])?.barva ?? ''}`} aria-label={`Dohrálo ${d.length} z ${hs.length}`}>
-                      <b>
-                        {d.length} z {hs.length}
-                      </b>
-                      <small>{d.length === hs.length ? 'dohráli všichni' : 'dohrálo'}</small>
+                      <p className="dohr-radek">
+                        {d.length === hs.length ? 'Dohráli všichni' : 'Hru dohrálo'}{' '}
+                        <b className={`dohr-n ${pasmoSkore(podil, kroky.pasma as Pasmo[])?.barva ?? ''}`}>
+                          {d.length}/{hs.length}
+                        </b>
+                      </p>
                     </div>
                     <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />
                   </li>

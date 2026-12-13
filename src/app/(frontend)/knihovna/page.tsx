@@ -240,27 +240,32 @@ export default async function KnihovnaPage() {
       <section className="card stack">
         <h2>Kolik z kolika dohrálo (přehled týmu)</h2>
         <p className="small muted">
-          Místo pruhu číslo. Barva jako u procent: tmavě zelená = dohráli všichni nebo skoro všichni, žlutá a oranžová = hodně jich ještě nedohrálo.{' '}
+          Pod názvem třídy věta „Hru dohrálo 8/10“, bez rámečku. Číslo má barvu jako u procent: tmavě zelená = dohráli všichni nebo skoro všichni, žlutá a oranžová = hodně jich ještě nedohrálo.{' '}
           <Puvod manual={false} />
         </p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <ul className="skupiny" style={{ maxWidth: 420 }}>
           {[
-            [9, 9],
-            [8, 10],
-            [3, 5],
-            [2, 6],
-          ].map(([d, c]) => {
-            const p = VYCHOZI_PASMA.find((x) => Math.round((d / c) * 100) >= x.odSkore)
+            ['3.A', 9, 9],
+            ['2.B', 8, 10],
+            ['1.C', 3, 5],
+            ['4.A', 2, 6],
+          ].map(([t, d, c]) => {
+            const p = VYCHOZI_PASMA.find((x) => Math.round(((d as number) / (c as number)) * 100) >= x.odSkore)
             return (
-              <div key={`${d}-${c}`} className={`dohr ${p?.barva ?? ''}`}>
-                <b>
-                  {d} z {c}
-                </b>
-                <small>{d === c ? 'dohráli všichni' : 'dohrálo'}</small>
-              </div>
+              <li key={t as string} className="skupina" style={{ gridTemplateColumns: '1fr' }}>
+                <div>
+                  <strong className="sk-nazev">Třída {t}</strong>
+                  <p className="dohr-radek">
+                    {d === c ? 'Dohráli všichni' : 'Hru dohrálo'}{' '}
+                    <b className={`dohr-n ${p?.barva ?? ''}`}>
+                      {d}/{c}
+                    </b>
+                  </p>
+                </div>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </section>
 
       <section className="card stack">

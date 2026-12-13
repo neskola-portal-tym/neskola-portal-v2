@@ -272,3 +272,28 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .doporuceni .dop-zabalit{display:none}
 .doporuceni[open] .dop-zabalit{display:inline;visibility:visible}
 .doporuceni[open] .dop-rozbalit{display:none}
+
+
+/* ===== Doplňky 2: FAQ zeleně, popisky sekcí, nabídka Zobrazit jako, hover ===== */
+.faq{background:var(--soft)}
+.faq details{border-top-color:light-dark(#d5e6c8,#38452f)}
+.kicker{margin:0 0 4px;font:700 13px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gink)}
+.note h3{margin:0 0 6px}
+.note textarea{background:var(--card)}
+.doporuceni summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:700px){.radar-karta{padding-inline:46px}}
+.nav-menu{position:relative;outline:0}
+.nav-menu>button::after{content:""}
+.nav-menu-list{display:none;position:absolute;right:0;top:100%;min-width:280px;max-width:86vw;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:30;text-align:left}
+.nav-menu:hover .nav-menu-list,.nav-menu:focus-within .nav-menu-list{display:block}
+.nav-menu-nadpis{margin:6px 10px 2px;font:700 12px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.nav .nav-menu-list a{display:block;padding:8px 10px;border-radius:8px;font:500 15px "IBM Plex Sans",sans-serif}
+.nav .nav-menu-list a:hover{background:var(--soft);color:var(--gink)}
+.btn{transition:transform .15s,filter .15s}
+@media(hover:hover){
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.nav>a:hover,.nav>button:hover,.nav-menu>button:hover{color:var(--gink)}
+.lnk:hover{background:var(--soft)}
+.faq summary:hover,.doporuceni summary:hover{color:var(--g)}
+.skupina:hover{background:var(--soft)}
+}

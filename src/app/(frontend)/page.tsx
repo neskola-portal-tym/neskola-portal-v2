@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import type { KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
 import { Radar } from './components/Radar'
+import { Psani } from './components/Psani'
 import { Znacka } from './components/Znacka'
 
 export const dynamic = 'force-dynamic'
@@ -28,9 +29,13 @@ export default async function HomePage() {
       <section className="domov-hero">
         <div>
           <Znacka text="vysledky_hry" />
-          <h1>Výsledky náborové hry</h1>
-          <p className="lead">Mapa silných stránek z náborové hry IT NeŠkoly. Ukazujeme, co komu jde, ne kdo je nejlepší.</p>
-          <p className="lead">Žádný žebříček a žádná známka. Jen přehled toho, v čem jsou žáci dobří.</p>
+          <h1><Psani text="Výsledky náborové hry" /></h1>
+          <p className="lead">
+            Mapa <strong className="vez">silných stránek</strong> z náborové hry IT NeŠkoly. Ukazujeme, <strong className="vez">co komu jde</strong>, ne kdo je nejlepší.
+          </p>
+          <p className="lead">
+            <strong className="vez">Žádný žebříček</strong> a žádná známka. Jen přehled toho, v čem jsou žáci dobří.
+          </p>
           <p className="small muted" style={{ margin: '8px 0 0' }}>
             Přihlášení je pro učitele a tým IT NeŠkoly. Studenti otevírají svůj výsledek odkazem z e-mailu.
           </p>

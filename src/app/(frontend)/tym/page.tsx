@@ -1,6 +1,6 @@
 /**
  * /tym — přehled náboru pro tým IT NeŠkoly. Jen souhrnná čísla, žádný žebříček.
- * V demo režimu navíc náhled „Zobrazit jako student / učitel“ se štítkem SIMULACE.
+ * V demo režimu navíc náhled „Zobrazit jako student / učitel“.
  */
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -9,6 +9,7 @@ import { KOMPETENCE_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import type { Hraci, Vysledky } from '@/payload-types'
 import { HledatHrace, type HracRadek } from '../components/HledatHrace'
+import { Faq } from '../components/Faq'
 import { KopirovatOdkaz } from '../components/KopirovatOdkaz'
 import { Kruh } from '../components/Kruh'
 
@@ -58,18 +59,51 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
     KOMPETENCE_KLICE.map((k) => [k, prumer(dohrane.map((h) => vysledekHrace.get(h.id)?.kompetence?.[k]?.skore))]),
   ) as Record<KompetenceKlic, number | null>
 
+  const podilDohralo = hraci.length ? Math.round((dohrane.length / hraci.length) * 100) : 0
+  const nedohralo = hraci.length - dohrane.length
+  const poradi = KOMPETENCE_KLICE.filter((k) => typeof kompetenceVsech[k] === 'number').sort((a, b) => (kompetenceVsech[b] ?? 0) - (kompetenceVsech[a] ?? 0))
+  const nejsilnejsi = poradi[0]
+  const nejslabsi = poradi.length > 1 ? poradi[poradi.length - 1] : undefined
+
   return (
     <div className="stack">
-    {/* ===== HERO: nadpis, CSV, čísla, hledání hráčů ===== */}
-      <section>
-        <div className="bar" />
-        <h1>Jak si vede nábor</h1>
-        <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
-        <p style={{ margin: '16px 0 0' }}>
-          <a className="btn" href="/tym/export">
-            Stáhnout tabulku (CSV)
-          </a>
-        </p>
+      {/* ===== HERO: nadpis, CSV a panel „Nábor v kostce“ ===== */}
+      <section className="tym-hero">
+        <div>
+          <div className="bar" />
+          <h1>Jak si vede nábor</h1>
+          <p className="lead">Souhrn všech hráčů. Jen součty a průměry, žádné pořadí jednotlivců.</p>
+          <p style={{ margin: '16px 0 0' }}>
+            <a className="btn" href="/tym/export">
+              Stáhnout tabulku (CSV)
+            </a>
+          </p>
+        </div>
+        <aside className="card tym-panel" aria-label="Nábor v kostce">
+          <p className="small muted" style={{ margin: 0 }}>Nábor v kostce</p>
+          <div className="tym-panel-n">{podilDohralo} %</div>
+          <p style={{ margin: '0 0 12px' }}>hráčů hru dohrálo ({dohrane.length} z {hraci.length})</p>
+          <div className="track" role="img" aria-label={`Dohrálo ${podilDohralo} %`}>
+            <div className="fill" style={{ width: `${podilDohralo}%`, background: 'var(--brand)' }} />
+          </div>
+          <ul className="tym-panel-seznam">
+            {nedohralo > 0 && (
+              <li>
+                <strong>{nedohralo}</strong> hráčů ještě nedohrálo. Připomenout jim hru je nejrychlejší cesta, jak zvýšit počet dohraných.
+              </li>
+            )}
+            {nejsilnejsi && (
+              <li>
+                Nejsilnější kompetence hráčů: <strong>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</strong> ({kompetenceVsech[nejsilnejsi]} %)
+              </li>
+            )}
+            {nejslabsi && (
+              <li>
+                Největší prostor k růstu: <strong>{K[nejslabsi]?.nazev ?? nejslabsi}</strong> ({kompetenceVsech[nejslabsi]} %)
+              </li>
+            )}
+          </ul>
+        </aside>
       </section>
 
       <div className="grid g4">
@@ -139,9 +173,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       </section>
 
       <section className="card" id="ucitel">
-        <h2>
-          Zobrazit jako učitel <span className="tag">SIMULACE</span>
-        </h2>
+        <h2>Zobrazit jako učitel</h2>
         {DEMO_MODE ? (
           <div className="demo">
             {ucitelR.docs.map((u) => (
@@ -157,9 +189,34 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           </p>
         )}
       </section>
+
+      <Faq polozky={FAQ_TYM} />
     </div>
   )
 }
+
+const FAQ_TYM = [
+  {
+    otazka: 'Jak vydám hráči nový odkaz?',
+    odpoved: 'V kartě „Najít hráče“ vyhledejte přezdívku, třídu nebo stav a u hráče klikněte na „Nový odkaz“. Starý odkaz přestane platit a nový si zkopírujete a pošlete škole nebo učiteli.',
+  },
+  {
+    otazka: 'Co když chce učitel poslat odkaz žákovi, který hru nedohrál?',
+    odpoved: 'Učitel nevidí jména ani odkazy, jen počet nedohraných. Napíše vám přes kontakt v patičce a vy vydáte nový odkaz konkrétnímu hráči.',
+  },
+  {
+    otazka: 'Jak vidím, co vidí student nebo učitel?',
+    odpoved: 'V demo režimu u hráče klikněte na „Zobrazit hráče“. Pohled učitele otevřete v kartě „Zobrazit jako učitel“ dole.',
+  },
+  {
+    otazka: 'Proč tu není žebříček hráčů?',
+    odpoved: 'Výsledky jsou mapa silných stránek, ne soutěž. Vidíte jen součty, průměry a pásma, nikdy pořadí jednotlivců.',
+  },
+  {
+    otazka: 'Co obsahuje CSV tabulka?',
+    odpoved: 'Pro každou školu a třídu počet hráčů, kolik jich dohrálo, průměrné skóre a průměry kompetencí. Bez jmen a odkazů. U malých tříd je „málo dat“.',
+  },
+]
 
 function nazevSkoly(h: Hraci) {
   return typeof h.skola === 'object' && h.skola ? h.skola.nazev : ''

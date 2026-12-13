@@ -210,9 +210,9 @@ function nazevTridy(h: Hraci) {
 
 function Kpi({ n, l }: { n: number; l: string }) {
   return (
-    <div className="card kpi">
-      <div className="n">{n}</div>
-      <div className="l">{l}</div>
+    <div className="card ukazatel">
+      <p className="uk-stitek">{l}</p>
+      <p className="uk-hodnota">{n}</p>
     </div>
   )
 }

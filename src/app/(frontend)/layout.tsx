@@ -91,36 +91,53 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="paticka" id="kontakt">
             <div className="wrap paticka-grid">
               <div className="paticka-hlavni">
-                <h2>Potřebujete pomoct?</h2>
+                <p className="paticka-nad">Jsme tu pro vás</p>
+                <h2>
+                  Potřebujete <span>pomoct?</span>
+                </h2>
                 <p>Ztratil se odkaz, nefunguje, nebo máte dotaz k výsledku? Napište týmu IT NeŠkoly. Vydáme nový odkaz a vysvětlíme, co čísla znamenají.</p>
               </div>
               {(KONTAKT.email || KONTAKT.telefon || KONTAKT.web) && (
                 <ul className="paticka-kontakty">
                   {KONTAKT.email && (
                     <li>
-                      <span>E-mail</span>
-                      <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
+                      <span className="pk-ikona" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                      </span>
+                      <span className="pk-text">
+                        <span>Napište e-mail</span>
+                        <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
+                      </span>
                     </li>
                   )}
                   {KONTAKT.telefon && (
                     <li>
-                      <span>Telefon</span>
-                      <a href={`tel:${KONTAKT.telefon.replace(/\s/g, '')}`}>{KONTAKT.telefon}</a>
+                      <span className="pk-ikona" aria-hidden="true">☎</span>
+                      <span className="pk-text">
+                        <span>Zavolejte</span>
+                        <a href={`tel:${KONTAKT.telefon.replace(/\s/g, '')}`}>{KONTAKT.telefon}</a>
+                      </span>
                     </li>
                   )}
                   {KONTAKT.web && (
                     <li>
-                      <span>Web</span>
-                      <a href={KONTAKT.web} target="_blank" rel="noopener noreferrer">
-                        {KONTAKT.web.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                      </a>
+                      <span className="pk-ikona" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>
+                      </span>
+                      <span className="pk-text">
+                        <span>Bootcamp a kurzy</span>
+                        <a href={KONTAKT.web} target="_blank" rel="noopener noreferrer">
+                          {KONTAKT.web.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                        </a>
+                      </span>
                     </li>
                   )}
                 </ul>
               )}
             </div>
             <div className="wrap paticka-dole">
-              <span>Výsledky slouží jako mapa silných stránek, ne jako hodnocení. Žádný žebříček.</span>
+              <img src="/logo-itneskola-negativ.svg" alt="IT NeŠkola" width={132} height={34} />
+              <span>Mapa silných stránek, ne hodnocení. Žádný žebříček.</span>
               {user?.role === 'tym' && <Link href="/knihovna">Knihovna komponent</Link>}
             </div>
           </div>

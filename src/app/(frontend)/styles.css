@@ -541,3 +541,83 @@ footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
 .tym-panel-nadpis{margin:0;font:700 14px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gink)}
 .tym-panel-pocet{margin:0;color:var(--mute)}
 .hero-sekce .card strong,.tym-hero .card strong,.hero-sekce .dalsi li strong,.domov-radar strong,.vstup-karta strong{color:light-dark(#3f7a1f,#9fd679)}
+/* ===== Doplňky 12: hravější vzhled (úvod učitele, ukazatele, pásma, tipy, patička, co dál) ===== */
+/* tučný text v obsahu zeleně (v zelených plochách zůstává světlý) */
+main strong,main b{color:var(--gink)}
+main .btn strong,main .btn b{color:inherit}
+.hero-sekce strong,.domov-hero strong,.tym-hero strong{color:#d4f2b9}
+.hero-sekce .card strong,.tym-hero .card strong{color:light-dark(#3f7a1f,#9fd679)}
+/* úvod učitele a třídy */
+.trida-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px 48px;align-items:center;padding:clamp(24px,4vw,44px)}
+@media(max-width:800px){.trida-hero{grid-template-columns:1fr}}
+.hero-nad{margin:0 0 4px;color:#d4f2b9;font-weight:600}
+.hero-panel{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hero-panel-nadpis{margin:0;font:700 13px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gink)}
+.hero-panel-pod{margin:0;color:var(--mute)}
+.trida-hero::after{display:none}
+/* doporučení: výrazná bílá karta se zeleným okrajem */
+details.doporuceni{background:var(--card);border:2px solid #70b746;border-left-width:8px;border-radius:18px;box-shadow:var(--shadow)}
+details.doporuceni summary{display:flex;align-items:center;gap:16px;padding:18px 22px}
+.dop-ikona{flex:0 0 40px;height:40px;border-radius:50%;background:#70b746;color:#1f3a0e;display:grid;place-items:center;font:700 22px/1 "Roboto Condensed",sans-serif}
+.dop-nadpis{flex:1;font:700 21px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
+.dop-nadpis small{display:block;font:400 14px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:2px}
+.dop-rozbalit,.dop-zabalit{background:var(--soft);color:var(--gink)!important;border-radius:99px;padding:6px 14px;font-weight:700}
+/* ukazatele (místo starých KPI) */
+.ukazatel{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-top:6px solid #70b746}
+.ukazatel::before,.ukazatel::after{display:none!important}
+.uk-stitek{margin:0;font:700 13px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.uk-hodnota{margin:0;font:700 clamp(34px,4vw,46px)/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
+.uk-pod{margin:0;font-size:14px;color:var(--mute)}
+.ukazatel.top{border-top-color:#2f5f17}.ukazatel.ok{border-top-color:#70b746}.ukazatel.mid{border-top-color:#e2b33a}.ukazatel.dev{border-top-color:#e8854a}
+.ukazatel.mid .uk-hodnota{color:light-dark(#7a5b00,#f0d27a)}.ukazatel.dev .uk-hodnota{color:light-dark(#9b4a08,#f0b45c)}
+.uk-tecky{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.uk-tecky i{width:12px;height:12px;border-radius:50%;background:light-dark(#e3e5df,#444)}
+.uk-tecky i.plna{background:#70b746}
+/* rozložení pásem jako dlaždice s tečkami */
+.pasma-dlazdice{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.pasma-dlazdice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pd{display:flex;flex-direction:column;gap:2px;border-radius:18px;padding:16px 18px}
+.pd.top{background:light-dark(#dfeccf,#243a18)}.pd.ok{background:light-dark(#eaf5df,#26361c)}.pd.mid{background:light-dark(#fbf0cf,#3a3216)}.pd.dev{background:light-dark(#fde3d2,#3b2515)}
+.pd-n{font:700 44px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+.pd.top .pd-n{color:light-dark(#2f5f17,#b9e39a)}.pd.ok .pd-n{color:light-dark(#3f7a1f,#9fd679)}.pd.mid .pd-n{color:light-dark(#7a5b00,#f0d27a)}.pd.dev .pd-n{color:light-dark(#9b4a08,#f0b45c)}
+.pd-z{font-size:14px;color:var(--mute)}
+.pd-nazev{font-weight:700;margin-top:6px;color:var(--ink)}
+.pd-tecky{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:14px}
+.pd-tecky i{width:14px;height:14px;border-radius:50%}
+.k-cemu{margin:16px 0 0;background:var(--soft);border-radius:14px;padding:14px 18px}
+.dov-label{display:block;font:700 12px/1.3 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gink);margin-bottom:4px}
+/* čím vyniká / co posílit: karty místo hustého seznamu */
+.dov-tipy{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dov-tipy li{background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px rgba(40,60,25,.06)}
+.dov-hlava{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dov-hlava strong{font:700 19px/1.2 "Roboto Condensed","Arial Narrow",sans-serif}
+.dov-tipy p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.5}
+.dov-tipy.rozvoj .dov-hlava strong,.dov-tipy.rozvoj .dov-label{color:light-dark(#9b4a08,#f0b45c)}
+.chip.ok{background:light-dark(#e3f0d6,#2a3b20);color:light-dark(#33691a,#9fd679)}
+.chip.dev{background:light-dark(#fde3d2,#3b2515);color:light-dark(#9b4a08,#f0b45c)}
+.chip{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.citat{margin:10px 0 0;padding:10px 16px;border-left:5px solid #70b746;background:var(--card);border-radius:0 12px 12px 0;font-style:italic;color:var(--ink)}
+.citat.rozvoj{border-left-color:#e8854a}
+/* co tě čeká dál */
+.dal-cesta h2{margin-bottom:14px}
+.dal-kroky{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.dal-kroky{grid-template-columns:1fr}}
+.dal-kroky li{position:relative;background:var(--card);border-radius:18px;padding:20px 20px 18px;box-shadow:var(--shadow);border-top:6px solid #70b746}
+.dal-kroky h3{margin:8px 0 4px}
+.dal-kroky p{margin:0;color:var(--mute)}
+.dal-cislo{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#70b746;color:#1f3a0e;font:700 20px/1 "Roboto Condensed",sans-serif}
+/* patička */
+.paticka{background:linear-gradient(160deg,#353535 0%,#404040 55%,#2f3a29 100%)!important}
+.paticka-nad{margin:0 0 6px;font:700 13px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fd679}
+.paticka-hlavni h2{font-size:clamp(32px,4vw,46px)}
+.paticka-hlavni h2 span{color:#9fd679}
+.paticka-kontakty li{display:flex!important;align-items:center;gap:14px;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14);border-radius:18px!important;padding:14px 18px!important;transition:transform .2s,background .2s}
+.paticka-kontakty li:hover{transform:translateY(-2px);background:rgba(112,183,70,.16)!important}
+.pk-ikona{flex:0 0 44px;height:44px;border-radius:50%;background:#70b746;color:#1f3a0e;display:grid;place-items:center}
+.pk-text{display:flex;flex-direction:column;gap:2px}
+.pk-text>span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.paticka-dole{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.paticka-dole img{height:30px;width:auto}
+.paticka-dole span{flex:1}
+.pk-text a{text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:600}
+main .cta strong,main .cta b{color:#9fd679}

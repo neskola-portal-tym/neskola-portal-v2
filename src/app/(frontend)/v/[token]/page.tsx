@@ -29,7 +29,7 @@ import { Znacka } from '../../components/Znacka'
 import { ZvyrazniVetu } from '../../components/ZvyrazniVetu'
 import { Odznaky } from '../../components/Odznaky'
 import { odznakyHrace } from '@/lib/odznaky'
-import { HRA_ODKAZ } from '@/lib/kontakt'
+import { HRA_ODKAZ, DALSI_KOLO, PRAXE_FIRMY } from '@/lib/kontakt'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -363,6 +363,40 @@ export default async function StudentPage({
           ))}
         </div>
       </section>
+
+      {/* ===== E2) CO TĚ ČEKÁ DÁL: bootcamp, druhé kolo hry, praxe ve firmách ===== */}
+      {h.dokonceno && (
+        <section className="dal-cesta" aria-labelledby="dal-nadpis">
+          <h2 id="dal-nadpis">Co tě čeká dál</h2>
+          <ol className="dal-kroky">
+            <li>
+              <span className="dal-cislo">1</span>
+              <h3>Bootcamp IT NeŠkoly</h3>
+              <p>Vyzkoušíš si IT naživo, bez známek a testů.</p>
+            </li>
+            <li>
+              <span className="dal-cislo">2</span>
+              <h3>Druhé kolo hry{DALSI_KOLO.termin ? ` (${DALSI_KOLO.termin})` : ''}</h3>
+              <p>{DALSI_KOLO.popis}</p>
+            </li>
+            <li>
+              <span className="dal-cislo">3</span>
+              <h3>Praxe ve firmách</h3>
+              <p>
+                {PRAXE_FIRMY.popis}
+                {PRAXE_FIRMY.odkaz && (
+                  <>
+                    {' '}
+                    <a href={PRAXE_FIRMY.odkaz} target="_blank" rel="noopener noreferrer">
+                      Které firmy?
+                    </a>
+                  </>
+                )}
+              </p>
+            </li>
+          </ol>
+        </section>
+      )}
 
       {/* ===== F) ŠEDÁ VÝZVA IT NEŠKOLY: tmavý blok, úplně dole, odkaz z /admin → Další kroky ===== */}
       {h.dokonceno ? (

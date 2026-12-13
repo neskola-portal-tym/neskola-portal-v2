@@ -98,7 +98,7 @@ export default async function HomePage() {
       {DEMO_MODE && (
         <p className="note">
           Vyzkoušejte si to: přihlaste se jako tým a v části <strong>Hráči</strong> klikněte u hráče na <strong>Zobrazit</strong>. Uvidíte pohled studenta,
-          a pod <strong>Zobrazit jako učitel</strong> i pohled učitele.
+          a v horní nabídce <strong>Zobrazit jako</strong> i pohled učitele.
         </p>
       )}
     </div>

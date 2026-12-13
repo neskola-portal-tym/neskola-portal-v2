@@ -297,3 +297,11 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .faq summary:hover,.doporuceni summary:hover{color:var(--g)}
 .skupina:hover{background:var(--soft)}
 }
+
+
+/* ===== Doplňky 3: odznaky ===== */
+.odznaky{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.odznaky li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px}
+.odznak-ikona{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#16260c;font-size:22px}
+
+

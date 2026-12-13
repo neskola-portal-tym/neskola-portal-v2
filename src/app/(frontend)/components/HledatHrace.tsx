@@ -31,7 +31,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
   const zobrazene = nalezeni.slice(0, MAX)
 
   return (
-    <section className="card" id="hraci">
+    <section className="card filtr-hracu" id="hraci">
       <h2>Najít hráče</h2>
       <div className="grid g3">
         <div>
@@ -117,7 +117,6 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
           )}
         </>
       )}
-      {demo && filtrovano && <p className="small muted" style={{ margin: '10px 0 0' }}>„Zobrazit jako“ otevře stránku studenta se štítkem SIMULACE.</p>}
     </section>
   )
 }

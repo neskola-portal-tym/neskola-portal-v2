@@ -4,7 +4,9 @@ import { BARVY_PASEM, type Odpadani, type Pasmo, type SouhrnSkoly, type SouhrnTr
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
 import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
+import { Faq } from './Faq'
 import { Pruhy } from './Pruhy'
+import { Radar } from './Radar'
 import { Kruh } from './Kruh'
 
 type Props = {
@@ -18,9 +20,32 @@ type Props = {
   rozlozeni?: RozlozeniPasma | null
   /** Odkaz na bootcamp IT NeŠkoly (z /admin → Další kroky); bez něj se tlačítko neukáže. */
   bootcampOdkaz?: string | null
-  /** Demo režim: u odkazu se ukáže štítek SIMULACE. */
+  /** Nepoužito (štítek SIMULACE je jen v horní liště), nechává se kvůli stávajícím stránkám. */
   demo?: boolean
 }
+
+const FAQ_UCITEL = [
+  {
+    otazka: 'Co znamenají pásma (Výjimečná silná stránka, Silná stránka…)?',
+    odpoved: 'Pásmo říká, kde se výsledek nachází na stupnici 0 až 100 %. Slouží jako mapa, kde má žák nebo třída své silné stránky a kde prostor k růstu. Není to známka a není to pořadí.',
+  },
+  {
+    otazka: 'Proč nevidím jména a výsledky jednotlivých žáků?',
+    odpoved: 'Jednotlivé výsledky patří žákovi: každý má vlastní odkaz v e-mailu. Vám ukazujeme jen souhrn třídy, a to až od několika hráčů, aby se z čísel nedalo poznat, kdo je kdo.',
+  },
+  {
+    otazka: 'Proč se u třídy píše „Málo dat“?',
+    odpoved: 'Souhrn ukazujeme od pěti žáků, kteří hru dohráli. U menší skupiny by se z průměru dal poznat konkrétní žák. Až hru dohraje víc žáků, souhrn se ukáže sám.',
+  },
+  {
+    otazka: 'Jak mám s výsledky pracovat?',
+    odpoved: 'Rozbalte nahoře „Doporučení“. Najdete tam konkrétní kroky pro třídnickou hodinu a tipy, jak navázat na silné stránky třídy.',
+  },
+  {
+    otazka: 'Může učitel poslat žákovi nový odkaz?',
+    odpoved: 'Ne. Odkaz otevírá osobní výsledek žáka, proto ho vydává jen tým IT NeŠkoly. Stačí napsat přes kontakt dole.',
+  },
+]
 
 /** Karta třídy v přehledu učitele. Pod prahem jen „málo dat“, žádná čísla. */
 export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; skola?: string | null; souhrn: SouhrnTridy; odkaz: string }) {
@@ -54,7 +79,7 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
 }
 
 /** Detail třídy: průměry za třídu proti průměru všech hráčů + tipy k interpretaci. */
-export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni, bootcampOdkaz, demo }: Props) {
+export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni, bootcampOdkaz }: Props) {
   if (souhrn.stav !== 'ok') {
     return (
       <div className="stack">
@@ -73,6 +98,16 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
   const serazene = [...KOMPETENCE_KLICE].sort((a, b) => (souhrn.kompetence[b] ?? 0) - (souhrn.kompetence[a] ?? 0))
   const silna = serazene[0]
   const rozvoj = serazene[serazene.length - 1]
+  const nedohralo = souhrn.pocetHracu - souhrn.pocetDohralo
+  // Rozdíl třídy proti průměru všech hráčů v procentních bodech (jen když máme obě čísla)
+  const rozdily = KOMPETENCE_KLICE.flatMap((k) => {
+    const a = souhrn.kompetence[k]
+    const b = prumer.kompetence[k]
+    return typeof a === 'number' && typeof b === 'number' ? [{ k, d: Math.round(a - b) }] : []
+  })
+  const vynika = rozdily.filter((r) => r.d >= 3).sort((a, b) => b.d - a.d)
+  const poslit = rozdily.filter((r) => r.d <= -3).sort((a, b) => a.d - b.d)
+  const popisky = Object.fromEntries(KOMPETENCE_KLICE.map((k) => [k, K[k]?.nazev ?? k])) as Record<KompetenceKlic, string>
 
   return (
     <div className="stack">
@@ -109,16 +144,70 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       {/* Graf pásem: kolik žáků je v jakém pásmu (jen počty, bez jmen) */}
       {rozlozeni && rozlozeni.some((p) => p.pocet > 0) && <RozlozeniGraf rozlozeni={rozlozeni} />}
 
-      <section className="card">
-        <h2>V čem je třída silná</h2>
-        <p className="muted small">Průměr třídy. Čárka je průměr všech hráčů. Počítá se jen z těch, kdo hru dohráli.</p>
-        <Pruhy
-          pasma={pasma}
-          legendaJa="Průměr třídy"
-          legendaPrumer="Průměr všech hráčů"
-          radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
-        />
+      <section className="grid g2">
+        <div className="card">
+          <h2>V čem je třída silná</h2>
+          <p className="muted small">Průměr třídy. Čárka je průměr všech hráčů. Počítá se jen z těch, kdo hru dohráli.</p>
+          <Pruhy
+            pasma={pasma}
+            legendaJa="Průměr třídy"
+            legendaPrumer="Průměr všech hráčů"
+            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
+          />
+        </div>
+        <div className="card">
+          <h2>Profil třídy</h2>
+          <p className="muted small">Zelená plocha je třída, čárkovaná čára průměr všech hráčů. Na první pohled vidíte, kde se třída od ostatních liší.</p>
+          <Radar
+            popis="Paprskový graf kompetencí třídy"
+            popisky={popisky}
+            rady={[
+              { trida: 'prumer', hodnoty: prumer.kompetence },
+              { trida: 'ja', hodnoty: souhrn.kompetence },
+            ]}
+          />
+          <div className="legend">
+            <span><i className="me" />třída</span>
+            <span><i className="av" />průměr všech hráčů</span>
+          </div>
+        </div>
       </section>
+
+      {(vynika.length > 0 || poslit.length > 0) && (
+        <section className="grid g2">
+          <div className="tipbox">
+            <h3>Čím třída vyniká</h3>
+            {vynika.length === 0 ? (
+              <p style={{ margin: 0 }}>Žádná oblast se výrazně nevymyká nad průměr všech hráčů.</p>
+            ) : (
+              <ul className="kroky">
+                {vynika.map((r) => (
+                  <li key={r.k}>
+                    <strong>{K[r.k]?.nazev ?? r.k}</strong> (o {r.d} b. nad průměrem)
+                    {K[r.k]?.kroky?.[0]?.text && <> Na čem stavět: {K[r.k].kroky?.[0]?.text}</>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="tipbox">
+            <h3>Co by pomohlo posílit</h3>
+            {poslit.length === 0 ? (
+              <p style={{ margin: 0 }}>Žádná oblast výrazně nezaostává za průměrem všech hráčů.</p>
+            ) : (
+              <ul className="kroky">
+                {poslit.map((r) => (
+                  <li key={r.k}>
+                    <strong>{K[r.k]?.nazev ?? r.k}</strong> (o {Math.abs(r.d)} b. pod průměrem)
+                    {K[r.k]?.kroky?.[0]?.text && <> Co zkusit: {K[r.k].kroky?.[0]?.text}</>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="small muted" style={{ margin: '8px 0 0' }}>b. = procentní body. Rozdíl do 3 b. neřešíme, je v běžné odchylce.</p>
+          </div>
+        </section>
+      )}
 
       <section className="grid g2">
         <div className="tipbox">
@@ -137,6 +226,22 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
 
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
+      {nedohralo > 0 && (
+        <section className="tipbox">
+          <h3>Co s žáky, kteří hru nedohráli?</h3>
+          <p style={{ margin: '0 0 8px' }}>
+            Ze třídy hru ještě nedohrálo {nedohralo} {nedohralo === 1 ? 'žák' : nedohralo < 5 ? 'žáci' : 'žáků'}. Kdo to je, nevidíte. Je to záměr kvůli soukromí.
+          </p>
+          <ul className="kroky">
+            <li>Připomeňte hru celé třídě. Každý žák má svůj odkaz v e-mailu, osloveného není potřeba hledat.</li>
+            <li>Dejte třídě chvíli v hodině. Hra se dá dohrát na mobilu a nejvíc žáků končí v části „Kde žáci odpadají“ výše.</li>
+            <li>Kdo odkaz ztratil, napíše týmu IT NeŠkoly přes <a href="#kontakt">kontakt dole</a>. Vydáme mu nový.</li>
+          </ul>
+        </section>
+      )}
+
+      <Faq polozky={FAQ_UCITEL} />
+
       {/* Šedá výzva: co dál se třídou + kontakt na IT NeŠkolu (odkaz z /admin → Další kroky) */}
       <aside className="cta" id="co-dal">
         <h2>Co dál se třídou?</h2>
@@ -149,7 +254,6 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
             <a className="btn light" href={bootcampOdkaz} target="_blank" rel="noopener noreferrer">
               Podívat se na IT NeŠkolu
             </a>
-            {demo && <span className="tag">SIMULACE</span>}
           </p>
         )}
         {(KONTAKT.email || KONTAKT.telefon) && (
@@ -176,11 +280,12 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
 /** Pruh rozdělený na pásma: kolik žáků třídy je ve kterém pásmu celkového skóre. Jen počty. */
 function RozlozeniGraf({ rozlozeni }: { rozlozeni: RozlozeniPasma }) {
   const celkem = rozlozeni.reduce((s, p) => s + p.pocet, 0)
+  const nizsi = rozlozeni.slice(2).reduce((s, p) => s + p.pocet, 0)
   const zak = (n: number) => (n === 1 ? 'žák' : n >= 2 && n <= 4 ? 'žáci' : 'žáků')
   return (
     <section className="card">
       <h2>Jak jsou na tom žáci</h2>
-      <p className="muted small">Kolik žáků třídy spadá do kterého pásma celkového skóre. Ukazujeme jen počty, žádná jména.</p>
+      <p className="muted small">Kolik žáků třídy spadá do kterého pásma celkového skóre. Ukazujeme jen počty, žádná jména. Pásmo říká, kde se žák se svým výsledkem nachází. Není to známka ani pořadí.</p>
       <div className="pasma-bar" role="img" aria-label={rozlozeni.map((p) => `${p.nazev}: ${p.pocet} ${zak(p.pocet)}`).join(', ')}>
         {rozlozeni
           .filter((p) => p.pocet > 0)
@@ -199,6 +304,12 @@ function RozlozeniGraf({ rozlozeni }: { rozlozeni: RozlozeniPasma }) {
         ))}
       </ul>
       <p className="muted small" style={{ margin: '10px 0 0' }}>Celkem {celkem} {zak(celkem)}, kteří hru dohráli.</p>
+      <p style={{ margin: '12px 0 0' }}>
+        <strong>K čemu to je:</strong>{' '}
+        {nizsi * 2 >= celkem
+          ? 'Většina žáků je v nižších pásmech. Vyplatí se věnovat třídě čas a ukázat jim, že rozvoj je normální: u většiny z nich jde o začátek, ne o limit.'
+          : 'Většina žáků je v silnějších pásmech. Můžete na tom stavět: povzbuďte je, ať své silné stránky využijí třeba v projektu, a nasměrujte je dál.'}
+      </p>
     </section>
   )
 }
@@ -209,7 +320,8 @@ function Doporuceni({ silna, rozvoj, otevrene = false }: { silna?: { nazev: stri
     <details className="doporuceni" id="doporuceni" open={otevrene}>
       <summary>
         <span>Doporučení: jak s výsledky pracovat</span>
-        <span className="small muted">rozbalit</span>
+        <span className="small muted dop-rozbalit">rozbalit ▾</span>
+        <span className="small muted dop-zabalit">zabalit ▴</span>
       </summary>
       <div className="doporuceni-obsah">
         {(silna?.krok || rozvoj?.krok) && (
@@ -306,7 +418,7 @@ export function KartaSkoly({ nazev, souhrn }: { nazev: string; souhrn: SouhrnSko
         </div>
       ) : souhrn.stav === 'malo-dat' && souhrn.duvod === 'dopocitani' ? (
         <p className="note" style={{ margin: 0 }}>
-          <strong>Souhrn školy neukazujeme.</strong> Mimo třídy se souhrnem je ve škole jen pár hráčů. Z rozdílu mezi školou a třídami by šlo spočítat jejich výsledky.
+          <strong>Souhrn celé školy zatím neukazujeme.</strong> Mimo třídy, které už mají souhrn, je ve škole jen pár hráčů. Kdybychom ukázali výsledek celé školy, šlo by od něj odečíst výsledky tříd a dopočítat, jak dopadli ti dva tři žáci mimo ně. Chráníme tak soukromí. Souhrn školy se ukáže, jakmile bude ve škole dost hráčů.
         </p>
       ) : (
         <p className="note" style={{ margin: 0 }}>
@@ -345,6 +457,7 @@ export function PrehledTrid({
           ))}
         </div>
       )}
+      <Faq polozky={FAQ_UCITEL} />
     </div>
   )
 }

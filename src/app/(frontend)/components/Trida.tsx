@@ -238,17 +238,36 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
       {nedohralo > 0 && (
-        <section className="note">
-          <h3>Co s žáky, kteří hru nedohráli?</h3>
-          <p style={{ margin: '0 0 8px' }}>
-            Ze třídy hru ještě nedohrálo {nedohralo} {nedohralo === 1 ? 'žák' : nedohralo < 5 ? 'žáci' : 'žáků'}. Kdo to je, nevidíte. Je to záměr kvůli soukromí.
-          </p>
-          <ul className="kroky">
-            <li>Připomeňte hru celé třídě. Zprávu níže si můžete zkopírovat a poslat. Nikoho tím nevyzdvihujete.</li>
-            <li>Dejte třídě chvíli v hodině. Nejvíc žáků končí v části „Kde žáci odpadají“ výše.</li>
-            <li>Kdo odkaz ze hry ztratil, napíše týmu IT NeŠkoly přes <a href="#kontakt">kontakt dole</a>. Vydáme mu nový.</li>
-          </ul>
-          <PripomenutHru odkaz={HRA_ODKAZ} />
+        <section className="note nedohrali" aria-labelledby="nedohrali-nadpis">
+          <div className="nedohrali-hlava">
+            <span className="nedohrali-n" aria-hidden="true">{nedohralo}</span>
+            <div>
+              <h3 id="nedohrali-nadpis">Co s žáky, kteří hru nedohráli?</h3>
+              <p style={{ margin: 0 }}>
+                Hru ještě nedohrálo <strong>{nedohralo} {nedohralo === 1 ? 'žák' : nedohralo < 5 ? 'žáci' : 'žáků'}</strong> z vaší třídy. Kdo to je, nevidíte.{' '}
+                <strong>Je to záměr kvůli soukromí.</strong>
+              </p>
+            </div>
+          </div>
+          <ol className="kroky-karty">
+            <li>
+              <strong>Připomeňte hru celé třídě.</strong>
+              <span>Použijte hotovou zprávu níže. Nikoho tím nevyzdvihujete.</span>
+            </li>
+            <li>
+              <strong>Dejte třídě chvíli v hodině.</strong>
+              <span>Nejvíc žáků končí v části „Kde žáci odpadají“ výše, tam se hodí pomoct.</span>
+            </li>
+            <li>
+              <strong>Ztracený odkaz řeší tým.</strong>
+              <span>
+                Žák nebo vy napište přes <a href="#kontakt">kontakt dole</a>, vydáme nový.
+              </span>
+            </li>
+          </ol>
+          <div className="nedohrali-zprava">
+            <PripomenutHru odkaz={HRA_ODKAZ} />
+          </div>
         </section>
       )}
 

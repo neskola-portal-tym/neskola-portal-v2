@@ -9,6 +9,7 @@ import { KOMPETENCE_KLICE, type KompetenceKlic } from '@/lib/hra'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import type { Hraci, Vysledky } from '@/payload-types'
 import { HledatHrace, type HracRadek } from '../components/HledatHrace'
+import { KopirovatOdkaz } from '../components/KopirovatOdkaz'
 import { Kruh } from '../components/Kruh'
 
 export const dynamic = 'force-dynamic'
@@ -80,8 +81,11 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
 
       {/* ===== HRÁČI: filtr, Zobrazit jako, nový odkaz (seznam až po zadání filtru) ===== */}
       {novyHrac?.token && (
-        <p className="note">
-          <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
+        <p className="note" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+          <span>
+            <strong>{novyHrac.prezdivka}</strong> má nový odkaz: <code>{`${verejnaAdresa}/v/${novyHrac.token}`}</code>. Starý už neplatí.
+          </span>
+          <KopirovatOdkaz odkaz={`${verejnaAdresa}/v/${novyHrac.token}`} />
         </p>
       )}
       {chyba && <p className="note">Nový odkaz se nepodařilo vydat. Zkus to znovu.</p>}

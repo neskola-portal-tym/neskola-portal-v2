@@ -5,6 +5,8 @@ import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/h
 import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
 import { Faq } from './Faq'
+import { Psani } from './Psani'
+import { ZvyrazniVetu } from './ZvyrazniVetu'
 import { Znacka } from './Znacka'
 import { Pruhy } from './Pruhy'
 import { Radar } from './Radar'
@@ -29,15 +31,15 @@ type Props = {
 const FAQ_UCITEL = [
   {
     otazka: 'Co znamenají pásma (Výjimečná silná stránka, Silná stránka…)?',
-    odpoved: 'Pásmo říká, kde se výsledek nachází na stupnici 0 až 100 %. Slouží jako mapa, kde má žák nebo třída své silné stránky a kde prostor k růstu. Není to známka a není to pořadí.',
+    odpoved: <>Pásmo říká, <strong>kde se výsledek nachází</strong> na stupnici 0 až 100 %. Slouží jako <strong>mapa silných stránek</strong> a prostoru k růstu. Není to známka a není to pořadí.</>,
   },
   {
     otazka: 'Proč nevidím jména a výsledky jednotlivých žáků?',
-    odpoved: 'Jednotlivé výsledky patří žákovi: každý má vlastní odkaz v e-mailu. Vám ukazujeme jen souhrn třídy, a to až od několika hráčů, aby se z čísel nedalo poznat, kdo je kdo.',
+    odpoved: <>Jednotlivé výsledky patří <strong>žákovi</strong>: každý má vlastní odkaz v e-mailu. Vám ukazujeme <strong>jen souhrn třídy</strong>, a to až od několika hráčů, aby se z čísel nedalo poznat, kdo je kdo.</>,
   },
   {
     otazka: 'Proč se u třídy píše „Málo dat“?',
-    odpoved: 'Souhrn ukazujeme od pěti žáků, kteří hru dohráli. U menší skupiny by se z průměru dal poznat konkrétní žák. Až hru dohraje víc žáků, souhrn se ukáže sám.',
+    odpoved: <>Souhrn ukazujeme <strong>od pěti žáků</strong>, kteří hru dohráli. U menší skupiny by se z průměru dal poznat konkrétní žák. Až hru dohraje víc žáků, souhrn se ukáže sám.</>,
   },
   {
     otazka: 'Jak mám s výsledky pracovat?',
@@ -45,7 +47,7 @@ const FAQ_UCITEL = [
   },
   {
     otazka: 'Jak připomenu hru žákům, kteří ji nedohráli?',
-    odpoved: 'Nevidíte, kdo hru nedohrál, a tak je to správně. U třídy najdete hotovou zprávu pro celou třídu, kterou si zkopírujete a pošlete všem.',
+    odpoved: <>Nevidíte, kdo hru nedohrál, a tak je to správně. U třídy najdete <strong>hotovou zprávu pro celou třídu</strong>, kterou si zkopírujete a pošlete všem.</>,
   },
   {
     otazka: 'Může učitel poslat žákovi nový odkaz?',
@@ -92,7 +94,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
         <div>
           <Znacka text={`trida_${nazev.toLowerCase().replace(/[^a-z0-9]/g, '')}`} />
           <p className="muted" style={{ margin: 0 }}>{skola}</p>
-          <h1>Třída {nazev}</h1>
+          <h1><Psani text={`Třída ${nazev}`} /></h1>
         </div>
         <p className="note">
           <strong>Málo dat.</strong> Hru zatím dohrálo méně než {MIN_HRACU_SOUHRN} hráčů, takže souhrn neukazujeme. Z tak malé skupiny by šlo poznat konkrétní žáky.
@@ -120,7 +122,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       <div>
         <Znacka text={`trida_${nazev.toLowerCase().replace(/[^a-z0-9]/g, '')}`} />
         <p className="muted" style={{ margin: 0 }}>{skola}</p>
-        <h1>Třída {nazev}: souhrn výsledků</h1>
+        <h1><Psani text={`Třída ${nazev}: souhrn výsledků`} /></h1>
       </div>
 
       <Doporuceni
@@ -222,13 +224,13 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
         <div className="tipbox">
           <h3>Silná stránka třídy: {K[silna]?.nazev}</h3>
           <p style={{ margin: 0 }}>
-            V průměru třídy vychází nejvýš. Žáci, kterým to jde, si ve výsledku přečtou: „{K[silna]?.silnaStranka}“
+            V průměru třídy vychází <strong className="vez">nejvýš</strong>. Žáci, kterým to jde, si ve výsledku přečtou: „<ZvyrazniVetu text={K[silna]?.silnaStranka ?? ''} />“
           </p>
         </div>
         <div className="tipbox">
           <h3>Prostor k rozvoji: {K[rozvoj]?.nazev}</h3>
           <p style={{ margin: 0 }}>
-            Tady má třída nejvíc prostoru růst. Žáci dostávají tip: „{K[rozvoj]?.tip}“
+            Tady má třída <strong className="vez">nejvíc prostoru růst</strong>. Žáci dostávají tip: „<ZvyrazniVetu text={K[rozvoj]?.tip ?? ''} />“
           </p>
         </div>
       </section>
@@ -267,8 +269,8 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
           </p>
         )}
         {(KONTAKT.email || KONTAKT.telefon) && (
-          <p className="small" style={{ margin: '18px 0 0' }}>
-            Máte problém nebo dotaz k výsledkům třídy? Napište nám
+          <p className="kontakt">
+            <strong>Máte problém nebo dotaz k výsledkům třídy?</strong> Napište nám
             {KONTAKT.email && (
               <>
                 {' '}na <a href={`mailto:${KONTAKT.email}`}>{KONTAKT.email}</a>
@@ -457,7 +459,7 @@ export function PrehledTrid({
     <div className="stack">
       <div>
         <Znacka text="moje_tridy" />
-        <h1>Moje třídy</h1>
+        <h1><Psani text="Moje třídy" /></h1>
         <p className="lead">Souhrny výsledků náborové hry za vaše třídy. Jednotlivé žáky ani pořadí neukazujeme.</p>
       </div>
       <Doporuceni />

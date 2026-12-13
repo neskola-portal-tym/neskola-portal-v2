@@ -15,6 +15,26 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 
 Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo předáme v odevzdání.
 
+### Jak to vypadá
+
+| Student na mobilu | Student na počítači |
+|---|---|
+| <img src="docs/screenshots/student-mobil.png" width="260" alt="Výsledek studenta na mobilu: zelená úvodní plocha, velký kruh s nejsilnější dovedností a karty dalších dovedností"> | <img src="docs/screenshots/student.png" width="520" alt="Výsledek studenta na počítači"> |
+
+| Učitel: moje třídy | Učitel: souhrn třídy |
+|---|---|
+| <img src="docs/screenshots/ucitel.png" width="400" alt="Přehled tříd učitele"> | <img src="docs/screenshots/trida.png" width="400" alt="Souhrn třídy: počty v pásmech, dovednosti a profil třídy"> |
+
+| Tým IT NeŠkoly | Knihovna komponent (jen tým) |
+|---|---|
+| <img src="docs/screenshots/tym.png" width="400" alt="Přehled náboru pro tým"> | <img src="docs/screenshots/knihovna.png" width="400" alt="Knihovna komponent portálu"> |
+
+| Úvodní stránka | Přihlášení |
+|---|---|
+| <img src="docs/screenshots/domov.png" width="400" alt="Úvodní stránka"> | <img src="docs/screenshots/prihlaseni.png" width="400" alt="Přihlášení s demo účty"> |
+
+Snímky jsou z lokálního běhu s vymyšlenými daty (`pnpm seed`).
+
 ## Spuštění od nuly (5 příkazů)
 
 Potřebuješ Node 22 nebo 24, pnpm a databázi Postgres (např. zdarma na neon.tech).

@@ -467,7 +467,7 @@ header.top{background:var(--card)}
 .hero-sekce .btn,.domov-hero .btn,.tym-hero .btn{background:#fff;color:#2f5f17}
 .hero-sekce .btn.ghost,.domov-hero .btn.ghost,.tym-hero .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
 /* vzor závorek v rohu zelené plochy */
-.hero-sekce::after,.domov-hero::after,.tym-hero::after{content:"";position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;border:22px solid rgba(255,255,255,.08);border-left:0;border-top:0;pointer-events:none}
+.hero-sekce::after,.domov-hero::after,.tym-hero::after{content:"";position:absolute;right:22px;top:22px;width:40px;height:40px;border:7px solid rgba(255,255,255,.22);border-left:0;border-bottom:0;pointer-events:none}
 /* bílé karty uvnitř zelené plochy mají zase běžné barvy textu */
 .hero-sekce .card,.tym-hero .card,.hero-sekce .dalsi li,.domov-radar,.hero-sekce .kruh,.tym-hero .kruh{
   --ink:light-dark(#404040,#ececec);--mute:light-dark(#6e6e6e,#b0b0b0);--gink:light-dark(#3f7a1f,#9fd679);--g:light-dark(#3f7a1f,#8fcd68);color:var(--ink)}
@@ -504,3 +504,4 @@ footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
 .nedohrali-hlava{grid-template-columns:1fr}
 
 .prihlaseni-pomoc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.tym-hero::after{display:none}

@@ -305,3 +305,12 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .odznak-ikona{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#16260c;font-size:22px}
 
 
+/* ===== Doplňky 5: značka nad nadpisem (závorky s textem a kurzorem), ikona odznaku ===== */
+.bar.bar-text{width:auto;height:auto;display:inline-flex;align-items:center;gap:3px;padding:14px 26px;margin-bottom:10px;font:600 15px/1 "IBM Plex Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;color:var(--mute);letter-spacing:.02em}
+.kurzor{display:inline-block;width:9px;height:17px;background:var(--brand);animation:kurzor-blik 1.1s steps(1) infinite}
+@keyframes kurzor-blik{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.kurzor{animation:none}}
+.odznak-ikona{background:#fff;border:2px solid var(--brand)}
+.odznak-ikona img{display:block}
+
+

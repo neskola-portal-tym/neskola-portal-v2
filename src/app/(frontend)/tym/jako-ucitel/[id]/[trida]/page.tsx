@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import type { Uzivatel } from '@/access/role'
 import { nactiDalsiKroky, nactiKompetence, nactiPrumerVsech, souhrnTridy } from '@/lib/data'
+import { rozlozeniTridy } from '@/lib/rozlozeni'
 import { aktualniUzivatel, DEMO_MODE, ziskejPayload } from '@/lib/server'
 import { Simulace } from '../../../../components/Simulace'
 import { DetailTridy } from '../../../../components/Trida'
@@ -28,11 +29,12 @@ export default async function JakoUcitelTridaPage({ params }: { params: Promise<
     nactiDalsiKroky(payload),
   ])
   if (souhrn.stav === 'nepovoleno') notFound()
+  const rozlozeni = await rozlozeniTridy(payload, u, t.id, kroky.pasma)
 
   return (
     <>
       <Simulace kdo={`učitel ${ucitel.email}`} zpet={`/tym/jako-ucitel/${id}`} />
-      <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} bootcampOdkaz={kroky.bootcampOdkaz} demo={DEMO_MODE} />
+      <DetailTridy nazev={t.nazev} skola={t.skola?.nazev} souhrn={souhrn} prumer={prumer} K={K} pasma={kroky.pasma} rozlozeni={rozlozeni} bootcampOdkaz={kroky.bootcampOdkaz} demo={DEMO_MODE} />
     </>
   )
 }

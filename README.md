@@ -19,7 +19,7 @@ Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo před�
 
 | | Zobrazit | Stáhnout |
 |---|---|---|
-| **Prezentace** (20 slidů: problém, cílovka, zadání, postup, jak to funguje, soukromí, tři pohledy, design, problémy, rizika, oproti betě, co dál) | [docs/prezentace.pdf](docs/prezentace.pdf) | [⬇ stáhnout PDF](https://github.com/neskola-portal-tym/neskola-portal-v2/raw/main/docs/prezentace.pdf) |
+| **Prezentace** (22 slidů metodou TTT: co řekneme → problém, cílovka, řešení, cesty uživatelů, tři pohledy, soukromí, 404, zadání, design, postup a nástroje, problémy, rizika, oproti betě → shrnutí a co dál) | [docs/prezentace.pdf](docs/prezentace.pdf) | [⬇ stáhnout PDF](https://github.com/neskola-portal-tym/neskola-portal-v2/raw/main/docs/prezentace.pdf) |
 | **Case study** (totéž jako webová stránka) | [neskola-portal-v2.vercel.app/case-study](https://neskola-portal-v2.vercel.app/case-study) | [public/case-study](public/case-study) |
 
 ### Jak to vypadá

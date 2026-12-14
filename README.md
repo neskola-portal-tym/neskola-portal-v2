@@ -6,7 +6,7 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 | Kdo | Kde | Přístup | Vidí |
 |---|---|---|---|
 | Student | `/v/<token>` | osobní odkaz, bez hesla | silnou stránku slovy, dovednosti v kruzích, kde se uplatní, srovnání s průměrem, odznaky, tipy na týden a „Co tě čeká dál“ (bootcamp, druhé kolo hry, praxe ve firmách) |
-| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů) v procentech, koláč pásem, dovednosti a profil třídy, kde žáci odpadají, doporučení, hotová zpráva pro třídu, FAQ |
+| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů) v procentech, koláč pásem, dovednosti a profil třídy, kde žáci odpadají, doporučení, hotová zpráva pro třídu, FAQ a tlačítko **Stáhnout souhrn (PDF)** |
 | Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | nábor v kostce, kruhy po školách a třídách, hledání hráčů, nový odkaz, „Zobrazit jako“ (student, třída, škola, učitel), export do CSV, knihovna komponent |
 
 ## Živá ukázka

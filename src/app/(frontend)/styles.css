@@ -957,3 +957,31 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
 .silne-mrizka .uplatneni{height:100%}
 @media(max-width:700px){.silne-mrizka{grid-template-rows:none}.silne-mrizka>.tipbox.silna{grid-row:auto;display:flex}}
 .silne-mrizka{align-items:stretch!important}.silne-mrizka .uplatneni{align-self:stretch}
+
+/* ===== Souhrn třídy do PDF (tisk z prohlížeče) ===== */
+.hero-akce{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.hero-akce .small{flex:1 1 220px}
+.jen-tisk{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root{color-scheme:light}
+  body{background:#fff!important}
+  header.top,.demo-pas,.simulace,.paticka,.vzor,nav,.stahnout-pdf,.hero-akce,.nedohrali-zprava,.zprava,.dop-toggle,.btn,footer{display:none!important}
+  .jen-tisk{display:block;color:#5a5f56;margin-top:6px}
+  .stack>*{animation:none!important}
+  .hero-sekce{background:#eef6e6!important;border-radius:12px}
+  .card,.tipbox,.odpad,.faq,.ukazatel,details.doporuceni{box-shadow:none!important;break-inside:avoid;border:1px solid #e3e5df!important}
+  .grid.g4.ukazatele{grid-template-columns:repeat(4,1fr)!important}
+  .prehled-grid,.grid.g2{grid-template-columns:1fr 1fr!important}
+  a{color:inherit;text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{.sim,footer,.paticka,header.top{display:none!important}.wrap{max-width:none!important;padding:0!important}}
+@media print{
+  body{zoom:.78}
+  .trida-hero{grid-template-columns:minmax(0,1fr) 240px!important}
+  .odpad,.faq,.prehled-tridy,.srovnani-sekce{break-inside:auto}
+  .cta{background:#f3f4f1!important;color:#353535!important}
+  .cta h2,.cta p,.cta strong,.cta a{color:#353535!important}
+  .cta::before,.cta::after{display:none}
+}

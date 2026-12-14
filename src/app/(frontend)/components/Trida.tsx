@@ -7,6 +7,7 @@ import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
 import { Faq } from './Faq'
 import { Psani } from './Psani'
+import { StahnoutPdf } from './StahnoutPdf'
 import { Znacka } from './Znacka'
 import { Pruhy } from './Pruhy'
 import { Radar } from './Radar'
@@ -128,6 +129,11 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
             Silná stránka třídy je <strong className="vez">{K[silna]?.nazev?.toLowerCase()}</strong>. Nejvíc prostoru růst má{' '}
             <strong className="vez">{K[rozvoj]?.nazev?.toLowerCase()}</strong>. Jen souhrn, žádná jména.
           </p>
+          <p className="hero-akce">
+            <StahnoutPdf />
+            <span className="small muted">Souhrn, grafy a doporučení na jednom místě. Hodí se na poradu nebo do třídnice.</span>
+          </p>
+          <p className="jen-tisk small">Vytištěno z Portálu výsledků náborové hry IT NeŠkoly · {new Date().toLocaleDateString('cs-CZ')} · jen souhrn třídy, bez jmen</p>
         </div>
         <aside className="card hero-panel" aria-label="Třída v kostce">
           <p className="hero-panel-nadpis">Průměrné skóre třídy</p>

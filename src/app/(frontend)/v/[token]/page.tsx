@@ -29,7 +29,7 @@ import { Znacka } from '../../components/Znacka'
 import { ZvyrazniVetu } from '../../components/ZvyrazniVetu'
 import { Odznaky } from '../../components/Odznaky'
 import { odznakyHrace } from '@/lib/odznaky'
-import { HRA_ODKAZ, DALSI_KOLO, PRAXE_FIRMY } from '@/lib/kontakt'
+import { HRA_ODKAZ, DALSI_KOLO, PRAXE_FIRMY, ODKAZY_NESKOLA } from '@/lib/kontakt'
 
 export const dynamic = 'force-dynamic'
 // Token je tajný: nesmí odejít v hlavičce Referer na jiné weby a stránka se nemá indexovat.
@@ -288,10 +288,13 @@ export default async function StudentPage({
                       {K[k]?.kroky?.[0]?.text}
                     </p>
                   )}
-                  {(K[k]?.odkazy ?? []).length > 0 && (
+                  {(
                     <p className="small" style={{ margin: '8px 0 0' }}>
                       Víc se dozvíš:{' '}
-                      {(K[k]?.odkazy ?? []).map((o, i) => (
+                      {[
+                        ...(K[k]?.odkazy ?? []).filter((o) => !/itneskola\.cz/.test(o.url)),
+                        ...ODKAZY_NESKOLA,
+                      ].map((o, i) => (
                         <span key={o.url}>
                           {i > 0 && ', '}
                           <a href={o.url} target="_blank" rel="noopener noreferrer">

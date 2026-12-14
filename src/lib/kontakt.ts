@@ -10,6 +10,15 @@ export const KONTAKT = {
 }
 
 /**
+ * Odkazy na IT NeŠkolu, které student vidí u každé silné stránky v „Víc se dozvíš“.
+ * Ukážou se vždy, i když je tým v administraci nevyplní.
+ */
+export const ODKAZY_NESKOLA: Array<{ nazev: string; url: string }> = [
+  { nazev: 'IT NeŠkola: co se u nás naučíš', url: 'https://www.itneskola.cz/dokumenty/kurikulum.pdf' },
+  { nazev: 'IT NeŠkola: jak se přidat', url: 'https://www.itneskola.cz/pridej-se' },
+]
+
+/**
  * Odkaz na náborovou hru, který učitel pošle třídě jako připomenutí.
  * Prázdná hodnota = ve zprávě pro třídu se odkaz neukáže (učitel si ho doplní sám).
  */

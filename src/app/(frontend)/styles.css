@@ -621,3 +621,57 @@ details.doporuceni summary{display:flex;align-items:center;gap:16px;padding:18px
 .paticka-dole span{flex:1}
 .pk-text a{text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:600}
 main .cta strong,main .cta b{color:#9fd679}
+
+
+/* ===== Doplňky 9: kruhy s textem, rozložení třídy, srovnání, zpráva pro třídu, zelená sekce, přepínač „Zobrazit více/méně“ ===== */
+
+/* Pozadí stránky: jemná zelená nahoře, ať web není strohý */
+body{background-image:linear-gradient(180deg,light-dark(#e1efd3,#1d2618) 0,transparent 560px);background-repeat:no-repeat}
+
+/* Přepínač Zobrazit více / méně: jedna značka, text se mění podle stavu */
+.dop-toggle{background:var(--soft);color:var(--gink);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.dop-toggle::after{content:"Zobrazit více ▾"}
+.doporuceni[open] .dop-toggle::after{content:"Zobrazit méně ▴"}
+
+/* Celkový obraz: jeden pruh rozdělený na pásma */
+.rozlozeni-bar{display:flex;gap:4px;height:64px;margin:18px 0 12px;border-radius:16px;overflow:hidden}
+.rozlozeni-bar .seg{display:grid;place-items:center;min-width:44px;font:700 28px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:#fff}
+.rozlozeni-bar .seg.top{background:var(--top)}.rozlozeni-bar .seg.ok{background:var(--ok)}
+.rozlozeni-bar .seg.mid{background:var(--mid);color:#3a2e00}.rozlozeni-bar .seg.dev{background:var(--dev);color:#3b1c05}
+.rozlozeni-legenda{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.rozlozeni-legenda li{display:flex;align-items:center;gap:8px;font-size:16px}
+.rozlozeni-legenda .bod{width:14px;height:14px;border-radius:50%;display:inline-block}
+.rozlozeni-legenda .bod.top{background:var(--top)}.rozlozeni-legenda .bod.ok{background:var(--ok)}.rozlozeni-legenda .bod.mid{background:var(--mid)}.rozlozeni-legenda .bod.dev{background:var(--dev)}
+
+/* Srovnání s průměrem: dvě stejně vysoké karty */
+.srovnani{align-items:stretch}
+.srovnani .tipbox{display:flex;flex-direction:column}
+.srovnani .prazdno{margin:0;color:var(--mute)}
+
+/* Zpráva pro třídu: bez rámečku, klidná karta */
+.zprava{background:var(--card);border-radius:16px;padding:20px 22px}
+.zprava label{display:block;font:700 20px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink);margin:0 0 4px}
+.zprava .small{margin:0 0 12px}
+.zprava textarea{width:100%;border:0!important;outline:0;background:var(--soft);border-radius:12px;padding:16px 18px;font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
+.zprava textarea:focus{box-shadow:0 0 0 2px var(--brand)}
+.zprava-akce{margin:14px 0 0}
+
+/* Věty ve vyznačených textech: každá na vlastním řádku */
+.veta{display:block;margin-top:10px}
+.veta-prvni{display:block;font-size:1.05em}
+
+/* Zelená sekce na studentovi: Jak se zlepšit (výrazná plocha s bílým textem) */
+.tipbox.rohy{background:linear-gradient(135deg,#2f6b17 0%,#4a9a27 100%);color:#fff}
+.tipbox.rohy h3,.tipbox.rohy p,.tipbox.rohy .vez,.tipbox.rohy strong{color:#fff}
+.tipbox.rohy .btn{background:#fff;color:#2f5f17}
+.kroky-cisla{list-style:none;counter-reset:kr;margin:16px 0 18px;padding:0;display:grid;gap:12px}
+.kroky-cisla li{counter-increment:kr;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.kroky-cisla li::before{content:counter(kr);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#2f5f17;font:700 18px/1 "Roboto Condensed",sans-serif}
+.kroky-cisla .veta-prvni{font-size:1em}
+
+/* Přihlášení: nápověda pod formulářem */
+.login-pomoc{margin-top:26px;padding:18px 20px;background:var(--soft);border-radius:14px}
+.login-pomoc h2{font-size:20px;margin:0 0 6px}
+.login-pomoc p{margin:0}
+
+

@@ -985,3 +985,14 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
   .cta h2,.cta p,.cta strong,.cta a{color:#353535!important}
   .cta::before,.cta::after{display:none}
 }
+/* koláč: pásmo s nulou světle zeleně (ne růžově) */
+.kolac-legenda li.nula{opacity:1}
+.kolac-legenda li.nula .bod{background:light-dark(#cfe3bd,#38452f)!important}
+.kolac-legenda li.nula .kl-nazev,.kolac-legenda li.nula .kl-n{color:var(--mute)!important}
+@media print{
+  .prehled-tridy,.odpad,.faq,.srovnani-sekce{break-inside:auto}
+  .prehled-grid{display:block!important}
+  .prehled-grid>div,.rozlozeni-kolac,.k-cemu,.srovnani-mini,.radar-karta,.tipbox,.ukazatel,.odpad-grid,.kroky-karty,.faq details,.dov-tipy li,.hero-sekce,details.doporuceni,.cta,.pruhy,.pruh{break-inside:avoid!important;page-break-inside:avoid!important}
+  .prehled-grid>div+div{margin-top:18px}
+  h2,h3,.kicker{break-after:avoid!important;page-break-after:avoid!important}
+}

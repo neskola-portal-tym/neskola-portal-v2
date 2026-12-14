@@ -847,3 +847,52 @@ section.vstup .btn.ghost{background:var(--card);color:var(--gink);border:2px sol
 .domov-hero{grid-template-columns:minmax(0,1fr) minmax(0,480px)}
 @media(max-width:860px){.domov-hero{grid-template-columns:1fr}}
 .vstup-ikona{flex:none!important;align-self:flex-start;width:52px!important;height:52px!important}
+
+/* ===== Doplňky 15: méně bílých karet, kruhy v úvodu bez karty ===== */
+/* křížek ve vyhledávání zeleně */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;cursor:pointer;
+  background:linear-gradient(45deg,transparent 43%,#3f7a1f 43%,#3f7a1f 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#3f7a1f 43%,#3f7a1f 57%,transparent 57%)}
+/* úvod: kruhy a pavučina přímo na přechodu, bez bílé karty */
+.hero-sekce .hero-panel,.tym-hero .tym-panel,.domov-hero .domov-radar{background:none!important;box-shadow:none!important;border:0!important;padding:0}
+.hero-sekce .hero-panel::after,.hero-sekce .hero-panel::before,.tym-hero .tym-panel::after,.tym-hero .tym-panel::before{display:none}
+.hero-sekce .kruh,.tym-hero .kruh{background:conic-gradient(var(--c) calc(var(--pk,var(--p)) * 1%),light-dark(#fbfbf8,#333) 0)}
+.hero-sekce .kruh .in,.tym-hero .kruh .in{background:light-dark(#eef6e6,#1f2a1a)}
+.tym-panel-pozor{background:light-dark(#fde3d2,#3b2515)}
+/* patička: ikonky bílé */
+.pk-ikona{color:#fff!important}
+/* sekce bez karty (čistě na pozadí) a tónované zeleně */
+.card.cista{background:none;box-shadow:none;border:0;padding-inline:0}
+.card.cista::after,.card.cista::before{display:none}
+.card.tonovana{background:light-dark(#e6f3da,#27341f);box-shadow:none;border:0}
+/* úvodní stránka: karta přihlášení výraznější */
+section.vstup .vstup-karta.hlavni{background:light-dark(#e6f3da,#27341f);box-shadow:0 14px 36px rgba(63,122,31,.18)}
+section.vstup .vstup-karta.hlavni .btn{min-height:60px;font-size:21px}
+/* celkový obraz třídy */
+.prehled-grid{align-items:start}
+.prehled-tridy .k-cemu{margin-top:18px}
+/* kde žáci odpadají: oranžová sekce */
+.odpad{background:light-dark(#fdf0e6,#33261b);border-radius:24px;padding:clamp(22px,3.5vw,34px)}
+.odpad .kicker{color:light-dark(#9b4a08,#f0b45c)}
+.odpad h2{color:var(--ink)}
+.odpad strong,.odpad .oranz{color:light-dark(#9b4a08,#f0b45c)}
+.odpad-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:6px}
+@media(max-width:760px){.odpad-grid{grid-template-columns:1fr}}
+.odpad-akty{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.odpad-akty li{display:grid;grid-template-columns:70px 1fr 54px;gap:12px;align-items:center}
+.oa-nazev{font:700 18px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+.oa-track{height:14px;border-radius:99px;background:light-dark(#f6dcc7,#4a3424);overflow:hidden}
+.oa-track span{display:block;height:100%;border-radius:99px;background:#e8854a}
+.oa-n{font-weight:700;text-align:right;color:light-dark(#9b4a08,#f0b45c)}
+.odpad-info{background:var(--card);border-radius:20px;padding:20px 22px;text-align:center}
+.odpad-cislo{display:block;font:700 64px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:light-dark(#c0560f,#f0b45c)}
+.odpad-popis{display:block;font-weight:600;margin-top:4px}
+.odpad .kroky-karty{margin-top:22px}
+.odpad .kroky-karty li strong{color:var(--ink)}
+.odpad .kroky-karty li::before{background:#e8854a;color:#fff}
+.odpad .nedohrali-zprava{margin-top:18px}
+/* student: „Jak se zlepšit“ = rozvoj, tedy oranžově */
+.tipbox.rohy{background:light-dark(#fdf0e6,#33261b)!important;box-shadow:none}
+.tipbox.rohy h3,.tipbox.rohy .vez,.tipbox.rohy .veta-prvni{color:light-dark(#9b4a08,#f0b45c)!important}
+.tipbox.rohy .kroky-cisla li{background:var(--card)}
+.tipbox.rohy .kroky-cisla li::before{background:#e8854a;color:#fff}
+.tipbox.rohy::before{border-color:#e8854a!important}

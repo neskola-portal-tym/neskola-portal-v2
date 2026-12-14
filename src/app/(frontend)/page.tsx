@@ -50,8 +50,7 @@ export default async function HomePage() {
 
       {/* ===== B) VSTUP: učitel / tým a student vedle sebe ===== */}
       <section className="vstup" aria-label="Kam chcete jít">
-        <div className="card vstup-karta">
-          <p className="vstup-ikona" aria-hidden="true">U·T</p>
+        <div className="card vstup-karta hlavni">
           <h2>Učitel nebo tým IT NeŠkoly</h2>
           <p className="vstup-pod">Přihlaste se k výsledkům</p>
           <p>E-mailem a heslem. Uvidíte souhrny svých tříd, tým celý nábor.</p>
@@ -60,7 +59,6 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="card vstup-karta student">
-          <p className="vstup-ikona" aria-hidden="true">Ž</p>
           <h2>Student</h2>
           <p className="vstup-pod">Výsledek máš v e-mailu</p>
           <p>Otevři osobní odkaz z e-mailu. Heslo nepotřebuješ a přihlašovat se nemusíš.</p>

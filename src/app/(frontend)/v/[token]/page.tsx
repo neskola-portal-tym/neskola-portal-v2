@@ -203,7 +203,7 @@ export default async function StudentPage({
 
       {/* ===== H) JAK SI VEDEŠ CELKOVĚ: skóre proti průměru, bez pořadí ===== */}
       {h.dokonceno && celkemSkore !== null && (
-        <section className="card">
+        <section className="card cista">
           <h2>Jak si vedeš celkově</h2>
           {(registrace || dohrano || cas) && (
             <p className="muted small">
@@ -310,7 +310,7 @@ export default async function StudentPage({
 
       {/* G1) Pavučina: tvůj profil proti průměru */}
       {maSkore.length > 2 && (
-        <section className="card">
+        <section className="card cista">
           <h2>Tvůj profil</h2>
           <p className="muted small">Zelená plocha jsi ty, čárkovaná čára je průměr všech hráčů.</p>
           <Radar
@@ -330,7 +330,7 @@ export default async function StudentPage({
 
       {/* G2) Srovnání s průměrem po kompetencích (pruhy) */}
       {maSkore.length > 0 && (
-        <section className="card">
+        <section className="card cista">
           <h2>Jak jsi na tom proti průměru</h2>
           <p className="muted small">Čárka ukazuje průměr všech hráčů, kteří hru dohráli.</p>
           <Pruhy
@@ -343,7 +343,7 @@ export default async function StudentPage({
       )}
 
       {/* G3) Cesta hrou: výsledky po úkolech */}
-      <section className="card">
+      <section className="card tonovana">
         <h2>Tvoje cesta hrou</h2>
         <div className="journey">
           {h.ukoly.map((akt) => (

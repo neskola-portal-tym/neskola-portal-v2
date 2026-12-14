@@ -276,40 +276,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       )}
 
 
-      <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
-
-      {nedohralo > 0 && (
-        <section className="note nedohrali" aria-labelledby="nedohrali-nadpis">
-          <div className="nedohrali-hlava">
-            <div>
-              <h3 id="nedohrali-nadpis">Co s žáky, kteří hru nedohráli?</h3>
-              <p style={{ margin: 0 }}>
-                Hru ještě nedohrálo <strong>{nedohralo} {nedohralo === 1 ? 'žák' : nedohralo < 5 ? 'žáci' : 'žáků'}</strong> z vaší třídy. Kdo to je, nevidíte.{' '}
-                <strong>Je to záměr kvůli soukromí.</strong>
-              </p>
-            </div>
-          </div>
-          <ol className="kroky-karty">
-            <li>
-              <strong>Připomeňte hru celé třídě.</strong>
-              <span>Použijte hotovou zprávu níže. Nikoho tím nevyzdvihujete.</span>
-            </li>
-            <li>
-              <strong>Dejte třídě chvíli v hodině.</strong>
-              <span>Nejvíc žáků končí v části „Kde žáci odpadají“ výše, tam se hodí pomoct.</span>
-            </li>
-            <li>
-              <strong>Ztracený odkaz řeší tým.</strong>
-              <span>
-                Žák nebo vy napište přes <a href="#kontakt">kontakt dole</a>, vydáme nový.
-              </span>
-            </li>
-          </ol>
-          <div className="nedohrali-zprava">
-            <PripomenutHru odkaz={HRA_ODKAZ} />
-          </div>
-        </section>
-      )}
+      <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} nedohralo={nedohralo} />
 
       <Faq polozky={FAQ_UCITEL} />
 
@@ -382,7 +349,6 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
           ))}
         </ul>
       </div>
-      <p className="muted small" style={{ margin: '10px 0 0' }}>Počítá se {celkem} z {pocetHracu} žáků, kteří hru dohráli.</p>
       <p className="k-cemu">
         <span className="dov-label">K čemu to je</span>
         {nizsi * 2 >= celkem
@@ -439,7 +405,7 @@ function Doporuceni({ silna, rozvoj, otevrene = false }: { silna?: { nazev: stri
 }
 
 /** Kde žáci odpadají: kolik hráčů třídy dokončilo který akt hry. */
-function OdpadaniTridy({ odpadani, pocetHracu }: { odpadani: Odpadani; pocetHracu: number }) {
+function OdpadaniTridy({ odpadani, pocetHracu, nedohralo }: { odpadani: Odpadani; pocetHracu: number; nedohralo: number }) {
   const nejvetsiPropad = odpadani.reduce(
     (nej, a, i) => {
       const pred = i === 0 ? pocetHracu : odpadani[i - 1].dokoncilo
@@ -447,31 +413,66 @@ function OdpadaniTridy({ odpadani, pocetHracu }: { odpadani: Odpadani; pocetHrac
     },
     { akt: '', rozdil: 0 },
   )
+  const zak = (n: number) => (n === 1 ? 'žák' : n >= 2 && n <= 4 ? 'žáci' : 'žáků')
   return (
-    <section className="card">
-      <h2>Kde žáci odpadají</h2>
-      <p className="muted small">Kolik hráčů ze třídy dokončilo jednotlivé akty hry. Počítají se všichni, kdo začali.</p>
-      <div className="stack" style={{ gap: 12 }}>
-        {odpadani.map((a) => (
-          <div key={a.akt}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-              <strong>{a.akt}</strong>
-              <span className="muted">
-                dokončilo {a.dokoncilo} z {pocetHracu}
-              </span>
-            </div>
-            <div style={{ height: 10, borderRadius: 6, background: 'var(--soft)', marginTop: 6 }}>
-              <div
-                style={{ height: 10, borderRadius: 6, background: 'var(--g)', width: `${pocetHracu ? Math.round((a.dokoncilo / pocetHracu) * 100) : 0}%` }}
-              />
-            </div>
-          </div>
-        ))}
+    <section className="odpad" id="odpadani" aria-labelledby="odpad-nadpis">
+      <p className="kicker">Dohrání hry</p>
+      <h2 id="odpad-nadpis">Kde žáci odpadají a co s tím</h2>
+      <div className="odpad-grid">
+        <div>
+          <p className="muted small">Kolik žáků dokončilo jednotlivé akty hry.</p>
+          <ul className="odpad-akty" role="list">
+            {odpadani.map((a) => {
+              const pct = pocetHracu ? Math.round((a.dokoncilo / pocetHracu) * 100) : 0
+              return (
+                <li key={a.akt}>
+                  <span className="oa-nazev">{a.akt}</span>
+                  <span className="oa-track" aria-hidden="true">
+                    <span style={{ width: `${pct}%` }} />
+                  </span>
+                  <span className="oa-n">
+                    {a.dokoncilo}/{pocetHracu}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          {nejvetsiPropad.rozdil > 0 && (
+            <p className="small" style={{ margin: '12px 0 0' }}>
+              Nejvíc žáků skončí v části <strong className="oranz">{nejvetsiPropad.akt}</strong>. Tady pomůže dát třídě čas v hodině.
+            </p>
+          )}
+        </div>
+        <div className="odpad-info">
+          <span className="odpad-cislo">{nedohralo}</span>
+          <span className="odpad-popis">
+            {nedohralo === 0 ? 'Hru dohráli všichni.' : `${zak(nedohralo)} ještě hru nedohrál${nedohralo === 1 ? '' : 'o'}`}
+          </span>
+          {nedohralo > 0 && <p className="small muted" style={{ margin: '8px 0 0' }}>Kdo to je, nevidíte. Je to záměr kvůli soukromí.</p>}
+        </div>
       </div>
-      {nejvetsiPropad.rozdil > 0 && (
-        <p className="small" style={{ marginTop: 16, marginBottom: 0 }}>
-          Nejvíc žáků skončí v části <strong>{nejvetsiPropad.akt}</strong>. Tady může pomoct dát třídě na dohrání čas v hodině.
-        </p>
+      {nedohralo > 0 && (
+        <>
+          <ol className="kroky-karty">
+            <li>
+              <strong>Připomeňte hru celé třídě.</strong>
+              <span>Použijte hotovou zprávu níže. Nikoho tím nevyzdvihujete.</span>
+            </li>
+            <li>
+              <strong>Dejte třídě chvíli v hodině.</strong>
+              <span>Hlavně v aktu, kde žáci nejvíc končí.</span>
+            </li>
+            <li>
+              <strong>Ztracený odkaz řeší tým.</strong>
+              <span>
+                Napište přes <a href="#kontakt">kontakt dole</a>, vydáme nový.
+              </span>
+            </li>
+          </ol>
+          <div className="nedohrali-zprava">
+            <PripomenutHru odkaz={HRA_ODKAZ} />
+          </div>
+        </>
       )}
     </section>
   )

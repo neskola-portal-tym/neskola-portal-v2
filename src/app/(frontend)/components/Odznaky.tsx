@@ -4,7 +4,7 @@ import type { Odznak } from '@/lib/odznaky'
 export function Odznaky({ odznaky, hranice, bootcampOdkaz }: { odznaky: Odznak[]; hranice: number; bootcampOdkaz?: string | null }) {
   if (odznaky.length === 0) return null
   return (
-    <section className="card" id="odznaky" aria-labelledby="odznaky-nadpis">
+    <section className="card tonovana" id="odznaky" aria-labelledby="odznaky-nadpis">
       <h2 id="odznaky-nadpis">Tvoje odznaky</h2>
       <p className="muted small">Odznak dostaneš za vlastní výsledek, ne za srovnání s ostatními. Za oblast ho získáš od {hranice} %.</p>
       <ul className="odznaky">

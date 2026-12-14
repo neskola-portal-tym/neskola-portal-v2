@@ -23,12 +23,13 @@ export function PripomenutHru({ odkaz }: { odkaz: string }) {
   }
 
   return (
-    <div style={{ marginTop: 12 }}>
-      <label htmlFor="pripomenuti">Zpráva pro celou třídu (můžete upravit)</label>
-      <textarea id="pripomenuti" rows={4} value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
-      <p style={{ margin: '8px 0 0' }}>
+    <div className="zprava">
+      <label htmlFor="pripomenuti">Hotová zpráva pro celou třídu</label>
+      <p className="small muted">Můžete ji upravit. Pošlete ji třeba na nástěnku, do chatu nebo e-mailem.</p>
+      <textarea id="pripomenuti" rows={4} value={text} onChange={(e) => setText(e.target.value)} />
+      <p className="zprava-akce">
         <button type="button" className="btn" onClick={zkopirovat}>
-          {hotovo ? 'Zkopírováno' : 'Zkopírovat zprávu'}
+          {hotovo ? 'Zkopírováno ✓' : 'Zkopírovat zprávu'}
         </button>
       </p>
     </div>

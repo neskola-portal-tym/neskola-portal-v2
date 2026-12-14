@@ -205,30 +205,26 @@ export default async function StudentPage({
       {h.dokonceno && celkemSkore !== null && (
         <section className="card cista">
           <h2>Jak si vedeš celkově</h2>
-          {(registrace || dohrano || cas) && (
-            <p className="muted small">
-              {[registrace && `Registrace ${registrace}`, dohrano && `Dohráno ${dohrano}`, cas && `Čistý čas hraní ${cas}`].filter(Boolean).join(' · ')}
-            </p>
-          )}
-          {pasmoCelkem && (
-            <p style={{ margin: '0 0 8px', color: 'var(--gink)', font: '700 22px "Roboto Condensed", sans-serif' }}>
-              {pasmoCelkem.nazev}
-            </p>
-          )}
-          <p>
-            Celkové skóre <strong>{celkemSkore} %</strong>.
-            {celkemPrumer !== null && rozdil !== null && (
-              <>
-                {' '}Průměr všech hráčů je {celkemPrumer} %,{' '}
-                {rozdil === 0 ? 'jsi přesně na něm.' : `jsi o ${Math.abs(rozdil)} procentních bodů ${rozdil > 0 ? 'nad ním' : 'pod ním'}.`}
-              </>
-            )}
-          </p>
-          <div style={{ position: 'relative', height: 12, background: '#e6e6e6', borderRadius: 6, margin: '26px 0 6px' }}>
+          <div className="celkem-hlava">
+            <span className="celkem-cislo">{celkemSkore} %</span>
+            <div>
+              {pasmoCelkem && <span className={`pill ${pasmoCelkem.barva}`}>{pasmoCelkem.nazev}</span>}
+              <p style={{ margin: '6px 0 0' }}>
+                Tvoje celkové skóre.
+                {celkemPrumer !== null && rozdil !== null && (
+                  <>
+                    {' '}Průměr všech hráčů je {celkemPrumer} %,{' '}
+                    {rozdil === 0 ? 'jsi přesně na něm.' : `jsi o ${Math.abs(rozdil)} procentních bodů ${rozdil > 0 ? 'nad ním' : 'pod ním'}.`}
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+          <div style={{ position: 'relative', height: 12, background: 'light-dark(#e3e5df,#3a3a3a)', borderRadius: 6, margin: '30px 0 6px' }}>
             <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${celkemSkore}%`, background: 'var(--brand)', borderRadius: 6 }} />
             {celkemPrumer !== null && (
-              <div title="průměr" style={{ position: 'absolute', left: `${celkemPrumer}%`, top: -6, bottom: -6, width: 2, background: '#404040' }}>
-                <span className="small muted" style={{ position: 'absolute', top: -20, left: -16, whiteSpace: 'nowrap' }}>průměr</span>
+              <div title="průměr" style={{ position: 'absolute', left: `${celkemPrumer}%`, top: -6, bottom: -6, width: 2, background: 'var(--ink)' }}>
+                <span className="small muted" style={{ position: 'absolute', top: -22, left: -16, whiteSpace: 'nowrap' }}>průměr</span>
               </div>
             )}
           </div>
@@ -237,6 +233,13 @@ export default async function StudentPage({
             <span>50 %</span>
             <span>100 %</span>
           </div>
+          {(registrace || dohrano || cas) && (
+            <ul className="celkem-meta" aria-label="Údaje o hře">
+              {registrace && <li>Registrace <b>{registrace}</b></li>}
+              {dohrano && <li>Dohráno <b>{dohrano}</b></li>}
+              {cas && <li>Čistý čas hraní <b>{cas}</b></li>}
+            </ul>
+          )}
           <p className="muted small" style={{ margin: '10px 0 0' }}>Ukazujeme jen tvé skóre a průměr. Výsledky ostatních nikdo nevidí.</p>
         </section>
       )}
@@ -250,25 +253,55 @@ export default async function StudentPage({
           <h2>Tvoje silné stránky</h2>
           <div className="grid g2">
             {silneKlice.map((k) => (
-              <div className="tipbox" key={k}>
-                <h3>{K[k]?.nazev}</h3>
-                <p>
-                  <ZvyrazniVetu text={K[k]?.silnaStranka ?? ''} />
-                </p>
-                {K[k]?.obor && (
-                  <p className="small" style={{ margin: 0 }}>
-                    Hodí se třeba v oboru <strong>{K[k]?.obor}</strong>.
+              <div className="tipbox silna" key={k}>
+                <div className="silna-hlava">
+                  <Kruh hodnota={h.kompetence[k].skore} velikost="s" />
+                  <div>
+                  {!(K[k]?.silnaStranka ?? '').toLowerCase().includes((K[k]?.nazev ?? '').toLowerCase()) && <p className="silna-nazev">{K[k]?.nazev}</p>}
+                  <p className="silna-veta">
+                    <ZvyrazniVetu text={K[k]?.silnaStranka ?? ''} />
                   </p>
-                )}
-                {(K[k]?.pozice ?? []).length > 0 && (
-                  <div className="chips" aria-label="Práce, které tě můžou bavit">
-                    {(K[k]?.pozice ?? []).map((p) => (
-                      <span className="chip" key={p.nazev}>
-                        {p.nazev}
-                      </span>
-                    ))}
                   </div>
-                )}
+                </div>
+                <div className="uplatneni">
+                  <p className="dov-label">Kde se uplatníš</p>
+                  {K[k]?.obor && (
+                    <p className="uplat-obor">
+                      Obor <strong>{K[k]?.obor}</strong>
+                    </p>
+                  )}
+                  {(K[k]?.pozice ?? []).length > 0 && (
+                    <>
+                      <p className="small muted" style={{ margin: '8px 0 4px' }}>Práce, které tě můžou bavit:</p>
+                      <div className="chips" aria-label="Práce, které tě můžou bavit">
+                        {(K[k]?.pozice ?? []).map((p) => (
+                          <span className="chip" key={p.nazev}>
+                            {p.nazev}
+                          </span>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {K[k]?.kroky?.[0]?.text && (
+                    <p className="uplat-hned">
+                      <span className="dov-label">Zkus už teď</span>
+                      {K[k]?.kroky?.[0]?.text}
+                    </p>
+                  )}
+                  {(K[k]?.odkazy ?? []).length > 0 && (
+                    <p className="small" style={{ margin: '8px 0 0' }}>
+                      Víc se dozvíš:{' '}
+                      {(K[k]?.odkazy ?? []).map((o, i) => (
+                        <span key={o.url}>
+                          {i > 0 && ', '}
+                          <a href={o.url} target="_blank" rel="noopener noreferrer">
+                            {o.nazev}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>

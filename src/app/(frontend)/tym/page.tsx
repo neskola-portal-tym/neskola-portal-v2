@@ -69,19 +69,15 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
     <div className="stack">
       {/* ===== HERO: nadpis, CSV a panel „Nábor v kostce“ ===== */}
       <section className="tym-hero">
-        <div>
+        <div className="tym-hero-text">
           <Znacka text="prehled_naboru" />
           <h1><Psani text="Jak si vede nábor" /></h1>
           <p className="lead">
-            Souhrn všech hráčů. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců.
-          </p>
-          <p style={{ margin: '20px 0 0' }}>
-            <a className="btn" href="/tym/export">
-              Stáhnout tabulku (CSV)
-            </a>
+            Souhrn všech hráčů ze všech škol. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců. Podívejte se, kolik hráčů hru
+            dohrálo, v čem jsou silní a kde mají prostor růst.
           </p>
         </div>
-        <aside className="card tym-panel" aria-label="Nábor v kostce">
+        <aside className="tym-panel" aria-label="Nábor v kostce">
           <p className="tym-panel-nadpis">Nábor v kostce</p>
           <div className="tym-kruhy">
             <div>
@@ -92,24 +88,29 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
             {nejsilnejsi && (
               <div>
                 <Kruh hodnota={kompetenceVsech[nejsilnejsi]} velikost="l" />
-                <b>Nejsilnější</b>
+                <b>Nejsilnější kompetence</b>
                 <small>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</small>
               </div>
             )}
             {nejslabsi && (
               <div>
                 <Kruh hodnota={kompetenceVsech[nejslabsi]} velikost="l" />
-                <b>Prostor k růstu</b>
+                <b>Největší prostor k růstu</b>
                 <small>{K[nejslabsi]?.nazev ?? nejslabsi}</small>
               </div>
             )}
           </div>
+        </aside>
+        <div className="tym-hero-akce">
+          <a className="btn" href="/tym/export">
+            Stáhnout tabulku (CSV)
+          </a>
           {nedohralo > 0 && (
             <p className="tym-panel-pozor">
-              <b>{nedohralo} hráčů</b> ještě nedohrálo. Připomeňte jim hru.
+              <b>{nedohralo} hráčů</b> ještě nedohrálo. Připomenout jim hru je nejrychlejší cesta k více dohraným.
             </p>
           )}
-        </aside>
+        </div>
       </section>
 
       <div className="grid g4 tym-kpi">

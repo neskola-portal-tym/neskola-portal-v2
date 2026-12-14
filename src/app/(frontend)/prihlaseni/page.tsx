@@ -21,6 +21,12 @@ export default async function PrihlaseniPage() {
       <h1>Přihlášení pro učitele a tým</h1>
       <p className="muted">Studenti se nepřihlašují. Svůj výsledek otevřou osobním odkazem z e-mailu.</p>
       <Formular demoUcty={DEMO_MODE ? DEMO_UCTY : []} />
+      <div className="login-pomoc">
+        <h2>Něco se nepovedlo?</h2>
+        <p>
+          Nemůžete se přihlásit nebo vám nefunguje odkaz? <a href="#kontakt">Napište nám</a>, vyřešíme to.
+        </p>
+      </div>
     </div>
   )
 }

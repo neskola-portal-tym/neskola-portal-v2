@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { DALSI_KOLO, HRA_ODKAZ, KONTAKT } from '@/lib/kontakt'
-import { BARVY_PASEM, type Odpadani, type Pasmo, type SouhrnSkoly, type SouhrnTridy } from '@/lib/data'
+import { type Odpadani, type Pasmo, type SouhrnSkoly, type SouhrnTridy } from '@/lib/data'
 import { KOMPETENCE_KLICE, MIN_HRACU_SOUHRN, type KompetenceKlic } from '@/lib/hra'
 import type { RozlozeniPasma } from '@/lib/rozlozeni'
 import type { Kompetence } from '@/payload-types'
@@ -65,8 +65,8 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
         <>
           <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
             <div className="kpi">
-              <div className="n">{souhrn.pocetDohralo}</div>
-              <div className="l">dohrálo z {souhrn.pocetHracu}</div>
+              <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} />
+              <div className="l">hru dohrálo</div>
             </div>
             <div className="kpi">
               <Kruh hodnota={souhrn.celkem} />
@@ -145,9 +145,11 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
 
       <div className="grid g4 ukazatele">
         <Ukazatel stitek="Hráčů ze třídy" hodnota={String(souhrn.pocetHracu)} pod="hrálo náborovou hru" />
-        <Ukazatel stitek="Hru dohrálo" hodnota={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} pod={nedohralo > 0 ? `${nedohralo} ještě chybí` : 'dohráli všichni'}>
-          <Tecky z={souhrn.pocetDohralo} celkem={souhrn.pocetHracu} />
-        </Ukazatel>
+        <Ukazatel
+          stitek="Hru dohrálo"
+          pod={nedohralo > 0 ? `${nedohralo} ještě chybí` : 'dohráli všichni'}
+          kruh={<Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} velikost="m" />}
+        />
         <Ukazatel stitek="Průměr třídy" hodnota={`${souhrn.celkem ?? '–'} %`} pod="celkové skóre" pasmo={pasmoPro(souhrn.celkem, pasma)} />
         <Ukazatel stitek="Průměr všech hráčů" hodnota={`${prumer.celkem ?? '–'} %`} pod="pro srovnání" pasmo={pasmoPro(prumer.celkem, pasma)} />
       </div>
@@ -188,12 +190,21 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       </section>
 
       {(vynika.length > 0 || poslit.length > 0) && (
-        <section className="grid g2">
+        <section className="stack srovnani-sekce" style={{ gap: 14 }}>
+          <div>
+            <p className="kicker">Srovnání s průměrem</p>
+            <h2>Čím se třída liší od ostatních</h2>
+            <p className="muted small" style={{ margin: 0 }}>
+              Porovnáváme průměr vaší třídy s průměrem všech hráčů. <strong>b. = procentní body</strong>: o kolik je skóre třídy výš (+) nebo níž (−).
+              Rozdíl do 3 b. neřešíme, je to běžný rozptyl.
+            </p>
+          </div>
+          <div className="grid g2 srovnani">
           <div className="tipbox">
             <h3>Čím třída vyniká</h3>
             <p className="small muted" style={{ marginTop: 0 }}>Nad průměrem všech hráčů.</p>
             {vynika.length === 0 ? (
-              <p style={{ margin: 0 }}>Žádná oblast se výrazně nevymyká nad průměr všech hráčů.</p>
+              <p className="prazdno">Žádná dovednost se výrazně nevymyká nad průměr.</p>
             ) : (
               <ul className="dov-tipy">
                 {vynika.map((r) => (
@@ -217,7 +228,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
             <h3>Co by pomohlo posílit</h3>
             <p className="small muted" style={{ marginTop: 0 }}>Pod průměrem všech hráčů.</p>
             {poslit.length === 0 ? (
-              <p style={{ margin: 0 }}>Žádná oblast výrazně nezaostává za průměrem všech hráčů.</p>
+              <p className="prazdno">Žádná dovednost výrazně nezaostává za průměrem.</p>
             ) : (
               <ul className="dov-tipy rozvoj">
                 {poslit.map((r) => (
@@ -236,7 +247,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
                 ))}
               </ul>
             )}
-            <p className="small muted" style={{ margin: '12px 0 0' }}>b. = procentní body proti průměru všech hráčů. Rozdíl do 3 b. neřešíme.</p>
+          </div>
           </div>
         </section>
       )}
@@ -338,18 +349,21 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
     <section className="card" id="pasma">
       <p className="kicker">Celkový obraz</p>
       <h2>Jak jsou na tom žáci celkově</h2>
-      <p className="muted small">Kolik žáků třídy spadá do kterého pásma celkového skóre. Ukazujeme jen počty, žádná jména. Pásmo říká, kde se žák se svým výsledkem nachází. Není to známka ani pořadí.</p>
-      <ul className="pasma-dlazdice" role="list">
-        {rozlozeni.map((p) => (
-          <li key={p.nazev} className={`pd ${p.barva}`}>
-            <span className="pd-n">{p.pocet}</span>
-            <span className="pd-z">{zak(p.pocet)}</span>
-            <span className="pd-nazev">{p.nazev}</span>
-            <span className="pd-tecky" aria-hidden="true">
-              {Array.from({ length: p.pocet }, (_, i) => (
-                <i key={i} style={{ background: BARVY_PASEM[p.barva] }} />
-              ))}
+      <p className="muted small">Jeden pruh je celá třída. Každý díl je jedno pásmo celkového skóre a číslo v něm říká, kolik žáků do něj patří. Jen počty, žádná jména, není to známka ani pořadí.</p>
+      <div className="rozlozeni-bar" role="img" aria-label={rozlozeni.map((p) => `${p.nazev}: ${p.pocet} ${zak(p.pocet)}`).join(', ')}>
+        {rozlozeni
+          .filter((p) => p.pocet > 0)
+          .map((p) => (
+            <span key={p.nazev} className={`seg ${p.barva}`} style={{ flex: p.pocet }}>
+              {p.pocet}
             </span>
+          ))}
+      </div>
+      <ul className="rozlozeni-legenda" role="list">
+        {rozlozeni.map((p) => (
+          <li key={p.nazev}>
+            <i className={`bod ${p.barva}`} />
+            {p.nazev}: <b>{p.pocet}</b>
           </li>
         ))}
       </ul>
@@ -377,8 +391,7 @@ function Doporuceni({ silna, rozvoj, otevrene = false }: { silna?: { nazev: stri
           Doporučení: jak s výsledky pracovat
           <small>Co zkusit se třídou a jak čísla číst</small>
         </span>
-        <span className="small muted dop-rozbalit">Zobrazit více ▾</span>
-        <span className="small muted dop-zabalit">Zobrazit méně ▴</span>
+        <span className="dop-toggle" aria-hidden="true" />
       </summary>
       <div className="doporuceni-obsah">
         {(silna?.krok || rozvoj?.krok) && (
@@ -461,8 +474,8 @@ export function KartaSkoly({ nazev, souhrn }: { nazev: string; souhrn: SouhrnSko
       {souhrn.stav === 'ok' ? (
         <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
           <div className="kpi">
-            <div className="n">{souhrn.pocetDohralo}</div>
-            <div className="l">dohrálo z {souhrn.pocetHracu}</div>
+            <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} />
+            <div className="l">hru dohrálo</div>
           </div>
           <div className="kpi">
             <Kruh hodnota={souhrn.celkem} />
@@ -510,12 +523,16 @@ export function PrehledTrid({
           const ok = tridy.filter((t) => t.souhrn.stav === 'ok') as Array<{ souhrn: Extract<SouhrnTridy, { stav: 'ok' }> }>
           const hraci = ok.reduce((a, t) => a + t.souhrn.pocetHracu, 0)
           const dohralo = ok.reduce((a, t) => a + t.souhrn.pocetDohralo, 0)
+          // Průměrné skóre tříd: vážené počtem žáků, kteří hru dohráli
+          const sOk = ok.filter((t) => typeof t.souhrn.celkem === 'number')
+          const vahy = sOk.reduce((a, t) => a + t.souhrn.pocetDohralo, 0)
+          const prumerTrid = vahy ? Math.round(sOk.reduce((a, t) => a + (t.souhrn.celkem ?? 0) * t.souhrn.pocetDohralo, 0) / vahy) : null
           return (
-            <aside className="card hero-panel" aria-label="Vaše třídy v kostce">
-              <p className="hero-panel-nadpis">Vaše třídy v kostce</p>
-              <Kruh hodnota={hraci ? Math.round((dohralo / hraci) * 100) : null} velikost="xl" popisek="dohrálo" />
+            <aside className="card hero-panel" aria-label="Jak si vedou vaše třídy">
+              <p className="hero-panel-nadpis">Jak si vedou vaše třídy</p>
+              <Kruh hodnota={prumerTrid} velikost="xl" popisek="průměr" />
               <p className="hero-panel-pod">
-                <strong>{dohralo}</strong> z {hraci} žáků · {tridy.length} {tridy.length === 1 ? 'třída' : tridy.length < 5 ? 'třídy' : 'tříd'}
+                průměrné skóre žáků · hru dohrálo <strong>{dohralo}/{hraci}</strong>
               </p>
             </aside>
           )
@@ -537,30 +554,23 @@ export function PrehledTrid({
   )
 }
 
+function podil(d: number, n: number): number {
+  return n ? Math.round((d / n) * 100) : 0
+}
+
 function pasmoPro(v: number | null | undefined, pasma: Pasmo[]): string | undefined {
   if (typeof v !== 'number') return undefined
   return [...pasma].sort((a, b) => b.odSkore - a.odSkore).find((p) => v >= p.odSkore)?.barva
 }
 
 /** Moderní dlaždice s číslem: štítek nahoře, velké číslo, krátké vysvětlení. */
-function Ukazatel({ stitek, hodnota, pod, pasmo, children }: { stitek: string; hodnota: string; pod?: string; pasmo?: string; children?: ReactNode }) {
+function Ukazatel({ stitek, hodnota, pod, pasmo, kruh, children }: { stitek: string; hodnota?: string; pod?: string; pasmo?: string; kruh?: ReactNode; children?: ReactNode }) {
   return (
     <div className={`card ukazatel ${pasmo ?? ''}`}>
       <p className="uk-stitek">{stitek}</p>
-      <p className="uk-hodnota">{hodnota}</p>
+      {kruh ?? <p className="uk-hodnota">{hodnota}</p>}
       {children}
       {pod && <p className="uk-pod">{pod}</p>}
     </div>
-  )
-}
-
-/** Řada teček: kolik z kolika (plné = dohráli). */
-function Tecky({ z, celkem }: { z: number; celkem: number }) {
-  return (
-    <span className="uk-tecky" aria-hidden="true">
-      {Array.from({ length: Math.min(celkem, 40) }, (_, i) => (
-        <i key={i} className={i < z ? 'plna' : ''} />
-      ))}
-    </span>
   )
 }

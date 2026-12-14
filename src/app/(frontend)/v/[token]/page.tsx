@@ -251,7 +251,7 @@ export default async function StudentPage({
       {h.dokonceno && silneKlice.length > 0 && (
         <section>
           <h2>Tvoje silné stránky</h2>
-          <div className="grid g2">
+          <div className="grid g2 silne-mrizka">
             {silneKlice.map((k) => (
               <div className="tipbox silna" key={k}>
                 <div className="silna-hlava">

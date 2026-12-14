@@ -156,7 +156,6 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
 
       {/* Jedna karta: pásma (kolik žáků kde) + dovednosti třídy */}
       <section className="card prehled-tridy" id="pasma">
-        <p className="kicker">Celkový obraz</p>
         <h2>Jak jsou na tom žáci</h2>
         <div className="prehled-grid">
           <div>
@@ -177,6 +176,26 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
               legendaPrumer="Průměr všech hráčů"
               radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
             />
+            {rozdily.length > 0 && (() => {
+              const serRozdil = [...rozdily].sort((a, b) => b.d - a.d)
+              const nej = serRozdil[0]
+              const min = serRozdil[serRozdil.length - 1]
+              return (
+                <div className="srovnani-mini">
+                  <div>
+                    <span className="dov-label">Nejvíc nad průměrem</span>
+                    <b>{K[nej.k]?.nazev}</b>
+                    <span className={`chip ${nej.d >= 0 ? 'ok' : 'dev'}`}>{nej.d >= 0 ? '+' : '−'}{Math.abs(nej.d)} b.</span>
+                  </div>
+                  <div>
+                    <span className="dov-label">Nejvíc pod průměrem</span>
+                    <b>{K[min.k]?.nazev}</b>
+                    <span className={`chip ${min.d >= 0 ? 'ok' : 'dev'}`}>{min.d >= 0 ? '+' : '−'}{Math.abs(min.d)} b.</span>
+                  </div>
+                  <p className="small muted" style={{ gridColumn: '1 / -1', margin: 0 }}>b. = procentní body proti průměru všech hráčů.</p>
+                </div>
+              )
+            })()}
           </div>
         </div>
       </section>

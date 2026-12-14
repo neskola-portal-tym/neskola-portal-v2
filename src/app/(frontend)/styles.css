@@ -947,3 +947,13 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
 .chip.dev{background:var(--zlutabg);color:var(--zluta)}
 .citat.rozvoj{border-left-color:var(--zlutacara)}
 .note.nedohrali,.note{background:var(--zlutabg2)}
+/* třída: srovnání pod pruhy, ať jsou sloupce vyrovnané */
+.srovnani-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:16px;background:var(--bg);border-radius:14px;padding:14px 16px}
+.srovnani-mini>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.srovnani-mini b{font:700 18px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+/* student: karty silných stránek zarovnané (box „Kde se uplatníš“ začíná ve stejné výšce) */
+.silne-mrizka{grid-template-rows:auto 1fr}
+.silne-mrizka>.tipbox.silna{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:14px}
+.silne-mrizka .uplatneni{height:100%}
+@media(max-width:700px){.silne-mrizka{grid-template-rows:none}.silne-mrizka>.tipbox.silna{grid-row:auto;display:flex}}
+.silne-mrizka{align-items:stretch!important}.silne-mrizka .uplatneni{align-self:stretch}

@@ -100,7 +100,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
         <aside className="card tym-panel" aria-label="Nábor v kostce">
           <p className="tym-panel-nadpis">Nábor v kostce</p>
-          <Kruh hodnota={podilDohralo} velikost="xl" popisek="dohrálo" />
+          <Kruh hodnota={podilDohralo} text={`${dohrane.length}/${hraci.length}`} velikost="xl" popisek="dohrálo" />
           <p className="tym-panel-pocet">
             <strong>{dohrane.length}</strong> z {hraci.length} hráčů hru dohrálo
           </p>

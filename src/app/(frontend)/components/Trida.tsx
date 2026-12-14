@@ -65,8 +65,8 @@ export function KartaTridy({ nazev, skola, souhrn, odkaz }: { nazev: string; sko
         <>
           <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
             <div className="kpi">
-              <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} />
-              <div className="l">hru dohrálo</div>
+              <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} />
+              <div className="l">hru dohrálo ({souhrn.pocetDohralo} z {souhrn.pocetHracu})</div>
             </div>
             <div className="kpi">
               <Kruh hodnota={souhrn.celkem} />
@@ -144,36 +144,47 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
       />
 
       <div className="grid g4 ukazatele">
-        <Ukazatel stitek="Hráčů ze třídy" hodnota={String(souhrn.pocetHracu)} pod="hrálo náborovou hru" />
         <Ukazatel
           stitek="Hru dohrálo"
-          pod={nedohralo > 0 ? `${nedohralo} ještě chybí` : 'dohráli všichni'}
-          kruh={<Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} velikost="m" />}
+          pod={`${souhrn.pocetDohralo} z ${souhrn.pocetHracu} žáků`}
+          kruh={<Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} velikost="m" />}
         />
-        <Ukazatel stitek="Průměr třídy" hodnota={`${souhrn.celkem ?? '–'} %`} pod="celkové skóre" pasmo={pasmoPro(souhrn.celkem, pasma)} />
-        <Ukazatel stitek="Průměr všech hráčů" hodnota={`${prumer.celkem ?? '–'} %`} pod="pro srovnání" pasmo={pasmoPro(prumer.celkem, pasma)} />
+        <Ukazatel stitek="Průměr třídy" pod="celkové skóre třídy" kruh={<Kruh hodnota={souhrn.celkem} velikost="m" />} />
+        <Ukazatel stitek="Průměr všech hráčů" pod="pro srovnání" kruh={<Kruh hodnota={prumer.celkem} velikost="m" />} />
+        <Ukazatel stitek="Silná stránka třídy" pod={K[silna]?.nazev ?? ''} kruh={<Kruh hodnota={souhrn.kompetence[silna]} velikost="m" />} />
       </div>
 
-      {/* Graf pásem: kolik žáků je v jakém pásmu (jen počty, bez jmen) */}
-      {rozlozeni && rozlozeni.some((p) => p.pocet > 0) && <RozlozeniGraf rozlozeni={rozlozeni} pocetHracu={souhrn.pocetHracu} />}
+      {/* Jedna karta: pásma (kolik žáků kde) + dovednosti třídy */}
+      <section className="card prehled-tridy" id="pasma">
+        <p className="kicker">Celkový obraz</p>
+        <h2>Jak jsou na tom žáci</h2>
+        <div className="prehled-grid">
+          <div>
+            <h3>Kolik žáků je v jakém pásmu</h3>
+            <p className="muted small">Jen počty, žádná jména. Není to známka ani pořadí.</p>
+            {rozlozeni && rozlozeni.some((p) => p.pocet > 0) ? (
+              <RozlozeniGraf rozlozeni={rozlozeni} pocetHracu={souhrn.pocetHracu} />
+            ) : (
+              <p className="muted">Zatím žádná data.</p>
+            )}
+          </div>
+          <div id="dovednosti">
+            <h3>V čem je třída silná</h3>
+            <p className="muted small">Průměr třídy po dovednostech. Čárka je průměr všech hráčů.</p>
+            <Pruhy
+              pasma={pasma}
+              legendaJa="Průměr třídy"
+              legendaPrumer="Průměr všech hráčů"
+              radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="grid g2">
-        <div className="card" id="dovednosti">
-          <p className="kicker">Detail po dovednostech</p>
-          <h2>V čem je třída silná</h2>
-          <p className="muted small">
-            Z těchto dovedností se skládá <a href="#pasma">celkové skóre výše</a>. Čárka je průměr všech hráčů. Počítá se jen z těch, kdo hru dohráli.
-          </p>
-          <Pruhy
-            pasma={pasma}
-            legendaJa="Průměr třídy"
-            legendaPrumer="Průměr všech hráčů"
-            radky={KOMPETENCE_KLICE.map((k) => ({ label: K[k]?.nazev ?? k, v: souhrn.kompetence[k], avg: prumer.kompetence[k] }))}
-          />
-        </div>
         <div className="card radar-karta">
           <h2>Profil třídy</h2>
-          <p className="muted small">Zelená plocha je třída, čárkovaná čára průměr všech hráčů. Na první pohled vidíte, kde se třída od ostatních liší.</p>
+          <p className="muted small">Zelená plocha je třída, čárkovaná čára průměr všech hráčů.</p>
           <Radar
             popis="Paprskový graf kompetencí třídy"
             popisky={popisky}
@@ -185,6 +196,18 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
           <div className="legend">
             <span><i className="me" />třída</span>
             <span><i className="av" />průměr všech hráčů</span>
+          </div>
+        </div>
+        <div className="stack" style={{ gap: 16 }}>
+          <div className="tipbox">
+            <h3>Silná stránka třídy: {K[silna]?.nazev}</h3>
+            <p style={{ margin: 0 }}>V průměru třídy vychází nejvýš. Žáci, kterým to jde, si ve výsledku přečtou:</p>
+            <blockquote className="citat">{K[silna]?.silnaStranka}</blockquote>
+          </div>
+          <div className="tipbox rozvoj">
+            <h3>Prostor k rozvoji: {K[rozvoj]?.nazev}</h3>
+            <p style={{ margin: 0 }}>Tady má třída nejvíc prostoru růst. Žáci dostávají tip:</p>
+            <blockquote className="citat rozvoj">{K[rozvoj]?.tip}</blockquote>
           </div>
         </div>
       </section>
@@ -224,7 +247,7 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
               </ul>
             )}
           </div>
-          <div className="tipbox">
+          <div className="tipbox rozvoj">
             <h3>Co by pomohlo posílit</h3>
             <p className="small muted" style={{ marginTop: 0 }}>Pod průměrem všech hráčů.</p>
             {poslit.length === 0 ? (
@@ -252,18 +275,6 @@ export function DetailTridy({ nazev, skola, souhrn, prumer, K, pasma, rozlozeni,
         </section>
       )}
 
-      <section className="grid g2">
-        <div className="tipbox">
-          <h3>Silná stránka třídy: {K[silna]?.nazev}</h3>
-          <p style={{ margin: 0 }}>V průměru třídy vychází nejvýš. Žáci, kterým to jde, si ve výsledku přečtou:</p>
-          <blockquote className="citat">{K[silna]?.silnaStranka}</blockquote>
-        </div>
-        <div className="tipbox">
-          <h3>Prostor k rozvoji: {K[rozvoj]?.nazev}</h3>
-          <p style={{ margin: 0 }}>Tady má třída nejvíc prostoru růst. Žáci dostávají tip:</p>
-          <blockquote className="citat rozvoj">{K[rozvoj]?.tip}</blockquote>
-        </div>
-      </section>
 
       <OdpadaniTridy odpadani={souhrn.odpadani} pocetHracu={souhrn.pocetHracu} />
 
@@ -346,10 +357,7 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
   const nizsi = rozlozeni.slice(2).reduce((s, p) => s + p.pocet, 0)
   const zak = (n: number) => (n === 1 ? 'žák' : n >= 2 && n <= 4 ? 'žáci' : 'žáků')
   return (
-    <section className="card" id="pasma">
-      <p className="kicker">Celkový obraz</p>
-      <h2>Jak jsou na tom žáci celkově</h2>
-      <p className="muted small">Kolik žáků třídy je v jakém pásmu celkového skóre. Jen počty, žádná jména. Není to známka ani pořadí.</p>
+    <>
       <div className="rozlozeni-kolac">
         <div
           className="kolac"
@@ -358,8 +366,8 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
           style={{ background: kolacGradient(rozlozeni) }}
         >
           <span className="kolac-in">
-            <b>{rozlozeni.reduce((a, p) => a + p.pocet, 0)}</b>
-            <small>žáků</small>
+            <b>{celkem}</b>
+            <small>{zak(celkem)}</small>
           </span>
         </div>
         <ul className="kolac-legenda" role="list">
@@ -367,22 +375,21 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
             <li key={p.nazev} className={p.pocet === 0 ? 'nula' : ''}>
               <i className={`bod ${p.barva}`} />
               <span className="kl-nazev">{p.nazev}</span>
-              <b className={`kl-n ${p.barva}`}>{p.pocet}</b>
+              <b className={`kl-n ${p.barva}`}>
+                {p.pocet} <small>{zak(p.pocet)}</small>
+              </b>
             </li>
           ))}
         </ul>
       </div>
-      <p className="muted small" style={{ margin: '10px 0 0' }}>Do grafu se počítá {celkem} z {pocetHracu} žáků třídy, tedy ti, kteří hru dohráli.</p>
+      <p className="muted small" style={{ margin: '10px 0 0' }}>Počítá se {celkem} z {pocetHracu} žáků, kteří hru dohráli.</p>
       <p className="k-cemu">
         <span className="dov-label">K čemu to je</span>
         {nizsi * 2 >= celkem
-          ? 'Většina žáků je v nižších pásmech. Vyplatí se věnovat třídě čas a ukázat jim, že rozvoj je normální: u většiny z nich jde o začátek, ne o limit.'
-          : 'Většina žáků je v silnějších pásmech. Můžete na tom stavět: povzbuďte je, ať své silné stránky využijí třeba v projektu, a nasměrujte je dál.'}
+          ? 'Většina žáků je v nižších pásmech. Ukažte jim, že rozvoj je normální: u většiny jde o začátek, ne o limit.'
+          : 'Většina žáků je v silnějších pásmech. Povzbuďte je, ať své silné stránky využijí třeba v projektu.'}
       </p>
-      <p className="small" style={{ margin: '12px 0 0' }}>
-        <a href="#dovednosti">Podrobně po dovednostech ↓</a> Tam vidíte, ze kterých dovedností se toto celkové skóre skládá.
-      </p>
-    </section>
+    </>
   )
 }
 
@@ -479,8 +486,8 @@ export function KartaSkoly({ nazev, souhrn }: { nazev: string; souhrn: SouhrnSko
       {souhrn.stav === 'ok' ? (
         <div className="grid g4" style={{ gap: 10, alignItems: 'center' }}>
           <div className="kpi">
-            <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} text={`${souhrn.pocetDohralo}/${souhrn.pocetHracu}`} />
-            <div className="l">hru dohrálo</div>
+            <Kruh hodnota={podil(souhrn.pocetDohralo, souhrn.pocetHracu)} />
+            <div className="l">hru dohrálo ({souhrn.pocetDohralo} z {souhrn.pocetHracu})</div>
           </div>
           <div className="kpi">
             <Kruh hodnota={souhrn.celkem} />

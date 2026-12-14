@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { KompetenceKlic } from '@/lib/hra'
-import { aktualniUzivatel, DEMO_MODE } from '@/lib/server'
+import { aktualniUzivatel } from '@/lib/server'
 import { Radar } from './components/Radar'
 import { Psani } from './components/Psani'
 import { Znacka } from './components/Znacka'
@@ -51,18 +51,22 @@ export default async function HomePage() {
       {/* ===== B) VSTUP: učitel / tým a student vedle sebe ===== */}
       <section className="vstup" aria-label="Kam chcete jít">
         <div className="card vstup-karta">
-          <p className="vstup-kdo">Učitel nebo tým IT NeŠkoly</p>
-          <h2>Přihlaste se k výsledkům</h2>
+          <p className="vstup-ikona" aria-hidden="true">U·T</p>
+          <h2>Učitel nebo tým IT NeŠkoly</h2>
+          <p className="vstup-pod">Přihlaste se k výsledkům</p>
           <p>E-mailem a heslem. Uvidíte souhrny svých tříd, tým celý nábor.</p>
           <Link className="btn vstup-btn" href="/prihlaseni">
             Přihlásit se →
           </Link>
         </div>
         <div className="card vstup-karta student">
-          <p className="vstup-kdo">Student</p>
-          <h2>Výsledek máš v e-mailu</h2>
+          <p className="vstup-ikona" aria-hidden="true">Ž</p>
+          <h2>Student</h2>
+          <p className="vstup-pod">Výsledek máš v e-mailu</p>
           <p>Otevři osobní odkaz z e-mailu. Heslo nepotřebuješ a přihlašovat se nemusíš.</p>
-          <a className="vstup-odkaz" href="#kontakt">Ztratil se ti odkaz? Napiš nám</a>
+          <a className="btn ghost vstup-btn" href="#kontakt">
+            Ztratil se ti odkaz? Napiš nám
+          </a>
         </div>
       </section>
 
@@ -94,13 +98,6 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      {/* ===== D) Ukázková verze: nápověda pro porotu ===== */}
-      {DEMO_MODE && (
-        <p className="note">
-          Vyzkoušejte si to: přihlaste se jako tým a v části <strong>Hráči</strong> klikněte u hráče na <strong>Zobrazit</strong>. Uvidíte pohled studenta,
-          a v horní nabídce <strong>Zobrazit jako</strong> i pohled učitele.
-        </p>
-      )}
     </div>
   )
 }

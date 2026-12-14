@@ -83,38 +83,36 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
         </div>
         <aside className="card tym-panel" aria-label="Nábor v kostce">
           <p className="tym-panel-nadpis">Nábor v kostce</p>
-          <Kruh hodnota={podilDohralo} text={`${dohrane.length}/${hraci.length}`} velikost="xl" popisek="dohrálo" />
-          <p className="tym-panel-pocet">
-            <strong>{dohrane.length}</strong> z {hraci.length} hráčů hru dohrálo
-          </p>
+          <div className="tym-kruhy">
+            <div>
+              <Kruh hodnota={podilDohralo} velikost="l" />
+              <b>Hru dohrálo</b>
+              <small>{dohrane.length} z {hraci.length} hráčů</small>
+            </div>
+            {nejsilnejsi && (
+              <div>
+                <Kruh hodnota={kompetenceVsech[nejsilnejsi]} velikost="l" />
+                <b>Nejsilnější</b>
+                <small>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</small>
+              </div>
+            )}
+            {nejslabsi && (
+              <div>
+                <Kruh hodnota={kompetenceVsech[nejslabsi]} velikost="l" />
+                <b>Prostor k růstu</b>
+                <small>{K[nejslabsi]?.nazev ?? nejslabsi}</small>
+              </div>
+            )}
+          </div>
+          {nedohralo > 0 && (
+            <p className="tym-panel-pozor">
+              <b>{nedohralo} hráčů</b> ještě nedohrálo. Připomeňte jim hru.
+            </p>
+          )}
         </aside>
       </section>
 
-      <ul className="postrehy" aria-label="Postřehy z náboru">
-        {nedohralo > 0 && (
-          <li className="pozor">
-            <span className="po-stitek">Ještě nedohrálo</span>
-            <span className="po-hodnota">{nedohralo} hráčů</span>
-            <span className="po-text">Připomenout jim hru je nejrychlejší cesta k více dohraným.</span>
-          </li>
-        )}
-        {nejsilnejsi && (
-          <li>
-            <span className="po-stitek">Nejsilnější kompetence</span>
-            <span className="po-hodnota">{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</span>
-            <span className="po-text">průměr všech hráčů {kompetenceVsech[nejsilnejsi]} %</span>
-          </li>
-        )}
-        {nejslabsi && (
-          <li>
-            <span className="po-stitek">Největší prostor k růstu</span>
-            <span className="po-hodnota">{K[nejslabsi]?.nazev ?? nejslabsi}</span>
-            <span className="po-text">průměr všech hráčů {kompetenceVsech[nejslabsi]} %</span>
-          </li>
-        )}
-      </ul>
-
-      <div className="grid g4">
+      <div className="grid g4 tym-kpi">
         <Kpi n={hraci.length} l="hráčů celkem" />
         <Kpi n={dohrane.length} l="hru dohrálo" />
         <Kpi n={hraci.length - dohrane.length} l="ještě nedohrálo" />
@@ -136,7 +134,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="grid g2">
         <div className="card" id="tridy">
           <h2>Podle škol a tříd</h2>
-          <p className="small muted">První kruh: kolik hráčů z kolika hru dohrálo. Druhý kruh: jejich průměrné skóre.</p>
+          <p className="small muted">První kruh: kolik procent hráčů hru dohrálo. Druhý kruh: jejich průměrné skóre.</p>
           <ul className="skupiny">
             {[...skupiny.entries()]
               .sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs')))
@@ -152,8 +150,8 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
                     </div>
                     <div className="sk-kruhy">
                       <div>
-                        <Kruh hodnota={podil} text={`${d.length}/${hs.length}`} velikost="s" />
-                        <small>dohrálo</small>
+                        <Kruh hodnota={podil} velikost="s" />
+                        <small>dohrálo {d.length}/{hs.length}</small>
                       </div>
                       <div>
                         <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />

@@ -189,6 +189,10 @@ export default async function KnihovnaPage() {
             <Kruh hodnota={42} velikost="s" />
             <div className="l">kruh malý: k rozvoji</div>
           </div>
+          <div className="card kpi">
+            <Kruh hodnota={89} text="8/9" velikost="m" />
+            <div className="l">kruh s počtem: 8 z 9 dohrálo</div>
+          </div>
         </div>
         <p className="small muted">
           Kruh se vyplní podle procent a obarví podle pásma. <Puvod manual={false} />

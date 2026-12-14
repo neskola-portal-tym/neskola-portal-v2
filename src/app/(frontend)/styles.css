@@ -15,7 +15,7 @@
  --top:#2f5f17;--ok:#70B746;--mid:#e0b43a;--dev:#e8854a;
  --shadow:0 6px 24px light-dark(rgba(40,40,40,.08),rgba(0,0,0,.4))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Roboto Condensed",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
 h1{font-size:clamp(28px,6vw,44px)}h2{font-size:clamp(21px,3.4vw,27px)}h3{font-size:19px}
 a{color:var(--gink)}p{margin:0 0 .8em}
@@ -29,7 +29,7 @@ main{padding:clamp(22px,4vw,44px) 0 64px}
 .sim{background:var(--brand-dk);color:#fff;font-size:14px}
 .sim .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
 .sim a{color:#fff;font-weight:600}
-.tag{display:inline-block;background:#ffd84d;color:#2b2b2b;font:700 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.04em}
+.tag{display:inline-block;background:#ffd84d;color:#2b2b2b;font:700 12px/1 "Roboto Condensed",sans-serif;padding:5px 8px;border-radius:6px;letter-spacing:.04em}
 
 
 /* ===== Hlavička ===== */
@@ -122,7 +122,7 @@ header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:
 label{display:block;font-weight:600;margin-top:6px}
 input,select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:6px 0 14px}
 .demo{display:grid;gap:8px;margin-top:10px}
-.demo button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.demo button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 15px "Roboto Condensed",system-ui,sans-serif;cursor:pointer}
 .err{color:var(--warn);font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}td.r,th.r{text-align:right}
 .scroll{overflow-x:auto}
@@ -201,7 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betw
 .logo-plocha{display:grid;place-items:center;padding:28px 34px;border-radius:14px;border:1px solid var(--line);background:#fff;min-height:120px}
 .logo-plocha.tma{background:#404040}.logo-plocha img{height:46px;width:auto}
 .ukazka-h{font:700 34px/1.1 "Roboto Condensed",sans-serif;margin:0 0 4px}
-.ukazka-t{font:400 22px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 4px}
+.ukazka-t{font:400 22px/1.3 "Roboto Condensed",sans-serif;margin:0 0 4px}
 .kpi .kruh.s{margin:0 auto 4px}
 
 
@@ -219,7 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betw
 /* ===== Rohy (zelená karta se závorkami) a komponenta radar ===== */
 
 .rohy{position:relative;padding:clamp(30px,5vw,42px)}.rohy::before,.rohy::after{content:"";position:absolute;width:28px;height:28px;border:5px solid var(--brand)}.rohy::before{left:12px;top:12px;border-right:0;border-bottom:0}.rohy::after{right:12px;bottom:12px;border-left:0;border-top:0;border-color:#B7B7B7}
-.radar{width:100%;max-width:420px;display:block;margin:4px auto 0;overflow:visible}.rdr-grid{fill:none;stroke:var(--line);stroke-width:1}.rdr-label{font:600 14px "IBM Plex Sans",sans-serif;fill:var(--mute)}.rdr-area{stroke-width:2.5;stroke-linejoin:round}.rdr-ja{fill:light-dark(rgba(122,182,72,.32),rgba(140,195,93,.28));stroke:var(--g)}.rdr-prumer{fill:none;stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.6;opacity:.6}.rdr-dot{fill:var(--g);stroke:var(--card);stroke-width:2}.rdr-grow{transform-origin:0 0;animation:rdrgrow 1s cubic-bezier(.2,.9,.3,1.15) both}@keyframes rdrgrow{from{transform:scale(0);opacity:0}}@media(prefers-reduced-motion:reduce){.rdr-grow{animation:none}}.legend i.me{background:var(--g2)}.legend i.av{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0;background:none}
+.radar{width:100%;max-width:420px;display:block;margin:4px auto 0;overflow:visible}.rdr-grid{fill:none;stroke:var(--line);stroke-width:1}.rdr-label{font:600 14px "Roboto Condensed",sans-serif;fill:var(--mute)}.rdr-area{stroke-width:2.5;stroke-linejoin:round}.rdr-ja{fill:light-dark(rgba(122,182,72,.32),rgba(140,195,93,.28));stroke:var(--g)}.rdr-prumer{fill:none;stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.6;opacity:.6}.rdr-dot{fill:var(--g);stroke:var(--card);stroke-width:2}.rdr-grow{transform-origin:0 0;animation:rdrgrow 1s cubic-bezier(.2,.9,.3,1.15) both}@keyframes rdrgrow{from{transform:scale(0);opacity:0}}@media(prefers-reduced-motion:reduce){.rdr-grow{animation:none}}.legend i.me{background:var(--g2)}.legend i.av{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0;background:none}
 
 
 /* ===== Úvodní stránka ===== */
@@ -287,7 +287,7 @@ footer .paticka .wrap{display:grid;gap:18px 40px}
 .nav-menu-list{display:none;position:absolute;right:0;top:100%;min-width:280px;max-width:86vw;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:30;text-align:left}
 .nav-menu:hover .nav-menu-list,.nav-menu:focus-within .nav-menu-list{display:block}
 .nav-menu-nadpis{margin:6px 10px 2px;font:700 12px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.nav .nav-menu-list a{display:block;padding:8px 10px;border-radius:8px;font:500 15px "IBM Plex Sans",sans-serif}
+.nav .nav-menu-list a{display:block;padding:8px 10px;border-radius:8px;font:500 15px "Roboto Condensed",sans-serif}
 .nav .nav-menu-list a:hover{background:var(--soft);color:var(--gink)}
 .btn{transition:transform .15s,filter .15s}
 @media(hover:hover){
@@ -386,7 +386,7 @@ h2{margin-bottom:.6em}
 @property --pk{syntax:'<number>';inherits:false;initial-value:0}
 .kruh{--pk:var(--p);background:conic-gradient(var(--c) calc(var(--pk) * 1%),light-dark(#e3e6e0,#3a3a3a) 0)}
 .kruh .in{align-content:center;text-align:center}
-.kruh .in small{display:block;margin-top:4px;font:600 14px/1.1 "IBM Plex Sans",sans-serif;color:var(--mute)}
+.kruh .in small{display:block;margin-top:4px;font:600 14px/1.1 "Roboto Condensed",sans-serif;color:var(--mute)}
 .kruh.xl{width:clamp(170px,40vw,220px);height:clamp(170px,40vw,220px)}
 .kruh.xl .in{width:calc(100% - 38px);height:calc(100% - 38px);font-size:clamp(38px,8vw,52px)}
 .kruh.m .in small{display:none}
@@ -499,7 +499,7 @@ footer .paticka .wrap.paticka-grid{gap:28px 56px;align-items:center}
 .paticka-dole{margin-top:36px;padding-top:20px}
 
 /* Zpráva pro třídu: bez rámečku, jako měkká kartička */
-.nedohrali-zprava textarea,#pripomenuti{border:0;background:var(--soft);border-radius:12px;padding:14px 16px;font:15px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
+.nedohrali-zprava textarea,#pripomenuti{border:0;background:var(--soft);border-radius:12px;padding:14px 16px;font:15px/1.6 "Roboto Condensed",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
 .nedohrali-zprava textarea:focus,#pripomenuti:focus{outline:2px solid var(--brand);outline-offset:2px}
 .nedohrali-hlava{grid-template-columns:1fr}
 
@@ -560,7 +560,7 @@ details.doporuceni{background:var(--card);border:2px solid #70b746;border-left-w
 details.doporuceni summary{display:flex;align-items:center;gap:16px;padding:18px 22px}
 .dop-ikona{flex:0 0 40px;height:40px;border-radius:50%;background:#70b746;color:#1f3a0e;display:grid;place-items:center;font:700 22px/1 "Roboto Condensed",sans-serif}
 .dop-nadpis{flex:1;font:700 21px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
-.dop-nadpis small{display:block;font:400 14px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:2px}
+.dop-nadpis small{display:block;font:400 14px/1.4 "Roboto Condensed",sans-serif;color:var(--mute);margin-top:2px}
 .dop-rozbalit,.dop-zabalit{background:var(--soft);color:var(--gink)!important;border-radius:99px;padding:6px 14px;font-weight:700}
 /* ukazatele (místo starých KPI) */
 .ukazatel{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-top:6px solid #70b746}
@@ -652,7 +652,7 @@ body{background-image:linear-gradient(180deg,light-dark(#e1efd3,#1d2618) 0,trans
 .zprava{background:var(--card);border-radius:16px;padding:20px 22px}
 .zprava label{display:block;font:700 20px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink);margin:0 0 4px}
 .zprava .small{margin:0 0 12px}
-.zprava textarea{width:100%;border:0!important;outline:0;background:var(--soft);border-radius:12px;padding:16px 18px;font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
+.zprava textarea{width:100%;border:0!important;outline:0;background:var(--soft);border-radius:12px;padding:16px 18px;font:16px/1.6 "Roboto Condensed",system-ui,sans-serif;color:var(--ink);resize:vertical;box-shadow:none}
 .zprava textarea:focus{box-shadow:0 0 0 2px var(--brand)}
 .zprava-akce{margin:14px 0 0}
 
@@ -819,7 +819,7 @@ section.vstup .btn.ghost{background:var(--card);color:var(--gink);border:2px sol
 .prehled-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;margin-top:10px}
 @media(max-width:860px){.prehled-grid{grid-template-columns:1fr}}
 .prehled-grid h3{margin:0 0 4px}
-.kl-n small{font:400 14px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.kl-n small{font:400 14px "Roboto Condensed",sans-serif;color:var(--mute)}
 .kolac-legenda{min-width:200px}
 /* patička: všechno bílé */
 .pk-text>span{color:#fff!important}
@@ -927,7 +927,7 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
 .uplat-hned{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
 .silna-nazev{margin:0 0 2px;font:700 13px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .silna-veta{font:700 19px/1.3 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
-.silna-veta .veta{font:400 15px/1.5 "IBM Plex Sans",sans-serif;color:var(--ink)}
+.silna-veta .veta{font:400 15px/1.5 "Roboto Condensed",sans-serif;color:var(--ink)}
 
 /* ===== Doplňky 17: upozornění a rozvoj žlutě (sjednocení, místo oranžové/červené) ===== */
 :root{--zlutabg:light-dark(#fbf0cf,#3a3216);--zlutabg2:light-dark(#fdf6e1,#2f2a16);--zluta:light-dark(#7a5b00,#f0d27a);--zlutacara:#e2b33a}
@@ -996,3 +996,7 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
   .prehled-grid>div+div{margin-top:18px}
   h2,h3,.kicker{break-after:avoid!important;page-break-after:avoid!important}
 }
+/* písmo podle manuálu: Roboto Condensed (text regular, nadpisy bold); trochu větší kvůli čitelnosti úzkého písma */
+body{font:17px/1.55 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.005em}
+input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+.radar text,.rdr-label{font-family:"Roboto Condensed","Arial Narrow",sans-serif}

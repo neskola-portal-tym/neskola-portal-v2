@@ -131,9 +131,9 @@ export default async function KnihovnaPage() {
             </p>
           </div>
           <div>
-            <p className="ukazka-t">IBM Plex Sans pro delší text</p>
+            <p className="ukazka-t">Roboto Condensed Regular pro text</p>
             <p className="small muted">
-              Běžný text. Úzké písmo se v odstavcích čte hůř, proto tady pro text volíme široké. <Puvod manual={false} />
+              Běžný text, popisky a formuláře. Stejná rodina písma jako nadpisy, jen v běžné tloušťce a o kousek větší (17 px), aby se úzké písmo dobře četlo. <Puvod manual />
             </p>
           </div>
         </div>

@@ -63,16 +63,16 @@ section:nth-of-type(even){background:linear-gradient(160deg,#f7f9f3,#edf4e5)}
 .body li b{display:block;font-family:"Roboto Condensed",sans-serif;font-size:19px}
 .resili{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(40,60,25,.07)}
 .resili div{padding:14px 18px}
-.resili div:first-child{background:#fde3d2}.resili div:last-child{background:#e3f0d6}
+.resili div:first-child{background:#fbf0cf}.resili div:last-child{background:#e3f0d6}
 .lbl{display:block;font:700 13px/1.2 "Roboto Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.resili div:first-child .lbl{color:#9b4a08}.resili div:last-child .lbl{color:#33691a}
+.resili div:first-child .lbl{color:#7a5b00}.resili div:last-child .lbl{color:#33691a}
 .pr{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(40,60,25,.07);margin-bottom:12px}
 .pr>div{padding:16px 22px}
-.pr .l{background:#fde3d2}.pr .r{background:#e3f0d6}
+.pr .l{background:#fbf0cf}.pr .r{background:#e3f0d6}
 .pr .s{background:#e3f0d6;display:grid;place-items:center;color:var(--brand);font-size:28px;font-weight:700;padding:0 6px}
-.pr .l .lbl{color:#9b4a08}.pr .r .lbl{color:#33691a}
-.riz{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--card);border-left:7px solid #e8854a;border-radius:16px;padding:16px 22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,60,25,.07)}
-.riz .lbl{color:#c0560f}.riz .t{color:#c0560f;font-weight:600}
+.pr .l .lbl{color:#7a5b00}.pr .r .lbl{color:#33691a}
+.riz{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--card);border-left:7px solid #e2b33a;border-radius:16px;padding:16px 22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,60,25,.07)}
+.riz .lbl{color:#7a5b00}.riz .t{color:#7a5b00;font-weight:600}
 .riz .lbl.z{color:var(--g2)}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font:700 15px/1.2 "Roboto Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);border-bottom:3px solid var(--brand);padding:0 14px 10px 0}
@@ -112,6 +112,18 @@ footer a{color:#9fd679}
   </div>
 </header>
 
+<section id="problem">
+  <div class="wrap">
+    <p class="krok">01 · Problém</p>
+    <h2>Výsledky hry chodily jen jako PDF v e-mailu</h2>
+    <div class="m3">
+      <div class="karta"><h3>Hráč</h3><p>Dostane PDF a neví, co s ním dál. Někdy mu e-mail vůbec nepřijde.</p></div>
+      <div class="karta"><h3>Učitel</h3><p>Nemá přehled o třídě. A přitom nesmí vidět jména ani výsledky jednotlivců.</p></div>
+      <div class="karta"><h3>Tým IT NeŠkoly</h3><p>Neví, kolik lidí hru dohrálo a komu ji připomenout.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="cilovka">
   <div class="wrap">
     <p class="krok">01 · Pro koho</p>
@@ -131,7 +143,7 @@ footer a{color:#9fd679}
     <h2>Co zadání chtělo a jak to vypadá</h2>
     <div class="m3">
       <div class="zad"><img src="/case-study/phone1.jpg" alt="Úvod výsledku studenta na mobilu"><div><span class="ok">✓ splněno</span><h3>Student na mobilu</h3><p>osobní odkaz z e-mailu, bez hesla</p></div></div>
-      <div class="zad"><img class="cele" src="/case-study/pasma.jpg" alt="Pásma třídy jako dlaždice s počty"><div><span class="ok">✓ splněno</span><h3>Učitel jen souhrny</h3><p>počty v pásmech, žádná jména</p></div></div>
+      <div class="zad"><img class="cele" src="/case-study/pasma.jpg" alt="Koláč pásem třídy a dovednosti proti průměru"><div><span class="ok">✓ splněno</span><h3>Učitel jen souhrny</h3><p>počty v pásmech, žádná jména</p></div></div>
       <div class="zad"><img src="/case-study/phone2.jpg" alt="Další dovednosti v kruzích s pásmy"><div><span class="ok">✓ splněno</span><h3>Žádný žebříček</h3><p>pásma slovy podle vlastního skóre</p></div></div>
       <div class="zad"><img class="cele" src="/case-study/malo.jpg" alt="Souhrn školy se neukáže"><div><span class="ok">✓ splněno</span><h3>Soukromí</h3><p>malou skupinu ani školu neukážeme</p></div></div>
       <div class="zad"><img class="cele" src="/case-study/admin.jpg" alt="Administrace Payload"><div><span class="ok">✓ splněno</span><h3>Texty bez programátora</h3><p>vše v administraci</p></div></div>
@@ -171,7 +183,7 @@ footer a{color:#9fd679}
         <ol class="body">
           <li><b>Silná stránka hned v nadpisu</b>„Tvoje silná stránka je logické myšlení.“</li>
           <li><b>Kruhy podle procent</b>Barva podle pásma. Bez známky a pořadí.</li>
-          <li><b>Co dál</b>Tipy, odznaky, druhé kolo hry a praxe ve firmách.</li>
+          <li><b>Kde se uplatníš</b>Obor, práce, které tě můžou bavit, a co zkusit hned.</li>
         </ol>
         <div class="resili"><div><span class="lbl">Co jsme řešili</span>Samotné číslo studentovi nic neřekne.</div><div><span class="lbl">Jak jsme to vyřešili</span>Silnou stránku píšeme slovy a ke každé přidáme tip.</div></div>
       </div>
@@ -182,9 +194,9 @@ footer a{color:#9fd679}
       <img class="snimek" src="/case-study/trida2.jpg" alt="Souhrn třídy 3.A">
       <div>
         <ol class="body">
-          <li><b>Třída v kostce</b>Průměr třídy proti všem hráčům a kolik dohrálo.</li>
-          <li><b>Pásma jako dlaždice</b>Kolik žáků je v jakém pásmu. Tečka = žák, bez jména.</li>
-          <li><b>Co s tím ve výuce</b>Doporučení a hotová zpráva pro žáky, kteří nedohráli.</li>
+          <li><b>Vše v procentech</b>Kruhy: kolik dohrálo, průměr třídy, průměr všech, silná stránka.</li>
+          <li><b>Koláč pásem</b>Kolik žáků je v jakém pásmu. Jen počty, žádná jména.</li>
+          <li><b>Kde žáci odpadají</b>Žlutě: akty hry, kolik nedohrálo a hotová zpráva pro třídu.</li>
         </ol>
         <div class="resili"><div><span class="lbl">Co jsme řešili</span>Učitel by chtěl vidět konkrétní žáky, ale nesmí.</div><div><span class="lbl">Jak jsme to vyřešili</span>Jen počty v pásmech a zpráva pro celou třídu.</div></div>
       </div>
@@ -195,8 +207,8 @@ footer a{color:#9fd679}
       <img class="snimek" src="/case-study/tym2.jpg" alt="Přehled náboru pro tým">
       <div>
         <ol class="body">
-          <li><b>Nábor v kostce</b>Kolik dohrálo, nejsilnější kompetence a prostor k růstu.</li>
-          <li><b>Hru dohrálo 8/10</b>Pod každou třídou, číslo v barvě pásma.</li>
+          <li><b>Nábor v kostce</b>Tři kruhy: kolik dohrálo, nejsilnější kompetence, prostor k růstu.</li>
+          <li><b>Dva kruhy u třídy</b>Kolik procent dohrálo a jejich průměrné skóre.</li>
           <li><b>Akce</b>Najít hráče, nový odkaz, Zobrazit jako (student, třída, škola, učitel), CSV.</li>
         </ol>
         <div class="resili"><div><span class="lbl">Co jsme řešili</span>Dlouhý seznam hráčů s odkazy by byl riziko.</div><div><span class="lbl">Jak jsme to vyřešili</span>Hráči se ukážou až po hledání. CSV je bez odkazů.</div></div>
@@ -226,6 +238,18 @@ footer a{color:#9fd679}
         <img class="snimek" src="/case-study/e404.jpg" alt="Stránka 404 ve stylu terminálu" style="margin-bottom:18px">
         <div class="karta"><h3>Proč 404 a ne „zakázáno“</h3><p>Hláška „nemáte přístup“ by prozradila, že třída existuje. 404 nic neprozradí. Naše 404 je navíc hravá: terminál a hra had.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="soukromi">
+  <div class="wrap">
+    <p class="krok">03 · Soukromí</p>
+    <h2>Nikdo není hodnocený ani porovnávaný</h2>
+    <div class="m3">
+      <div class="karta"><h3>Od 5 hráčů</h3><p>Souhrn třídy se ukáže, až hru dohraje aspoň 5 žáků. Jinak je tam „Málo dat“.</p></div>
+      <div class="karta"><h3>Žádná jména</h3><p>Učitel nevidí, kdo hru nedohrál. Připomínku pošle celé třídě najednou.</p></div>
+      <div class="karta"><h3>Žádný žebříček</h3><p>Výsledek je mapa silných stránek, ne známka. Žádné pořadí jednotlivců.</p></div>
     </div>
   </div>
 </section>

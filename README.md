@@ -5,9 +5,9 @@ Všechna data jsou fiktivní. Žádný žebříček jednotlivců.
 
 | Kdo | Kde | Přístup | Vidí |
 |---|---|---|---|
-| Student | `/v/<token>` | osobní odkaz, bez hesla | svůj výsledek, vysvětlení kompetencí, srovnání s průměrem, odznaky, tipy a další krok |
-| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů), graf pásem, profil třídy, doporučení, zpráva pro třídu, FAQ |
-| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | vše + hledání hráčů, export souhrnů do CSV, náhled „Zobrazit“ a knihovna komponent (vzhled portálu) |
+| Student | `/v/<token>` | osobní odkaz, bez hesla | silnou stránku slovy, dovednosti v kruzích, kde se uplatní, srovnání s průměrem, odznaky, tipy na týden a „Co tě čeká dál“ (bootcamp, druhé kolo hry, praxe ve firmách) |
+| Učitel | `/ucitel` | e-mail + heslo | souhrny svých tříd (od 5 hráčů) v procentech, koláč pásem, dovednosti a profil třídy, kde žáci odpadají, doporučení, hotová zpráva pro třídu, FAQ |
+| Tým IT NeŠkoly | `/tym`, `/admin`, `/knihovna` | e-mail + heslo, role `tym` | nábor v kostce, kruhy po školách a třídách, hledání hráčů, nový odkaz, „Zobrazit jako“ (student, třída, škola, učitel), export do CSV, knihovna komponent |
 
 ## Živá ukázka
 
@@ -19,8 +19,8 @@ Přihlášení přes demo účty (viz [Demo účty](#demo-účty)), heslo před�
 
 | | Zobrazit | Stáhnout |
 |---|---|---|
-| **Case study** (celý postup, problémy, rizika, oproti betě) | [neskola-portal-v2.vercel.app/case-study](https://neskola-portal-v2.vercel.app/case-study) | [public/case-study](public/case-study) |
-| **Prezentace** (18 slidů) | [docs/prezentace.pdf](docs/prezentace.pdf) | [stáhnout PDF](https://github.com/neskola-portal-tym/neskola-portal-v2/raw/main/docs/prezentace.pdf) |
+| **Prezentace** (20 slidů: problém, cílovka, zadání, postup, jak to funguje, soukromí, tři pohledy, design, problémy, rizika, oproti betě, co dál) | [docs/prezentace.pdf](docs/prezentace.pdf) | [⬇ stáhnout PDF](https://github.com/neskola-portal-tym/neskola-portal-v2/raw/main/docs/prezentace.pdf) |
+| **Case study** (totéž jako webová stránka) | [neskola-portal-v2.vercel.app/case-study](https://neskola-portal-v2.vercel.app/case-study) | [public/case-study](public/case-study) |
 
 ### Jak to vypadá
 
@@ -97,7 +97,7 @@ Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít
 
 - Učitel nevidí jména ani výsledky jednotlivých žáků, jen souhrny třídy od 5 hráčů (`MIN_HRACU_SOUHRN`). Pod prahem je „Málo dat“ bez jediného čísla.
 - Souhrn celé školy se neukáže, pokud by se z rozdílu školy a tříd dalo dopočítat výsledky malé třídy.
-- Graf pásem u třídy ukazuje jen počty žáků v pásmech. Nikdy jména, ID ani pořadí.
+- Koláč pásem u třídy ukazuje jen počty žáků v pásmech. Nikdy jména, ID ani pořadí.
 - Žádný žebříček: pásma i odznaky se dávají podle vlastního skóre, ne podle srovnání s ostatními.
 - Stránka studenta je dostupná jen přes tajný token v odkazu, neindexuje se a neposílá odkaz dál v hlavičce Referer.
 
@@ -106,8 +106,12 @@ Pohled studenta: přihlas se jako tým, na `/tym` najdi hráče (filtr „Najít
 Cíl: aby hru dohrálo co nejvíc hráčů a přihlásili se na bootcamp, **aniž by se porušilo soukromí**.
 
 - **Student, který nedohrál:** dostane místo výsledku upozornění, co mu ještě chybí, a výzvu hru dohrát.
-- **Učitel:** vidí jen počet nedohraných žáků, ne kdo to je. U třídy najde hotovou zprávu pro celou třídu, kterou jedním kliknutím zkopíruje a pošle (odkaz na hru se nastaví v `src/lib/kontakt.ts`, `HRA_ODKAZ`).
-- **Tým:** v kartě „Najít hráče“ vyfiltruje stav „Hru nedohráli“ a u hráče vydá **Nový odkaz**, který pošle škole. V souhrnu „Podle škol a tříd“ vidí, kde je nedohraných nejvíc.
+- **Učitel:** ve žluté sekci „Kde žáci odpadají a co s tím“ vidí, kolik žáků dokončilo který akt hry a kolik jich nedohrálo (ne kdo to je). Najde tam hotovou zprávu pro celou třídu, kterou jedním kliknutím zkopíruje a pošle (odkaz na hru se nastaví v `src/lib/kontakt.ts`, `HRA_ODKAZ`).
+- **Tým:** v kartě „Najít hráče“ vyfiltruje stav „Hru nedohráli“ a u hráče vydá **Nový odkaz**, který pošle škole. V souhrnu „Podle škol a tříd“ má u každé třídy kruh s procentem, kolik hráčů dohrálo.
+
+## Co dál (druhé kolo hry, praxe ve firmách)
+
+Student i učitel vidí, co přijde dál: bootcamp, **druhé kolo hry** (porovná se s prvním a ukáže zlepšení) a **praxe ve firmách**. Termín druhého kola a odkaz na partnerské firmy se nastaví v `src/lib/kontakt.ts` (`DALSI_KOLO`, `PRAXE_FIRMY`). Dokud nejsou známé, ukáže se jen text.
 
 ## Odznaky
 
@@ -133,7 +137,9 @@ Student, který hru dohrál, dostane odznaky za vlastní výsledek: pět odznak�
 | --- | --- |
 | Student | `/v/<token>` |
 | Učitel | `/ucitel` (přehled) a `/ucitel/<skola>/<trida>`, např. `/ucitel/javorova/3a` |
-| Tým | `/tym`, správa obsahu `/admin` |
+| Tým | `/tym`, správa obsahu `/admin`, knihovna komponent `/knihovna` |
+| Case study | `/case-study` |
+| Neplatný odkaz, cizí třída | stránka 404 (nic neprozradí) |
 
 Nový odkaz pro studenta vydá tým na stránce `/tym`: v kartě „Najít hráče“ klikni u hráče na **Nový odkaz**. Starý odkaz tím přestane platit. Tabulku souhrnů po školách a třídách (bez osobních odkazů) stáhneš tlačítkem **Stáhnout tabulku (CSV)**.
 

@@ -675,3 +675,84 @@ body{background-image:linear-gradient(180deg,light-dark(#e1efd3,#1d2618) 0,trans
 .login-pomoc p{margin:0}
 
 
+
+/* ===== Doplňky 13: jednodušší a čistší (méně odstínů zelené, bez skla a barevných proužků) ===== */
+/* jedna zelená plocha (úvod), jinak bílé karty na světle šedé */
+body{background-image:none}
+:root{--soft:light-dark(#f3f4f1,#262626)}
+.tipbox,.faq,details.doporuceni,.k-cemu,.login-info{background:var(--card)}
+.tipbox,.faq{box-shadow:var(--shadow)}
+.faq details{border-top-color:var(--line)}
+/* žádné barevné linky nahoře na kartách */
+.ukazatel,.ukazatel.top,.ukazatel.ok,.ukazatel.mid,.ukazatel.dev,.dal-kroky li{border-top:0}
+details.doporuceni{border:0;border-left:0}
+/* úvod: pavučina v bílé kartě vpravo */
+.domov-hero{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+.domov-hero .domov-radar{margin:0;background:var(--card);border-radius:20px;padding:18px 18px 12px;box-shadow:0 18px 44px rgba(20,40,10,.25)}
+.domov-hero .domov-radar figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+/* vstup pod úvodem, dvě karty vedle sebe */
+section.vstup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){section.vstup{grid-template-columns:1fr}}
+section.vstup .vstup-karta{box-shadow:var(--shadow);background:var(--card);padding:26px 28px;display:flex;flex-direction:column}
+section.vstup .vstup-karta h2{color:var(--gink);font-size:clamp(24px,2.6vw,30px);margin:0 0 6px}
+section.vstup .vstup-karta p{flex:1}
+section.vstup .btn.vstup-btn{display:flex;justify-content:center;width:100%;min-height:54px;font-size:19px}
+.vstup-odkaz{font-weight:700;color:var(--gink)}
+/* přihlášení: na počítači formulář + nápověda vedle, na mobilu pod sebou */
+.login-stranka{display:grid;grid-template-columns:minmax(0,460px) minmax(0,320px);gap:20px;justify-content:center;align-items:start}
+.login-stranka .login{max-width:none;margin:0;width:100%}
+.login-boky{display:grid;gap:16px}
+.login-info{padding:20px 22px}
+.login-info h2{font-size:21px;margin:0 0 6px}
+.login-info p{margin:0;color:var(--mute)}
+@media(max-width:820px){.login-stranka{grid-template-columns:1fr}}
+@media(max-width:480px){.login-stranka .login{padding:20px 16px}.login-stranka h1{font-size:30px}}
+.demo{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+/* tým: postřehy pod úvodem jako jednoduché karty */
+.postrehy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.postrehy{grid-template-columns:1fr}}
+.postrehy li{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.po-stitek{font:700 13px/1.2 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.po-hodnota{font:700 26px/1.15 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gink)}
+.postrehy li.pozor .po-hodnota{color:light-dark(#9b4a08,#f0b45c)}
+.po-text{font-size:15px;color:var(--mute)}
+.tym-hero{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+/* tým: dva kruhy u třídy (dohrálo / průměr) */
+.skupina{grid-template-columns:minmax(0,1fr) auto}
+.sk-kruhy{display:flex;gap:14px}
+.sk-kruhy>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sk-kruhy small{font-size:12px;color:var(--mute)}
+/* třída: kruhový graf pásem */
+.rozlozeni-kolac{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;margin:18px 0 8px}
+.kolac{position:relative;width:180px;height:180px;border-radius:50%;flex:none}
+.kolac-in{position:absolute;inset:26px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kolac-in b{font:700 44px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+.kolac-in small{color:var(--mute)}
+.kolac-legenda{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;min-width:240px}
+.kolac-legenda li{display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.kolac-legenda li.nula{opacity:.55}
+.kolac-legenda .bod{width:16px;height:16px;border-radius:50%}
+.kolac-legenda .bod.top{background:#2f5f17}.kolac-legenda .bod.ok{background:#70b746}.kolac-legenda .bod.mid{background:#e2b33a}.kolac-legenda .bod.dev{background:#e8854a}
+.kl-nazev{font-weight:600}
+.kl-n{font:700 26px/1 "Roboto Condensed","Arial Narrow",sans-serif}
+.kl-n.top{color:light-dark(#2f5f17,#b9e39a)}.kl-n.ok{color:light-dark(#3f7a1f,#9fd679)}.kl-n.mid{color:light-dark(#7a5b00,#f0d27a)}.kl-n.dev{color:light-dark(#9b4a08,#f0b45c)}
+/* student: „Jak se zlepšit“ jako klidná bílá karta, kroky šedě */
+.tipbox.rohy{background:var(--card);color:var(--ink)}
+.tipbox.rohy h3{color:var(--gink)}
+.tipbox.rohy p,.tipbox.rohy .vez,.tipbox.rohy strong{color:inherit}
+.tipbox.rohy .vez,.tipbox.rohy .veta-prvni{color:var(--gink)}
+.tipbox.rohy .btn{background:var(--brand);color:#16260c}
+.kroky-cisla li{background:var(--bg);border-radius:14px}
+.kroky-cisla li::before{background:var(--brand);color:#16260c}
+/* šedá výzva „Baví tě to?“: méně zelené */
+.cta::before,.cta::after{border-color:rgba(255,255,255,.35)}
+.cta a:not(.btn){color:#fff}
+main .cta strong,main .cta b{color:#fff}
+/* patička: text bílý */
+.paticka,.paticka p,.paticka-dole span,.paticka-hlavni p{color:#fff!important;opacity:1!important}
+.vstup-kdo{flex:none!important}
+.domov-hero .domov-radar svg{width:100%;height:auto;max-height:300px}
+.stack>.postrehy{margin-top:20px}
+.filtr-hracu{background:var(--card);border:0}
+.filtr-hracu input,.filtr-hracu select{background:var(--bg)}
+.akce{border:0;box-shadow:var(--shadow)}

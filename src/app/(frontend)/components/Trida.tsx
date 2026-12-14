@@ -349,24 +349,29 @@ function RozlozeniGraf({ rozlozeni, pocetHracu }: { rozlozeni: RozlozeniPasma; p
     <section className="card" id="pasma">
       <p className="kicker">Celkový obraz</p>
       <h2>Jak jsou na tom žáci celkově</h2>
-      <p className="muted small">Jeden pruh je celá třída. Každý díl je jedno pásmo celkového skóre a číslo v něm říká, kolik žáků do něj patří. Jen počty, žádná jména, není to známka ani pořadí.</p>
-      <div className="rozlozeni-bar" role="img" aria-label={rozlozeni.map((p) => `${p.nazev}: ${p.pocet} ${zak(p.pocet)}`).join(', ')}>
-        {rozlozeni
-          .filter((p) => p.pocet > 0)
-          .map((p) => (
-            <span key={p.nazev} className={`seg ${p.barva}`} style={{ flex: p.pocet }}>
-              {p.pocet}
-            </span>
+      <p className="muted small">Kolik žáků třídy je v jakém pásmu celkového skóre. Jen počty, žádná jména. Není to známka ani pořadí.</p>
+      <div className="rozlozeni-kolac">
+        <div
+          className="kolac"
+          role="img"
+          aria-label={rozlozeni.map((p) => `${p.nazev}: ${p.pocet} ${zak(p.pocet)}`).join(', ')}
+          style={{ background: kolacGradient(rozlozeni) }}
+        >
+          <span className="kolac-in">
+            <b>{rozlozeni.reduce((a, p) => a + p.pocet, 0)}</b>
+            <small>žáků</small>
+          </span>
+        </div>
+        <ul className="kolac-legenda" role="list">
+          {rozlozeni.map((p) => (
+            <li key={p.nazev} className={p.pocet === 0 ? 'nula' : ''}>
+              <i className={`bod ${p.barva}`} />
+              <span className="kl-nazev">{p.nazev}</span>
+              <b className={`kl-n ${p.barva}`}>{p.pocet}</b>
+            </li>
           ))}
+        </ul>
       </div>
-      <ul className="rozlozeni-legenda" role="list">
-        {rozlozeni.map((p) => (
-          <li key={p.nazev}>
-            <i className={`bod ${p.barva}`} />
-            {p.nazev}: <b>{p.pocet}</b>
-          </li>
-        ))}
-      </ul>
       <p className="muted small" style={{ margin: '10px 0 0' }}>Do grafu se počítá {celkem} z {pocetHracu} žáků třídy, tedy ti, kteří hru dohráli.</p>
       <p className="k-cemu">
         <span className="dov-label">K čemu to je</span>
@@ -573,4 +578,21 @@ function Ukazatel({ stitek, hodnota, pod, pasmo, kruh, children }: { stitek: str
       {pod && <p className="uk-pod">{pod}</p>}
     </div>
   )
+}
+
+const BARVA_VAR: Record<string, string> = { top: '#2f5f17', ok: '#70b746', mid: '#e2b33a', dev: '#e8854a' }
+
+/** Kruhový graf z pásem (conic-gradient). Mezi díly je malá mezera. */
+function kolacGradient(rozlozeni: RozlozeniPasma): string {
+  const celkem = rozlozeni.reduce((a, p) => a + p.pocet, 0)
+  if (!celkem) return '#e3e5df'
+  let od = 0
+  const casti: string[] = []
+  for (const p of rozlozeni) {
+    if (!p.pocet) continue
+    const doP = od + (p.pocet / celkem) * 360
+    casti.push(`${BARVA_VAR[p.barva] ?? '#b7b7b7'} ${od}deg ${doP - 1.5}deg`, `transparent ${doP - 1.5}deg ${doP}deg`)
+    od = doP
+  }
+  return `conic-gradient(${casti.join(', ')})`
 }

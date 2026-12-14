@@ -22,7 +22,6 @@ export function Pruhy({ radky, pasma, legendaJa, legendaPrumer }: { radky: Radek
             </div>
             <div className="num">
               <span>{r.v !== null ? `${r.v} %` : '–'}</span>
-              {p && <span className={`pill ${p.barva}`}>{p.nazev}</span>}
             </div>
           </div>
         )

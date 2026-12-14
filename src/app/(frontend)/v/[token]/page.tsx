@@ -187,12 +187,10 @@ export default async function StudentPage({
             <ul className="dalsi" aria-label="Tvoje další kompetence">
               {serazene.slice(1).map((k, i) => {
                 const s = h.kompetence[k].skore ?? 0
-                const p = pasmoSkore(s, kroky.pasma)
                 return (
                   <li key={k} style={{ animationDelay: `${i * 0.08}s` }}>
                     <Kruh hodnota={s} velikost="m" />
                     <strong>{K[k]?.nazev}</strong>
-                    {p && <span className="small muted">{p.nazev}</span>}
                   </li>
                 )
               })}

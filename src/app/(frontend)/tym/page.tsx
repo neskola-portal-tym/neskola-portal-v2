@@ -75,23 +75,6 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           <p className="lead">
             Souhrn všech hráčů. <strong className="vez">Jen součty a průměry</strong>, žádné pořadí jednotlivců.
           </p>
-          <ul className="tym-postrehy">
-            {nedohralo > 0 && (
-              <li>
-                <b>{nedohralo} hráčů</b> ještě nedohrálo. Připomenout jim hru je nejrychlejší cesta k více dohraným.
-              </li>
-            )}
-            {nejsilnejsi && (
-              <li>
-                Nejsilnější kompetence: <b>{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</b> ({kompetenceVsech[nejsilnejsi]} %)
-              </li>
-            )}
-            {nejslabsi && (
-              <li>
-                Největší prostor k růstu: <b>{K[nejslabsi]?.nazev ?? nejslabsi}</b> ({kompetenceVsech[nejslabsi]} %)
-              </li>
-            )}
-          </ul>
           <p style={{ margin: '20px 0 0' }}>
             <a className="btn" href="/tym/export">
               Stáhnout tabulku (CSV)
@@ -106,6 +89,30 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           </p>
         </aside>
       </section>
+
+      <ul className="postrehy" aria-label="Postřehy z náboru">
+        {nedohralo > 0 && (
+          <li className="pozor">
+            <span className="po-stitek">Ještě nedohrálo</span>
+            <span className="po-hodnota">{nedohralo} hráčů</span>
+            <span className="po-text">Připomenout jim hru je nejrychlejší cesta k více dohraným.</span>
+          </li>
+        )}
+        {nejsilnejsi && (
+          <li>
+            <span className="po-stitek">Nejsilnější kompetence</span>
+            <span className="po-hodnota">{K[nejsilnejsi]?.nazev ?? nejsilnejsi}</span>
+            <span className="po-text">průměr všech hráčů {kompetenceVsech[nejsilnejsi]} %</span>
+          </li>
+        )}
+        {nejslabsi && (
+          <li>
+            <span className="po-stitek">Největší prostor k růstu</span>
+            <span className="po-hodnota">{K[nejslabsi]?.nazev ?? nejslabsi}</span>
+            <span className="po-text">průměr všech hráčů {kompetenceVsech[nejslabsi]} %</span>
+          </li>
+        )}
+      </ul>
 
       <div className="grid g4">
         <Kpi n={hraci.length} l="hráčů celkem" />
@@ -129,7 +136,7 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
       <section className="grid g2">
         <div className="card" id="tridy">
           <h2>Podle škol a tříd</h2>
-          <p className="small muted">Pod třídou je, kolik hráčů z kolika hru dohrálo (barva jako u procent). Kruh = průměrné skóre těch, kdo dohráli.</p>
+          <p className="small muted">První kruh: kolik hráčů z kolika hru dohrálo. Druhý kruh: jejich průměrné skóre.</p>
           <ul className="skupiny">
             {[...skupiny.entries()]
               .sort(([a], [b]) => (a === 'Veřejnost' ? 1 : b === 'Veřejnost' ? -1 : a.localeCompare(b, 'cs')))
@@ -142,14 +149,17 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
                     <div>
                       {skola && <div className="small muted">{skola}</div>}
                       <strong className="sk-nazev">{trida}</strong>
-                      <p className="dohr-radek">
-                        {d.length === hs.length ? 'Dohráli všichni' : 'Hru dohrálo'}{' '}
-                        <b className={`dohr-n ${pasmoSkore(podil, kroky.pasma as Pasmo[])?.barva ?? ''}`}>
-                          {d.length}/{hs.length}
-                        </b>
-                      </p>
                     </div>
-                    <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />
+                    <div className="sk-kruhy">
+                      <div>
+                        <Kruh hodnota={podil} text={`${d.length}/${hs.length}`} velikost="s" />
+                        <small>dohrálo</small>
+                      </div>
+                      <div>
+                        <Kruh hodnota={prumer(d.map((h) => vysledekHrace.get(h.id)?.celkem?.skore))} velikost="s" />
+                        <small>průměr</small>
+                      </div>
+                    </div>
                   </li>
                 )
               })}
@@ -160,12 +170,10 @@ export default async function TymPage({ searchParams }: { searchParams: Promise<
           <p className="small muted">Průměr hráčů, kteří hru dohráli. Barva podle pásma.</p>
           <div className="kruhy">
             {KOMPETENCE_KLICE.map((k) => {
-              const p = pasmoSkore(kompetenceVsech[k], kroky.pasma as Pasmo[])
               return (
                 <div key={k} className="kruh-polozka">
                   <Kruh hodnota={kompetenceVsech[k]} velikost="m" />
                   <strong>{K[k]?.nazev ?? k}</strong>
-                  {p && <span className={`pill ${p.barva}`}>{p.nazev}</span>}
                 </div>
               )
             })}

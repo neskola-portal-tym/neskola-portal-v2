@@ -16,17 +16,24 @@ export default async function PrihlaseniPage() {
   if (user) redirect(user.role === 'tym' ? '/tym' : '/ucitel')
 
   return (
-    <div className="card login">
-      <Znacka text="prihlaseni" />
-      <h1>Přihlášení pro učitele a tým</h1>
-      <p className="muted">Studenti se nepřihlašují. Svůj výsledek otevřou osobním odkazem z e-mailu.</p>
-      <Formular demoUcty={DEMO_MODE ? DEMO_UCTY : []} />
-      <div className="login-pomoc">
-        <h2>Něco se nepovedlo?</h2>
-        <p>
-          Nemůžete se přihlásit nebo vám nefunguje odkaz? <a href="#kontakt">Napište nám</a>, vyřešíme to.
-        </p>
+    <div className="login-stranka">
+      <div className="card login">
+        <Znacka text="prihlaseni" />
+        <h1>Přihlášení pro učitele a tým</h1>
+        <Formular demoUcty={DEMO_MODE ? DEMO_UCTY : []} />
       </div>
+      <aside className="login-boky">
+        <div className="card login-info">
+          <h2>Jste student?</h2>
+          <p>Nepřihlašujete se. Svůj výsledek otevřete osobním odkazem z e-mailu.</p>
+        </div>
+        <div className="card login-info">
+          <h2>Něco se nepovedlo?</h2>
+          <p>
+            Nemůžete se přihlásit nebo nefunguje odkaz? <a href="#kontakt">Napište nám</a>, vyřešíme to.
+          </p>
+        </div>
+      </aside>
     </div>
   )
 }

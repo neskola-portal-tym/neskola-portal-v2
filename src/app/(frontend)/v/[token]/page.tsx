@@ -288,9 +288,13 @@ export default async function StudentPage({
             <ZvyrazniVetu text={K[kRozvoji].tip ?? ''} />
           </p>
           {(K[kRozvoji].kroky ?? []).length > 0 && (
-            <ol style={{ margin: '0 0 14px', paddingLeft: '1.2em' }}>
+            <ol className="kroky-cisla">
               {(K[kRozvoji].kroky ?? []).slice(0, 3).map((x, i) => (
-                <li key={i}>{x.text}</li>
+                <li key={i}>
+                  <span>
+                    <ZvyrazniVetu text={x.text} />
+                  </span>
+                </li>
               ))}
             </ol>
           )}

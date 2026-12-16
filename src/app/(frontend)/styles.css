@@ -1000,3 +1000,11 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
 body{font:17px/1.55 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.005em}
 input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif}
 .radar text,.rdr-label{font-family:"Roboto Condensed","Arial Narrow",sans-serif}
+/* ===== Doplňky 18: tmavě zelená místo černé (nadpisy, patička, tmavé plochy, ikonky). Text odstavců zůstává šedý. ===== */
+:root{--brand-dk:#1d3510;--nadpis:light-dark(#1d3510,#ececec)}
+h1,h2,h3{color:var(--nadpis)}
+.hero-sekce h1,.domov-hero h1,.tym-hero h1,.hero-sekce h2,.domov-hero h2,.tym-hero h2{color:var(--nadpis)}
+.avg,.legend i.a{background:var(--nadpis)}
+.rdr-prumer,.legend i.av{stroke:var(--nadpis);border-top-color:var(--nadpis)}
+.paticka{background:linear-gradient(160deg,#1d3510 0%,#22401a 55%,#183009 100%)!important}
+.paticka-kontakty li,.paticka .pk-karta{background:rgba(255,255,255,.07)}

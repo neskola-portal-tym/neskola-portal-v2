@@ -90,7 +90,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
                     <strong>{h.prezdivka}</strong>
                     <div className="small muted">
                       {h.skupina}
-                      {h.dokonceno ? '' : ' · nedohráno'}
+                      {h.dokonceno ? null : <span className="stav-nedohrano">nedohráno</span>}
                     </div>
                   </div>
                   <div className="hrac-akce">

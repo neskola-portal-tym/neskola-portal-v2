@@ -1007,3 +1007,21 @@ input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",syste
   .hrac-akce{justify-content:flex-start}
   .hrac-akce .btn{padding:8px 14px;font-size:15px}
 }
+/* ===== Doplňky 20: tmavý režim (kruhy v úvodu, výraznější zelené sekce), menu Zobrazit jako na mobilu, nedohráno ===== */
+/* kruhy v úvodu: plní se rovnou podle procent (nečekají na animaci), nevyplněná část je vidět i v tmavém */
+.hero-sekce .kruh,.tym-hero .kruh{background:conic-gradient(var(--c) calc(var(--p) * 1%),light-dark(#fbfbf8,#45523d) 0)!important}
+/* zelené sekce v tmavém režimu výraznější */
+.filtr-hracu,.faq,.card.tonovana{background:light-dark(#e6f3da,#2f4a22)!important;border:1px solid light-dark(transparent,#4f7a37)!important}
+.filtr-hracu h2,.faq h2,.card.tonovana h2{color:light-dark(inherit,#bfe89f)}
+.filtr-hracu input,.filtr-hracu select{border-color:light-dark(var(--line),#5b8a41)}
+/* nedohráno jako žlutý štítek */
+.stav-nedohrano{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;font:700 13px/1.6 "Roboto Condensed",sans-serif;background:light-dark(#fbf0cf,#4a3d12);color:light-dark(#7a5b00,#f2cf6b);vertical-align:1px}
+/* menu Zobrazit jako na mobilu: celé na obrazovce */
+@media(max-width:700px){
+  .nav-menu{position:static}
+  .nav-menu-list{position:absolute;left:12px;right:12px;min-width:0;max-width:none}
+  .nav{position:relative}
+  .nav .nav-menu-list a{white-space:normal;overflow-wrap:anywhere}
+}
+/* mobil: menší kruhy v úvodu týmu musí mít menší vnitřek, jinak zakryje barevný okraj */
+@media(max-width:480px){.tym-kruhy .kruh .in{width:64px;height:64px;font-size:19px}}

@@ -85,7 +85,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
           ) : (
             <ul className="skupiny" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
               {zobrazene.map((h) => (
-                <li key={h.id} className="skupina">
+                <li key={h.id} className="skupina hrac-radek">
                   <div>
                     <strong>{h.prezdivka}</strong>
                     <div className="small muted">
@@ -93,7 +93,7 @@ export function HledatHrace({ hraci, demo }: { hraci: HracRadek[]; demo: boolean
                       {h.dokonceno ? '' : ' · nedohráno'}
                     </div>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  <div className="hrac-akce">
                     {demo && (
                       <a className="btn ghost" href={`/tym/jako-student?hrac=${h.id}`}>
                         Zobrazit hráče

@@ -1000,3 +1000,10 @@ section.vstup .vstup-karta.hlavni{background:var(--card)}
 body{font:17px/1.55 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.005em}
 input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif}
 .radar text,.rdr-label{font-family:"Roboto Condensed","Arial Narrow",sans-serif}
+/* ===== Doplňky 19: hledání hráče na mobilu, text nad tlačítky ===== */
+.hrac-akce{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){
+  .skupina.hrac-radek{grid-template-columns:1fr;gap:10px}
+  .hrac-akce{justify-content:flex-start}
+  .hrac-akce .btn{padding:8px 14px;font-size:15px}
+}

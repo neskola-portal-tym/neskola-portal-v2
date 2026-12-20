@@ -1,7 +1,7 @@
 /**
- * Náhled „Zobrazit jako“: nic navíc nezobrazujeme. Štítek SIMULACE je jen v horní liště a návrat
- * na přehled je v navigaci. Komponenta zůstává, aby se nemusely měnit stránky, které ji používají.
+ * Náhled „Zobrazit jako“: žádný pruh navíc. Jen neviditelná značka, podle které se v horní navigaci
+ * schová týmové menu (student ani učitel ho nevidí) a zůstane jen odkaz „Zpět na přehled“.
  */
-export function Simulace(_props: { kdo?: string; zpet?: string }) {
-  return null
+export function Simulace({ kdo }: { kdo?: string; zpet?: string }) {
+  return <span className="nahled-jako" hidden data-kdo={kdo} />
 }

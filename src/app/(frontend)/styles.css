@@ -1044,3 +1044,9 @@ input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",syste
 .tipbox.rohy,.card.rohy{padding:clamp(44px,7vw,52px) clamp(28px,6vw,40px) clamp(36px,6vw,44px)!important}
 .tipbox.rohy>h3:first-child{margin-top:0}
 .tipbox.rohy .kroky-cisla{margin-top:20px}
+/* náhled „Zobrazit jako“: menu jako u studenta/učitele, jen odkaz zpět na přehled */
+.nav-zpet{display:none!important}
+body:has(.nahled-jako) .nav>*{display:none!important}
+body:has(.nahled-jako) .nav>.nav-zpet{display:inline-flex!important;align-items:center;gap:6px;color:var(--gink)}
+/* jména hráčů v hledání: v tmavém režimu bílá, ať jsou dobře vidět */
+.hrac-radek strong{color:light-dark(var(--ink),#fff)!important;font-size:18px}

@@ -67,6 +67,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       <Link href="/tym#kompetence">Kompetence</Link>
                       <Link href="/knihovna">Knihovna</Link>
                       {DEMO_MODE && <ZobrazitJako ucitele={ucitele} />}
+                      {DEMO_MODE && (
+                        <Link href="/tym" className="nav-zpet">
+                          ← Zpět na přehled náboru
+                        </Link>
+                      )}
                     </>
                   )}
                   <a href="#kontakt">Nevíte si rady?</a>

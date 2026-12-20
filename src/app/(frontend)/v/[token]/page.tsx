@@ -272,7 +272,7 @@ export default async function StudentPage({
                   )}
                   {(K[k]?.pozice ?? []).length > 0 && (
                     <>
-                      <p className="small muted" style={{ margin: '8px 0 4px' }}>Práce, které tě můžou bavit:</p>
+                      <p className="uplat-pod">Práce, které tě můžou bavit:</p>
                       <div className="chips" aria-label="Práce, které tě můžou bavit">
                         {(K[k]?.pozice ?? []).map((p) => (
                           <span className="chip" key={p.nazev}>
@@ -288,22 +288,21 @@ export default async function StudentPage({
                       {K[k]?.kroky?.[0]?.text}
                     </p>
                   )}
-                  {(
-                    <p className="small" style={{ margin: '8px 0 0' }}>
-                      Víc se dozvíš:{' '}
+                  <div className="uplat-odkazy">
+                    <span className="dov-label">Víc se dozvíš</span>
+                    <ul>
                       {[
                         ...(K[k]?.odkazy ?? []).filter((o) => !/itneskola\.cz/.test(o.url)),
                         ...ODKAZY_NESKOLA,
-                      ].map((o, i) => (
-                        <span key={o.url}>
-                          {i > 0 && ', '}
+                      ].map((o) => (
+                        <li key={o.url}>
                           <a href={o.url} target="_blank" rel="noopener noreferrer">
                             {o.nazev}
                           </a>
-                        </span>
+                        </li>
                       ))}
-                    </p>
-                  )}
+                    </ul>
+                  </div>
                 </div>
               </div>
             ))}

@@ -1025,3 +1025,22 @@ input,select,textarea,button{font-family:"Roboto Condensed","Arial Narrow",syste
 }
 /* mobil: menší kruhy v úvodu týmu musí mít menší vnitřek, jinak zakryje barevný okraj */
 @media(max-width:480px){.tym-kruhy .kruh .in{width:64px;height:64px;font-size:19px}}
+/* ===== Doplňky 21: Kde se uplatníš vzdušněji, větší nadpisy ===== */
+.uplatneni{padding:20px 20px 22px;line-height:1.6}
+.uplatneni .dov-label{font-size:15px;letter-spacing:.07em;margin:0 0 8px}
+.uplat-obor{font-size:17px;margin:0 0 4px}
+.uplat-pod{margin:16px 0 8px;font-size:15px;color:var(--mute)}
+.uplatneni .chips{gap:8px}
+.uplat-hned{margin:22px 0 0;padding-top:20px;font-size:16px}
+.uplat-hned .dov-label{margin-bottom:8px}
+.uplat-odkazy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.uplat-odkazy ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.uplat-odkazy li{font-size:16px;line-height:1.4}
+.uplat-odkazy li::before{content:"→";color:var(--gink);margin-right:8px;font-weight:700}
+/* rozdělení na tři části: kde se uplatníš / zkus už teď (vlastní zelený blok) / víc se dozvíš */
+.uplat-hned{display:block;border-top:0!important;padding:16px 18px!important;border-radius:12px;background:light-dark(#e6f3da,#2f4a22);border-left:4px solid var(--brand)}
+.uplat-hned .dov-label{display:block}
+/* karty se závorkou (Jak se zlepšit): obsah dál od rohů, i na mobilu */
+.tipbox.rohy,.card.rohy{padding:clamp(44px,7vw,52px) clamp(28px,6vw,40px) clamp(36px,6vw,44px)!important}
+.tipbox.rohy>h3:first-child{margin-top:0}
+.tipbox.rohy .kroky-cisla{margin-top:20px}
